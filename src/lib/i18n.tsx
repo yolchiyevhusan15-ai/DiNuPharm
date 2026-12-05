@@ -53,10 +53,21 @@ export function setLang(lang: Lang, { reload = true }: { reload?: boolean } = {}
 const template = (key: string): string => DICT[current][key] ?? key
 const plain = (v: unknown): string => (v === null || v === undefined || typeof v === 'boolean' ? '' : String(v))
 
+const fill = (text: string, args: unknown[]): string =>
+  args.length ? text.replace(/\{(\d+)\}/g, (_, i: string) => plain(args[Number(i)])) : text
+
 /** Translates an interface string. `{0}`, `{1}`… are replaced by the arguments. */
 export function tr(key: string, ...args: unknown[]): string {
-  const text = template(key)
-  return args.length ? text.replace(/\{(\d+)\}/g, (_, i: string) => plain(args[Number(i)])) : text
+  return fill(template(key), args)
+}
+
+/**
+ * Like `tr`, for an English string whose translation depends on where it is used:
+ * "Distribution" is a pharmacokinetic stage in one place and a plant's range in another.
+ * The dictionary entry is written `English text@context`.
+ */
+export function trc(context: string, key: string, ...args: unknown[]): string {
+  return fill(DICT[current][`${key}@${context}`] ?? template(key), args)
 }
 
 /** Like `tr`, for text that contains React nodes: returns nodes when an argument is not plain text. */

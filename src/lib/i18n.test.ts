@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from 'vitest'
 import { UZ } from '../locales/uz'
-import { getLang, setLang, tr, trn } from './i18n'
+import { getLang, setLang, tr, trc, trn } from './i18n'
 
 const sources = import.meta.glob('../**/*.{ts,tsx}', { query: '?raw', import: 'default', eager: true }) as Record<string, string>
 
@@ -37,6 +37,14 @@ describe('interface translation', () => {
     setLang('uz', { reload: false })
     expect(tr('{0} record{1}', 3, 's')).toBe('3 ta yozuv')
     expect(trn('{0} of {1} species', 2, 12)).toBe('12 ta turdan 2 tasi')
+  })
+
+  it('picks a context-specific translation when the same English word means two things', () => {
+    expect(trc('geography', 'Distribution')).toBe('Distribution')
+    setLang('uz', { reload: false })
+    expect(tr('Distribution')).toBe('Taqsimlanish')
+    expect(trc('geography', 'Distribution')).toBe('Tarqalish')
+    expect(trc('no-such-context', 'Distribution')).toBe('Taqsimlanish')
   })
 
   it('has an Uzbek string for every interface string used in the code', () => {

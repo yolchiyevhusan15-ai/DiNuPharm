@@ -1,5 +1,5 @@
 import type { AdmePhase, EvidenceLevel, GapType, OriginStatus, RecordStatus, VerificationStatus } from './types'
-import { tr } from './i18n'
+import { tr, trc } from './i18n'
 
 export const NOT_ESTABLISHED = tr('Not yet established')
 
@@ -35,7 +35,7 @@ export const EVIDENCE_SHORT: Record<EvidenceLevel, string> = {
   traditional: tr('Traditional'),
   in_vitro: tr('In vitro'),
   animal: tr('Animal'),
-  case_report: tr('Case reports'),
+  case_report: trc('short', 'Case reports'),
   clinical_trial: tr('Clinical'),
   systematic_review: tr('Syst. review'),
   narrative_review: tr('Narrative review'),

@@ -566,7 +566,7 @@ export const UZ: Record<string, string> = {
   'A secondary summary of published work, often dominated by preclinical studies.':
     'Nashr etilgan ishlarning ikkilamchi xulosasi; koʻpincha klinikagacha boʻlgan tadqiqotlar ustunlik qiladi.',
   'Traditional':
-    'Anʼanaviy',
+    'Anʼana',
   'Animal':
     'Hayvon',
   'Clinical':
@@ -1721,4 +1721,8 @@ export const UZ: Record<string, string> = {
     'Androgen darajasi',
   'Mood and stress':
     'Kayfiyat va stress',
+  'Distribution@geography':
+    'Tarqalish',
+  'Case reports@short':
+    'Holatlar',
 }

@@ -43,7 +43,7 @@ import { recordRecentPlant, useAsync } from '../lib/hooks'
 import { BASIS_LABEL, GAP_LABEL, ORIGIN_LABEL, formatDate } from '../lib/labels'
 import { curatedPoint, livePoint } from '../lib/mapPoints'
 import type { AdmePhase, Plant, Source } from '../lib/types'
-import { tr, trn } from '../lib/i18n'
+import { tr, trc, trn } from '../lib/i18n'
 
 const UzMap = lazy(() => import('../components/viz/UzMap'))
 
@@ -135,7 +135,7 @@ export default function PlantProfile() {
   const tabs = [
     { id: 'overview', label: tr('Overview') },
     { id: 'botany', label: tr('Botanical Description') },
-    { id: 'distribution', label: tr('Distribution'), count: view.occurrences.length },
+    { id: 'distribution', label: trc('geography', 'Distribution'), count: view.occurrences.length },
     { id: 'phytochemistry', label: tr('Phytochemistry'), count: view.compoundIds.length },
     { id: 'pharmacology', label: tr('Pharmacology'), count: view.pharmacology.length + view.traditional.length },
     { id: 'pharmacokinetics', label: tr('Pharmacokinetics'), count: view.adme.length },
