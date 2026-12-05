@@ -198,7 +198,7 @@ const expectText = async (page, text) => page.getByText(text, { exact: false }).
     await p.waitForURL('**/plants')
     await nav.getByRole('link', { name: 'Medicines' }).click()
     await p.waitForURL('**/compounds')
-    await p.getByRole('button', { name: 'More' }).click()
+    await p.getByRole('button', { name: 'More', exact: true }).click()
     await p.getByRole('dialog').getByRole('link', { name: /Pharmacokinetics/ }).click()
     await p.waitForURL('**/adme')
     const overflow = await p.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
