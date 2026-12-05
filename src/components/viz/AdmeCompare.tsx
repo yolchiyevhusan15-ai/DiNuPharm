@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { Link } from 'react-router'
 import { useData } from '../../lib/data'
-import { tr, trn } from '../../lib/i18n'
+import { tr, trd, trn } from '../../lib/i18n'
 import type { AdmeRecord } from '../../lib/types'
 import { shortCite } from '../Cite'
 import { NotEstablished } from '../ui'
@@ -130,9 +130,9 @@ export function AdmeCompare({ records }: { records: AdmeRecord[] }) {
         ) : (
           <div className="mt-3 grid gap-6 lg:grid-cols-2">
             {comparable.map((g) => (
-              <div key={`${g.parameter}|${g.unit}`}>
-                <p className="mb-2 text-sm font-medium text-ink">{trn('{0} ({1})', g.parameter, g.unit)}</p>
-                <Bars rows={g.rows} unit={g.unit} label={`${g.parameter} (${g.unit})`} />
+              <div key={`${trd(g.parameter)}|${g.unit}`}>
+                <p className="mb-2 text-sm font-medium text-ink">{trn('{0} ({1})', trd(g.parameter), g.unit)}</p>
+                <Bars rows={g.rows} unit={g.unit} label={`${trd(g.parameter)} (${g.unit})`} />
               </div>
             ))}
             <p className="text-xs text-subtle lg:col-span-2">

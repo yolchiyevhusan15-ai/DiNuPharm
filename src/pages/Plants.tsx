@@ -120,7 +120,7 @@ export default function Plants() {
           title={tr('No plant matches these filters')}
           action={
             <Button variant="primary" onClick={() => setParams({}, { replace: true })}>
-              Clear filters
+              {tr('Clear filters')}
             </Button>
           }
         >

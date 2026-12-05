@@ -1,18 +1,29 @@
-import { Sparkles } from 'lucide-react'
+import { Check, Minus, Sparkles } from 'lucide-react'
 import { useMemo } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import { Cite } from '../components/Cite'
 import { Badge, Card, EmptyState, ErrorState, Notice, PageHeader, SelectFilter, SkeletonCards, TabPanel, Tabs, VerificationBadge, cx } from '../components/ui'
+import { StageBadge } from '../components/drugs'
 import { useData } from '../lib/data'
+import { KNOWLEDGE_KEYS, knowledgeMap, type KnowledgeKey } from '../lib/drugs'
 import { deriveGaps } from '../lib/gaps'
 import { GAP_LABEL } from '../lib/labels'
 import { GAP_TYPES, type GapType } from '../lib/types'
-import { tr, trn } from '../lib/i18n'
+import { tr, trd, trn } from '../lib/i18n'
+
+const KNOWLEDGE_LABEL: Record<KnowledgeKey, string> = {
+  sourcePlant: tr('Source plant'),
+  content: tr('Content in the plant'),
+  humanUse: tr('Effect in people'),
+  humanPk: tr('Pharmacokinetics in people'),
+  pkValues: tr('Measured values'),
+  safety: tr('Safety'),
+}
 
 export default function Opportunities() {
   const { data, index, loading, error, reload } = useData()
   const [params, setParams] = useSearchParams()
-  const view = params.get('view') === 'hypotheses' ? 'hypotheses' : 'gaps'
+  const view = params.get('view') === 'hypotheses' ? 'hypotheses' : params.get('view') === 'gaps' ? 'gaps' : 'map'
   const type = (params.get('type') ?? '') as GapType | ''
   const plant = params.get('plant') ?? ''
   const set = (k: string, v: string) => {
@@ -23,6 +34,8 @@ export default function Opportunities() {
   }
 
   const gaps = useMemo(() => deriveGaps(data, index), [data, index])
+  const knowledge = useMemo(() => knowledgeMap(data, index), [data, index])
+  const shownKnowledge = knowledge.filter((k) => !plant || k.drug.plants.some((p) => p.id === plant))
   const counts = useMemo(() => {
     const m = Object.fromEntries(GAP_TYPES.map((t) => [t, 0])) as Record<GapType, number>
     for (const g of gaps) m[g.type]++
@@ -39,9 +52,9 @@ export default function Opportunities() {
   return (
     <>
       <PageHeader
-        eyebrow={tr('Research Opportunities')}
-        title={tr('Where the evidence runs out')}
-        lead={tr('Understudied plants, missing pharmacokinetic data, limited toxicity research and missing clinical evidence, found by analysing the records in this database.')}
+        eyebrow={tr('Promising Directions')}
+        title={tr('What still has to be studied')}
+        lead={tr('For every compound: what is already on record and what is missing. The empty cells are the promising directions: missing pharmacokinetics, missing human studies, unmeasured content in the plant.')}
       />
       {error ? (
         <ErrorState title={tr('Research opportunities could not be loaded')} message={error} onRetry={() => void reload()} />
@@ -49,7 +62,7 @@ export default function Opportunities() {
         <SkeletonCards count={4} />
       ) : (
         <>
-          <Card className="mb-5">
+          <Card className={cx('mb-5', view === 'map' && 'hidden')}>
             <h2 className="text-base font-semibold">{tr('Gaps by type')}</h2>
             <p className="mt-0.5 text-sm text-subtle">{tr('Computed from published records. Select a row to filter both tabs.')}</p>
             <ul className="mt-4 space-y-1.5">
@@ -78,12 +91,93 @@ export default function Opportunities() {
           <Tabs
             label={tr('Research opportunity views')}
             active={view}
-            onChange={(v) => set('view', v === 'gaps' ? '' : v)}
+            onChange={(v) => set('view', v === 'map' ? '' : v)}
             tabs={[
+              { id: 'map', label: tr('Knowledge map'), count: shownKnowledge.length },
               { id: 'gaps', label: tr('Gaps in this database'), count: shownGaps.length },
               { id: 'hypotheses', label: tr('Suggested research questions'), count: questions.length },
             ]}
           />
+
+          <TabPanel id="map" active={view}>
+            <div className="mb-4">
+              <Notice>
+                {tr('“Missing” means nothing has been entered in DiNuPharm. It does not prove that no study exists. Check the literature before designing a study.')}
+              </Notice>
+            </div>
+            <ul className="space-y-3 md:hidden">
+              {shownKnowledge.map(({ drug, cells }) => (
+                <Card as="li" key={drug.compound.id} className="!p-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <Link to={`/compounds/${drug.compound.id}`} className="font-display font-semibold text-forest">
+                      {drug.compound.name}
+                    </Link>
+                    <StageBadge stage={drug.stage} />
+                  </div>
+                  <dl className="mt-3 grid grid-cols-2 gap-x-3 gap-y-2">
+                    {KNOWLEDGE_KEYS.map((k) => (
+                      <div key={k} className="flex items-start gap-1.5 text-sm">
+                        {cells[k] ? <Check aria-hidden className="mt-0.5 size-4 shrink-0 text-botanical" /> : <Minus aria-hidden className="mt-0.5 size-4 shrink-0 text-gold-ink" />}
+                        <div>
+                          <dt className={cells[k] ? 'text-ink' : 'font-semibold text-gold-ink'}>{KNOWLEDGE_LABEL[k]}</dt>
+                          <dd className="text-xs text-subtle">{cells[k] ? tr('On record') : tr('Missing')}</dd>
+                        </div>
+                      </div>
+                    ))}
+                  </dl>
+                </Card>
+              ))}
+            </ul>
+            <Card className="hidden !p-0 md:block">
+              <div className="overflow-x-auto">
+                <table className="table-sci min-w-[46rem]" aria-label={tr('Knowledge map')}>
+                  <thead>
+                    <tr>
+                      <th scope="col">{tr('Compound')}</th>
+                      {KNOWLEDGE_KEYS.map((k) => (
+                        <th scope="col" key={k} className="!text-center">
+                          {KNOWLEDGE_LABEL[k]}
+                        </th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {shownKnowledge.map(({ drug, cells }) => (
+                      <tr key={drug.compound.id}>
+                        <th scope="row" className="!text-left !text-sm !font-normal !tracking-normal !normal-case">
+                          <Link to={`/compounds/${drug.compound.id}`} className="font-semibold text-botanical hover:text-forest">
+                            {drug.compound.name}
+                          </Link>
+                          <span className="mt-1 block">
+                            <StageBadge stage={drug.stage} />
+                          </span>
+                        </th>
+                        {KNOWLEDGE_KEYS.map((k) => (
+                          <td key={k} className="!text-center">
+                            {cells[k] ? (
+                              <span className="inline-flex items-center gap-1 rounded-full bg-botanical-tint px-2 py-0.5 text-xs font-semibold text-forest">
+                                <Check aria-hidden className="size-3.5" /> {tr('On record')}
+                              </span>
+                            ) : (
+                              <span className="inline-flex items-center gap-1 rounded-full border border-dashed border-gold-ink/50 px-2 py-0.5 text-xs font-semibold text-gold-ink">
+                                <Minus aria-hidden className="size-3.5" /> {tr('Missing')}
+                              </span>
+                            )}
+                          </td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </Card>
+            <p className="mt-3 text-sm text-subtle">
+              {tr('The cells describe the compound itself. Findings about whole-plant preparations are shown on the plant page.')}
+            </p>
+            <div className="mt-4 max-w-xs">
+              <SelectFilter label={tr('Plant')} value={plant} onChange={(v) => set('plant', v)} options={data.plants.map((p) => ({ value: p.id, label: p.latin_name }))} allLabel={tr('All plants')} />
+            </div>
+          </TabPanel>
 
           <TabPanel id="gaps" active={view}>
             <div className="mb-4">
@@ -138,8 +232,8 @@ export default function Opportunities() {
                       <Badge>{GAP_LABEL[q.gap_type]}</Badge>
                       <VerificationBadge status={q.verification_status} />
                     </div>
-                    <p className="mt-3 font-display text-[1.05rem] font-semibold text-forest">{q.title}</p>
-                    <p className="mt-1.5 text-sm leading-relaxed text-ink">{q.rationale}</p>
+                    <p className="mt-3 font-display text-[1.05rem] font-semibold text-forest">{trd(q.title)}</p>
+                    <p className="mt-1.5 text-sm leading-relaxed text-ink">{trd(q.rationale)}</p>
                     <div className="mt-3 flex flex-wrap items-center gap-2 text-xs text-subtle">
                       {q.plant_id && (
                         <Link to={`/plants/${q.plant_id}`} className="font-medium text-botanical hover:text-forest">

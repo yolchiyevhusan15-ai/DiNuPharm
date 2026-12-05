@@ -1,4 +1,5 @@
 import { Fragment, createElement, type ReactNode } from 'react'
+import { CONTENT_UZ } from '../locales/content.uz'
 import { UZ } from '../locales/uz'
 
 /**
@@ -68,6 +69,17 @@ export function tr(key: string, ...args: unknown[]): string {
  */
 export function trc(context: string, key: string, ...args: unknown[]): string {
   return fill(DICT[current][`${key}@${context}`] ?? template(key), args)
+}
+
+/**
+ * Shows a curated record text (a finding, a study design, a plant note) in the interface
+ * language when a translation of that exact text exists; otherwise the text as curated.
+ */
+export function trd(text: string): string
+export function trd(text: string | null | undefined): string | null
+export function trd(text: string | null | undefined): string | null {
+  if (text === null || text === undefined) return null
+  return current === 'uz' ? (CONTENT_UZ[text] ?? UZ[text] ?? text) : text
 }
 
 /** Like `tr`, for text that contains React nodes: returns nodes when an argument is not plain text. */

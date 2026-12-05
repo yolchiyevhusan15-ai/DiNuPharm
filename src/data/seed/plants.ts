@@ -326,4 +326,40 @@ export const plants: Plant[] = [
     native_range: 'Medit. to Central Asia.',
     powo_id: '450084-1',
   }),
+
+  /* ---------- added 2026-12-05: source plants of medicines ----------
+     The POWO taxon pages of these two species have not been read. Their status is therefore
+     taken only from what the cited papers state, and is "uncertain" where they are silent. */
+  plant({
+    id: 'ajuga-turkestanica',
+    latin_name: 'Ajuga turkestanica',
+    author: '(Regel) Briq.',
+    family: 'Lamiaceae',
+    genus: 'Ajuga',
+    plant_order: 'Lamiales',
+    ru_name: 'Живучка туркестанская',
+    description_source_id: null,
+    origin_status: 'native',
+    origin_note:
+      'The cited paper states that the species grows naturally in Uzbekistan and Tajikistan. The POWO taxon page has not been read yet.',
+    origin_source_id: 'guibout-2015',
+    gbif_key: 4931002,
+    verification_status: 'citation_verified',
+  }),
+  plant({
+    id: 'aconitum-leucostomum',
+    latin_name: 'Aconitum leucostomum',
+    author: 'Vorosch.',
+    family: 'Ranunculaceae',
+    genus: 'Aconitum',
+    plant_order: 'Ranunculales',
+    description_source_id: null,
+    origin_status: 'uncertain',
+    origin_note:
+      'Raw material of allapinin, a medicine developed at the Institute of the Chemistry of Plant Substances in Tashkent. No source confirming that the species grows in Uzbekistan has been read yet.',
+    origin_source_id: null,
+    parts_used: ['Aerial parts'],
+    parts_source_id: 'sadikov-1988',
+    verification_status: 'citation_verified',
+  }),
 ]

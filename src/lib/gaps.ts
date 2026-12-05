@@ -1,7 +1,7 @@
 import type { DataIndex } from './data'
 import { HUMAN_EVIDENCE, PHASE_LABEL } from './labels'
 import { ADME_PHASES, type AdmePhase, type Compound, type Dataset, type EvidenceLevel, type GapType, type Plant } from './types'
-import { tr } from './i18n'
+import { tr, trd } from './i18n'
 
 /**
  * Gaps are computed from what DiNuPharm currently holds. A gap therefore means
@@ -137,7 +137,7 @@ export function deriveGaps(data: Dataset, index: DataIndex): DerivedGap[] {
         id: `origin-${plant.id}`,
         type: 'distribution',
         title: tr('Origin status of {0} in Uzbekistan is uncertain', plant.latin_name),
-        detail: plant.origin_note ?? tr('No source confirming native, cultivated or introduced status has been recorded.'),
+        detail: trd(plant.origin_note) ?? tr('No source confirming native, cultivated or introduced status has been recorded.'),
         plant,
       })
     if (!plant.conservation_status)

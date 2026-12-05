@@ -10,6 +10,23 @@ import { tr } from '../../lib/i18n'
  */
 export function EvidenceLadder({ maturity, compact }: { maturity: Maturity; compact?: boolean }) {
   const summary = EVIDENCE_ORDER.map((l) => `${EVIDENCE_LABEL[l]}: ${maturity.counts[l]}`).join('; ')
+  if (!compact)
+    return (
+      <div>
+        <p className="mb-1.5 text-xs font-semibold tracking-wide text-subtle uppercase">{tr('Findings on record by evidence category')}</p>
+        <ul className="grid grid-cols-3 gap-1.5 sm:grid-cols-6">
+          {EVIDENCE_ORDER.map((level) => {
+            const n = maturity.counts[level]
+            return (
+              <li key={level} title={EVIDENCE_LABEL[level]} className={cx('rounded-lg border px-2 py-1.5', n > 0 ? 'border-botanical/40 bg-botanical-tint/70' : 'border-line bg-white')}>
+                <span className={cx('block font-display text-base leading-tight font-bold tabular-nums', n > 0 ? 'text-forest' : 'text-muted')}>{n}</span>
+                <span className={cx('block text-[0.7rem] leading-tight', n > 0 ? 'text-forest' : 'text-subtle')}>{EVIDENCE_SHORT[level]}</span>
+              </li>
+            )
+          })}
+        </ul>
+      </div>
+    )
   return (
     <div>
       <div className="flex gap-1" role="img" aria-label={tr('Curated evidence — {0}; narrative reviews: {1}', summary, maturity.counts.narrative_review)}>

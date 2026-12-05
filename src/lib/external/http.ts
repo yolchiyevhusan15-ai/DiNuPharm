@@ -1,3 +1,5 @@
+import { tr } from '../i18n'
+
 /**
  * Shared helpers for the public scientific APIs DiNuPharm reads from the browser.
  * Every source is queued separately so its documented rate limit is respected,
@@ -38,15 +40,15 @@ async function run(url: string, o: Options): Promise<unknown> {
   const timer = setTimeout(() => controller.abort(), o.timeoutMs ?? 20000)
   try {
     const res = await fetch(url, { signal: controller.signal, headers: { Accept: o.as === 'text' ? 'text/plain' : 'application/json', ...o.headers } })
-    if (res.status === 404) throw new ExternalApiError(o.source, `${o.source} has no record for this request.`, 404)
-    if (res.status === 429) throw new ExternalApiError(o.source, `${o.source} is rate-limiting requests. Please try again in a minute.`, 429)
-    if (!res.ok) throw new ExternalApiError(o.source, `${o.source} answered with an error (HTTP ${res.status}).`, res.status)
+    if (res.status === 404) throw new ExternalApiError(o.source, tr('{0} has no record for this request.', o.source), 404)
+    if (res.status === 429) throw new ExternalApiError(o.source, tr('{0} is rate-limiting requests. Please try again in a minute.', o.source), 429)
+    if (!res.ok) throw new ExternalApiError(o.source, tr('{0} answered with an error (HTTP {1}).', o.source, res.status), res.status)
     return o.as === 'text' ? await res.text() : await res.json()
   } catch (e) {
     if (e instanceof ExternalApiError) throw e
     if (e instanceof DOMException && e.name === 'AbortError')
-      throw new ExternalApiError(o.source, `${o.source} did not answer in time.`)
-    throw new ExternalApiError(o.source, `${o.source} could not be reached. Check the network connection.`)
+      throw new ExternalApiError(o.source, tr('{0} did not answer in time.', o.source))
+    throw new ExternalApiError(o.source, tr('{0} could not be reached. Check the network connection.', o.source))
   } finally {
     clearTimeout(timer)
   }

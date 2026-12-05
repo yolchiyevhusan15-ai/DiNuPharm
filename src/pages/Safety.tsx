@@ -6,7 +6,7 @@ import { SubjectLink } from '../components/records'
 import { Card, EvidenceBadge, Notice, PageHeader, SectionTitle } from '../components/ui'
 import { useData } from '../lib/data'
 import { plantMaturity } from '../lib/gaps'
-import { tr, trn } from '../lib/i18n'
+import { tr, trd, trn } from '../lib/i18n'
 
 export default function Safety() {
   const { data, index } = useData()
@@ -48,8 +48,8 @@ export default function Safety() {
                     <td>
                       <SubjectLink claim={c} />
                     </td>
-                    <td className="min-w-[18rem] text-sm">{c.statement}</td>
-                    <td className="min-w-[12rem] text-sm">{c.mechanism ?? <span className="text-subtle italic">{tr('Not yet established')}</span>}</td>
+                    <td className="min-w-[18rem] text-sm">{trd(c.statement)}</td>
+                    <td className="min-w-[12rem] text-sm">{trd(c.mechanism) ?? <span className="text-subtle italic">{tr('Not yet established')}</span>}</td>
                     <td>
                       <EvidenceBadge level={c.evidence_level} />
                     </td>

@@ -1,4 +1,4 @@
-import { AlertTriangle, ArrowUpRight, CheckCircle2, CircleDashed, Info, Search, X } from 'lucide-react'
+import { AlertTriangle, ArrowUpRight, CheckCircle2, CircleDashed, Info, Search, SlidersHorizontal, X } from 'lucide-react'
 import {
   createContext,
   useCallback,
@@ -24,7 +24,7 @@ import {
   formulaParts,
 } from '../lib/labels'
 import type { EvidenceLevel, OriginStatus, RecordStatus, VerificationStatus } from '../lib/types'
-import { tr, trn } from '../lib/i18n'
+import { tr, trd, trn } from '../lib/i18n'
 
 export const cx = (...parts: (string | false | null | undefined)[]) => parts.filter(Boolean).join(' ')
 
@@ -75,8 +75,8 @@ export function PageHeader({
 
 export function SectionTitle({ children, hint, action }: { children: ReactNode; hint?: ReactNode; action?: ReactNode }) {
   return (
-    <div className="mb-3 flex items-end justify-between gap-3">
-      <div>
+    <div className="mb-3 flex flex-col gap-1.5 sm:flex-row sm:items-end sm:justify-between sm:gap-3">
+      <div className="min-w-0">
         <h2 className="text-lg font-semibold">{children}</h2>
         {hint && <p className="mt-0.5 text-sm text-subtle">{hint}</p>}
       </div>
@@ -143,7 +143,7 @@ export function Badge({ tone = 'neutral', children, title, className }: { tone?:
       title={title}
       className={cx('inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-xs font-medium whitespace-nowrap', TONE[tone], className)}
     >
-      {typeof children === 'string' ? tr(children) : children}
+      {typeof children === 'string' ? trd(children) : children}
     </span>
   )
 }
@@ -420,7 +420,7 @@ export function SelectFilter({
         <option value="">{allLabel}</option>
         {options.map((o) => (
           <option key={o.value} value={o.value}>
-            {tr(o.label)}
+            {trd(o.label)}
           </option>
         ))}
       </select>
@@ -428,10 +428,23 @@ export function SelectFilter({
   )
 }
 
+/**
+ * Filters for a list. On a phone only the first control (the search) is shown until the
+ * reader asks for the rest, so the results stay within reach.
+ */
 export function FilterBar({ children, activeCount, onReset }: { children: ReactNode; activeCount: number; onReset: () => void }) {
+  const [open, setOpen] = useState(false)
   return (
     <Card className="mb-5" padded={false}>
-      <div className="grid gap-3 p-4 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-6">{children}</div>
+      <div className={cx('grid gap-3 p-4 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-6', !open && 'max-sm:[&>*:not(:first-child)]:hidden')}>{children}</div>
+      <button
+        type="button"
+        aria-expanded={open}
+        onClick={() => setOpen((v) => !v)}
+        className="flex min-h-11 w-full items-center justify-center gap-1.5 border-t border-line px-4 text-sm font-semibold text-botanical sm:hidden"
+      >
+        <SlidersHorizontal aria-hidden className="size-4" /> {open ? tr('Hide filters') : tr('More filters')}
+      </button>
       {activeCount > 0 && (
         <div className="flex items-center justify-between border-t border-line px-4 py-2 text-sm">
           <span className="text-subtle">

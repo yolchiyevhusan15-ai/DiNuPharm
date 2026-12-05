@@ -25,7 +25,9 @@ const expectText = async (page, text) => page.getByText(text, { exact: false }).
 
   await step('dashboard shows statistics from real records', async () => {
     await page.goto(BASE + '/')
-    await expectText(page, 'Welcome to DiNuPharm')
+    await expectText(page, 'Medicines from the plants of Uzbekistan')
+    await expectText(page, 'From plant to medicine')
+    await page.getByRole('link', { name: /Galantamine/ }).first().waitFor()
     await expectText(page, 'Plant species')
   })
 
@@ -41,7 +43,7 @@ const expectText = async (page, text) => page.getByText(text, { exact: false }).
   await step('plant profile tabs work with mouse and keyboard and keep their address', async () => {
     await page.getByRole('tab', { name: /Pharmacokinetics/ }).click()
     await page.waitForURL('**tab=pharmacokinetics')
-    await expectText(page, 'ADME')
+    await page.getByRole('tabpanel').getByText('Absorption', { exact: false }).first().waitFor({ timeout: 5000 })
     await page.keyboard.press('ArrowRight')
     await page.waitForURL('**tab=safety')
     await expectText(page, 'Research reference, not medical advice')
@@ -51,15 +53,32 @@ const expectText = async (page, text) => page.getByText(text, { exact: false }).
 
   await step('catalog filters narrow the list and can be cleared', async () => {
     await page.goto(BASE + '/plants')
-    await expectText(page, '15 of 15 species')
+    await expectText(page, '17 of 17 species')
     await page.getByLabel('Family').selectOption('Lamiaceae')
-    await expectText(page, 'of 15 species')
+    await expectText(page, 'of 17 species')
     const n = await page.locator('a[href^="/plants/"]').count()
     if (n < 1 || n >= 12) throw new Error('unexpected result count ' + n)
     await page.getByLabel('Search plants by name').fill('zzzz')
     await expectText(page, 'No plant matches these filters')
     await page.getByRole('button', { name: 'Clear filters' }).first().click()
-    await expectText(page, '15 of 15 species')
+    await expectText(page, '17 of 17 species')
+  })
+
+  await step('a medicine can be followed from its use to its pharmacokinetics and open questions', async () => {
+    await page.goto(BASE + '/compounds')
+    await page.getByRole('button', { name: /^Medicine in use/ }).click()
+    await expectText(page, '2 of 19 compounds')
+    await page.getByRole('link', { name: /Galantamine/ }).first().click()
+    await page.waitForURL('**/compounds/galantamine')
+    await expectText(page, 'At a glance')
+    await expectText(page, 'What it is used for')
+    await expectText(page, 'What still has to be studied')
+    await page.goto(BASE + '/compounds/hyperforin')
+    await expectText(page, 'not for the pure compound')
+    await page.goto(BASE + '/opportunities')
+    await page.getByRole('table', { name: 'Knowledge map' }).waitFor()
+    await page.goto(BASE + '/plants/ungernia-victoris')
+    await expectText(page, 'Medicines and compounds from this plant')
   })
 
   await step('compound profile shows gaps and a readable error when PubChem is unreachable', async () => {
@@ -177,8 +196,10 @@ const expectText = async (page, text) => page.getByText(text, { exact: false }).
     const nav = p.getByRole('navigation', { name: /primary|mobile/i }).last()
     await nav.getByRole('link', { name: 'Plants' }).click()
     await p.waitForURL('**/plants')
-    await p.getByRole('button', { name: 'More' }).click()
-    await p.getByRole('dialog').getByRole('link', { name: /PhytoADME/ }).click()
+    await nav.getByRole('link', { name: 'Medicines' }).click()
+    await p.waitForURL('**/compounds')
+    await p.getByRole('button', { name: 'More', exact: true }).click()
+    await p.getByRole('dialog').getByRole('link', { name: /Pharmacokinetics/ }).click()
     await p.waitForURL('**/adme')
     const overflow = await p.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
     if (overflow > 1) throw new Error('horizontal overflow ' + overflow)

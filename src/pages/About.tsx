@@ -6,7 +6,7 @@ import { INTEGRATIONS, MATRIX_CHECKED } from '../data/integrations'
 import { useAuth } from '../lib/auth'
 import { EVIDENCE_HELP, ORIGIN_LABEL, VERIFICATION_HELP, formatDate } from '../lib/labels'
 import { EVIDENCE_LEVELS, ORIGIN_STATUSES, VERIFICATION_STATUSES } from '../lib/types'
-import { tr, trn } from '../lib/i18n'
+import { tr, trd, trn } from '../lib/i18n'
 
 const MODE = { live: { label: tr('Live API'), tone: 'green' }, curated: { label: tr('Curated by hand'), tone: 'gold' }, link: { label: tr('Link only'), tone: 'neutral' } } as const
 
@@ -131,16 +131,16 @@ export default function About() {
                 <tr key={s.source}>
                   <th scope="row" className="text-left align-top">
                     <ExternalLink href={s.url}>{s.source}</ExternalLink>
-                    <p className="mt-0.5 max-w-44 text-xs font-normal text-subtle">{s.provider}</p>
+                    <p className="mt-0.5 max-w-44 text-xs font-normal text-subtle">{trd(s.provider)}</p>
                   </th>
                   <td className="align-top">
                     <Badge tone={MODE[s.mode].tone}>{MODE[s.mode].label}</Badge>
                   </td>
-                  <td className="max-w-56 align-top text-sm">{s.access}</td>
-                  <td className="max-w-40 align-top text-sm">{s.auth}</td>
-                  <td className="max-w-52 align-top text-sm">{s.licence}</td>
-                  <td className="max-w-60 align-top text-sm">{s.limits}</td>
-                  <td className="max-w-48 align-top text-sm">{s.modules}</td>
+                  <td className="max-w-56 align-top text-sm">{trd(s.access)}</td>
+                  <td className="max-w-40 align-top text-sm">{trd(s.auth)}</td>
+                  <td className="max-w-52 align-top text-sm">{trd(s.licence)}</td>
+                  <td className="max-w-60 align-top text-sm">{trd(s.limits)}</td>
+                  <td className="max-w-48 align-top text-sm">{trd(s.modules)}</td>
                 </tr>
               ))}
             </tbody>

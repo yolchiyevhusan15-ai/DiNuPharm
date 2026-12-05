@@ -3,16 +3,25 @@ import { Link } from 'react-router'
 import { REGIONS } from '../data/regions'
 import { useData } from '../lib/data'
 import type { ReferenceLink } from '../lib/external/links'
-import { compoundMaturity, plantMaturity } from '../lib/gaps'
+import { compoundMaturity, plantMaturity, type Maturity } from '../lib/gaps'
 import { EVIDENCE_LABEL, EVIDENCE_ORDER, PHASE_LABEL, formatDate } from '../lib/labels'
 import type { AdmeRecord, Claim, Compound, EvidenceLevel, Plant } from '../lib/types'
 import { Cite } from './Cite'
 import { PlantPhoto } from './PlantPhoto'
 import { Badge, Card, EvidenceBadge, ExternalLink, Formula, Latin, NotEstablished, OriginBadge, Value, VerificationBadge } from './ui'
 import { EvidenceLadder } from './viz/EvidenceLadder'
-import { tr, trn } from '../lib/i18n'
+import { tr, trd, trn } from '../lib/i18n'
 
 /* ------------------------------------------------------------- cards */
+
+/** How far the evidence for a plant or compound goes, in one plain phrase. */
+export function evidenceSummary(m: Maturity): string {
+  if (m.total === 0) return tr('No findings entered yet')
+  if (m.hasHuman) return tr('Studied in people')
+  if (m.counts.animal + m.counts.in_vitro > 0) return tr('Laboratory and animal studies only')
+  if (m.counts.narrative_review > 0) return tr('Described in reviews only')
+  return tr('Traditional use only')
+}
 
 export function PlantCard({ plant, photo = true }: { plant: Plant; photo?: boolean }) {
   const { index } = useData()
@@ -36,7 +45,7 @@ export function PlantCard({ plant, photo = true }: { plant: Plant; photo?: boole
         <p className="mt-0.5 text-sm text-subtle">
           {[plant.uz_name, plant.ru_name, plant.en_name].filter(Boolean).join(' · ') || tr('Common name not recorded')}
         </p>
-        {plant.life_form && <p className="mt-2 line-clamp-2 text-sm text-ink">{plant.life_form}</p>}
+        {plant.life_form && <p className="mt-2 line-clamp-2 text-sm text-ink">{trd(plant.life_form)}</p>}
         <p className="mt-2 text-xs text-muted">
           {trn('{0} · {1} compound{2} linked', plant.family, compounds, compounds === 1 ? '' : 's')}
         </p>
@@ -48,9 +57,9 @@ export function PlantCard({ plant, photo = true }: { plant: Plant; photo?: boole
               : tr('No curated occurrence record yet')}
           </span>
         </p>
-        <div className="mt-auto pt-4">
-          <EvidenceLadder maturity={m} compact />
-        </div>
+        <p className="mt-auto pt-4">
+          <Badge tone={m.hasHuman ? 'green' : m.total > 0 ? 'info' : 'neutral'}>{evidenceSummary(m)}</Badge>
+        </p>
         <p className="mt-3 flex items-center gap-1 border-t border-line pt-3 text-sm font-semibold text-botanical group-hover:text-forest">
           {tr('Open profile')}
           <ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-0.5" />
@@ -134,20 +143,20 @@ export function ClaimCard({ claim, showSubject = true }: { claim: Claim; showSub
           </span>
         )}
       </div>
-      <p className="mt-3 text-[0.95rem] leading-relaxed text-ink">{claim.statement}</p>
+      <p className="mt-3 text-[0.95rem] leading-relaxed text-ink">{trd(claim.statement)}</p>
       <dl className="mt-3 grid gap-x-6 gap-y-2 text-sm sm:grid-cols-[8.5rem_1fr]">
         <dt className="font-medium text-subtle">{tr('Mechanism')}</dt>
         <dd>
-          <Value>{claim.mechanism}</Value>
+          <Value>{trd(claim.mechanism)}</Value>
         </dd>
         <dt className="font-medium text-subtle">{tr('Study design')}</dt>
         <dd>
-          <Value>{claim.study_design}</Value>
+          <Value>{trd(claim.study_design)}</Value>
         </dd>
         {claim.limitations && (
           <>
             <dt className="font-medium text-subtle">{tr('Limitations')}</dt>
-            <dd>{claim.limitations}</dd>
+            <dd>{trd(claim.limitations)}</dd>
           </>
         )}
       </dl>
@@ -215,14 +224,14 @@ export function AdmeTable({ records, showCompound = true }: { records: AdmeRecor
                 </td>
               )}
               <td>{PHASE_LABEL[r.phase]}</td>
-              <td className="font-medium">{r.parameter}</td>
+              <td className="font-medium">{trd(r.parameter)}</td>
               <td className="tabular-nums">{r.value ? `${r.value}${r.unit ? ` ${r.unit}` : ''}` : <NotEstablished />}</td>
-              <td className="min-w-[18rem] text-sm">{r.finding ?? <NotEstablished />}</td>
+              <td className="min-w-[18rem] text-sm">{r.finding ? trd(r.finding) : <NotEstablished />}</td>
               <td>
-                <Value>{[r.species, r.route].filter(Boolean).join(' · ')}</Value>
+                <Value>{[r.species, r.route].filter(Boolean).map((x) => trd(x)).join(' · ')}</Value>
               </td>
               <td>
-                <Value>{[r.dose, r.formulation].filter(Boolean).join(' · ')}</Value>
+                <Value>{[r.dose, r.formulation].filter(Boolean).map((x) => trd(x)).join(' · ')}</Value>
               </td>
               <td>
                 <Badge tone={r.data_type === 'predicted' ? 'warn' : r.data_type === 'experimental' ? 'green' : 'neutral'}>
@@ -260,7 +269,7 @@ export function SourceLinks({ links }: { links: ReferenceLink[] }) {
           <p className="mt-1 text-sm">
             <ExternalLink href={l.url}>{l.label}</ExternalLink>
           </p>
-          <p className="mt-0.5 text-xs text-subtle">{l.note}</p>
+          <p className="mt-0.5 text-xs text-subtle">{trd(l.note)}</p>
         </li>
       ))}
     </ul>

@@ -29,7 +29,7 @@ import { abstractFor, searchEuropePmc, searchPubMed } from '../lib/external/lite
 import { useAsync } from '../lib/hooks'
 import { VERIFICATION_LABEL, formatDate } from '../lib/labels'
 import { SOURCE_TYPES, VERIFICATION_STATUSES, type Source } from '../lib/types'
-import { tr, trn } from '../lib/i18n'
+import { tr, trd, trn } from '../lib/i18n'
 
 const TYPE_LABEL: Record<Source['source_type'], string> = {
   journal_article: tr('Journal article'),
@@ -296,7 +296,7 @@ function SourceDetail({ source, onClose }: { source: Source; onClose: () => void
                     <EvidenceBadge level={c.evidence_level} />
                     <SubjectLink claim={c} />
                   </div>
-                  {c.statement}
+                  {trd(c.statement)}
                 </li>
               ))}
               {adme.map((a) => (

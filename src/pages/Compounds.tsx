@@ -1,12 +1,13 @@
 import { useMemo } from 'react'
 import { useSearchParams } from 'react-router'
-import { CompoundCard } from '../components/records'
-import { Button, EmptyState, ErrorState, FilterBar, PageHeader, SearchInput, SelectFilter, SkeletonCards } from '../components/ui'
+import { DrugCard, STAGE_LABEL } from '../components/drugs'
+import { Button, EmptyState, ErrorState, FilterBar, PageHeader, SearchInput, SelectFilter, SkeletonCards, cx } from '../components/ui'
 import { useData } from '../lib/data'
+import { allDrugs, type DrugStage } from '../lib/drugs'
 import { compoundMaturity } from '../lib/gaps'
 import { tr, trn } from '../lib/i18n'
 
-const KEYS = ['q', 'class', 'plant', 'evidence'] as const
+const KEYS = ['q', 'class', 'plant', 'evidence', 'stage'] as const
 const EVIDENCE_OPTIONS = [
   { value: 'human', label: tr('Has human evidence') },
   { value: 'adme', label: tr('Has pharmacokinetic data') },
@@ -28,6 +29,7 @@ export default function Compounds() {
   const cls = get('class')
   const plant = get('plant')
   const evidence = get('evidence')
+  const stage = get('stage') as DrugStage | ''
 
   const classes = useMemo(() => [...new Set(data.compounds.map((c) => c.compound_class))].sort(), [data.compounds])
   const plants = useMemo(
@@ -60,13 +62,36 @@ export default function Compounds() {
       .sort((a, b) => a.name.localeCompare(b.name))
   }, [data.compounds, index, q, cls, plant, evidence])
 
+  const drugs = useMemo(() => {
+    const keep = new Set(results.map((c) => c.id))
+    return allDrugs(data, index).filter((d) => keep.has(d.compound.id))
+  }, [results, data, index])
+  const shown = stage ? drugs.filter((d) => d.stage === stage) : drugs
+  const STAGES: DrugStage[] = ['medicine', 'investigational', 'studied']
+
   return (
     <>
       <PageHeader
-        eyebrow={tr('Phytochemistry')}
-        title={tr('Bioactive compounds')}
-        lead={tr('Flavonoids, alkaloids, saponins, glycosides, terpenoids and phenolic compounds linked to their source plants. Identifiers are compared live with PubChem on each compound page.')}
+        eyebrow={tr('Medicines & Compounds')}
+        title={tr('Medicines and compounds from the plants')}
+        lead={tr('For each compound isolated from these plants: which plant it comes from, what it is used for, how the body handles it and what is still unknown. A compound is called a medicine only when a sourced record says so.')}
       />
+      <div role="group" aria-label={tr('Show')} className="mb-4 flex flex-wrap gap-2">
+        {(['', ...STAGES] as const).map((s) => (
+          <button
+            key={s || 'all'}
+            type="button"
+            aria-pressed={stage === s}
+            onClick={() => set('stage', s)}
+            className={cx(
+              'min-h-10 rounded-full border px-4 text-sm font-semibold transition-colors',
+              stage === s ? 'border-forest bg-forest text-white' : 'border-line bg-white text-forest hover:border-botanical',
+            )}
+          >
+            {s ? STAGE_LABEL[s] : tr('All')} <span className={cx('ml-1 tabular-nums', stage === s ? 'text-white/80' : 'text-subtle')}>{s ? drugs.filter((d) => d.stage === s).length : drugs.length}</span>
+          </button>
+        ))}
+      </div>
       <FilterBar activeCount={KEYS.filter((k) => get(k)).length} onReset={() => setParams({}, { replace: true })}>
         <div className="sm:col-span-2 xl:col-span-3">
           <span className="mb-1 block text-xs font-semibold text-subtle">{tr('Search')}</span>
@@ -80,12 +105,12 @@ export default function Compounds() {
         <ErrorState title={tr('Compounds could not be loaded')} message={error} onRetry={() => void reload()} />
       ) : loading ? (
         <SkeletonCards />
-      ) : results.length === 0 ? (
+      ) : shown.length === 0 ? (
         <EmptyState
           title={tr('No compound matches these filters')}
           action={
             <Button variant="primary" onClick={() => setParams({}, { replace: true })}>
-              Clear filters
+              {tr('Clear filters')}
             </Button>
           }
         >
@@ -94,11 +119,11 @@ export default function Compounds() {
       ) : (
         <>
           <p className="mb-3 text-sm text-subtle" role="status">
-            {trn('{0} of {1} compounds', results.length, data.compounds.length)}
+            {trn('{0} of {1} compounds', shown.length, data.compounds.length)}
           </p>
-          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-            {results.map((c) => (
-              <CompoundCard key={c.id} compound={c} />
+          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+            {shown.map((d) => (
+              <DrugCard key={d.compound.id} drug={d} />
             ))}
           </div>
         </>

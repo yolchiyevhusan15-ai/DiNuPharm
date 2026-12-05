@@ -2,6 +2,7 @@ import { ChevronLeft, Download } from 'lucide-react'
 import { lazy, Suspense, useEffect, useMemo, useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router'
 import { Cite, ReferenceItem } from '../components/Cite'
+import { DrugRow } from '../components/drugs'
 import { LiteraturePanel, LotusCompoundsPanel, TrialsPanel } from '../components/live'
 import { PlantPhoto } from '../components/PlantPhoto'
 import { AdmeTable, ClaimCard, ClaimsByEvidence, PlantCard, SourceLinks } from '../components/records'
@@ -37,13 +38,14 @@ import { download, exportSources } from '../lib/citation'
 import { useData } from '../lib/data'
 import { searchOccurrences } from '../lib/external/gbif'
 import { plantLinks } from '../lib/external/links'
+import { summariseDrug } from '../lib/drugs'
 import { plantMaturity } from '../lib/gaps'
 import { loadRegions, type RegionCollection } from '../lib/geo'
 import { recordRecentPlant, useAsync } from '../lib/hooks'
 import { BASIS_LABEL, GAP_LABEL, ORIGIN_LABEL, formatDate } from '../lib/labels'
 import { curatedPoint, livePoint } from '../lib/mapPoints'
 import type { AdmePhase, Plant, Source } from '../lib/types'
-import { tr, trc, trn } from '../lib/i18n'
+import { tr, trc, trd, trn } from '../lib/i18n'
 
 const UzMap = lazy(() => import('../components/viz/UzMap'))
 
@@ -105,6 +107,7 @@ export default function PlantProfile() {
       sources,
       related,
       maturity: plantMaturity(plant, index),
+      drugs: compoundIds.flatMap((c) => (index.compound.get(c) ? [summariseDrug(index.compound.get(c)!, data, index)] : [])),
     }
   }, [plant, index, data])
 
@@ -120,7 +123,7 @@ export default function PlantProfile() {
     )
   if (!plant || !view)
     return (
-      <EmptyState title={tr('Plant not found')} action={<LinkButton to="/plants" variant="primary">Back to the catalog</LinkButton>}>
+      <EmptyState title={tr('Plant not found')} action={<LinkButton to="/plants" variant="primary">{tr('Back to the catalog')}</LinkButton>}>
         {trn('No published plant has the identifier “{0}”. It may have been archived or is still in review.', id)}
       </EmptyState>
     )
@@ -200,8 +203,8 @@ export default function PlantProfile() {
                       </span>
                     ),
                   },
-                  { term: tr('Native range'), value: <Value>{plant.native_range}</Value> },
-                  { term: tr('Life form'), value: <Value>{plant.life_form}</Value> },
+                  { term: tr('Native range'), value: <Value>{trd(plant.native_range)}</Value> },
+                  { term: tr('Life form'), value: <Value>{trd(plant.life_form)}</Value> },
                   {
                     term: tr('Parts used'),
                     value: plant.parts_used.length ? (
@@ -216,7 +219,7 @@ export default function PlantProfile() {
                     term: tr('Conservation status'),
                     value: plant.conservation_status ? (
                       <span className="flex flex-wrap items-center gap-2">
-                        {plant.conservation_status} <Cite id={plant.conservation_source_id} />
+                        {trd(plant.conservation_status)} <Cite id={plant.conservation_source_id} />
                       </span>
                     ) : (
                       <NotEstablished />
@@ -225,6 +228,20 @@ export default function PlantProfile() {
                   { term: tr('Regions with records'), value: regionSummary(view.occurrences.map((o) => o.region_id)) },
                 ]}
               />
+            </Card>
+            <Card>
+              <SectionTitle hint={tr('What it is used for and how the body handles it')}>{tr('Medicines and compounds from this plant')}</SectionTitle>
+              {view.drugs.length === 0 ? (
+                <p className="text-sm text-subtle">
+                  <NotEstablished /> {tr('No compound has been linked to this plant yet.')}
+                </p>
+              ) : (
+                <div className="space-y-2.5">
+                  {view.drugs.map((d) => (
+                    <DrugRow key={d.compound.id} drug={d} />
+                  ))}
+                </div>
+              )}
             </Card>
             <Card>
               <SectionTitle hint={tr('What DiNuPharm currently holds for this species and its linked compounds')}>{tr('Evidence at a glance')}</SectionTitle>
@@ -275,12 +292,12 @@ export default function PlantProfile() {
                   term: tr('Synonyms'),
                   value: plant.synonyms.length ? <i className="latin">{plant.synonyms.join('; ')}</i> : <NotEstablished label={tr('None recorded yet')} />,
                 },
-                { term: tr('Life form'), value: <Value>{plant.life_form}</Value> },
+                { term: tr('Life form'), value: <Value>{trd(plant.life_form)}</Value> },
                 {
                   term: tr('Morphology'),
                   value: plant.description ? (
                     <span>
-                      {plant.description} <Cite id={plant.description_source_id} />
+                      {trd(plant.description)} <Cite id={plant.description_source_id} />
                     </span>
                   ) : (
                     <NotEstablished />
@@ -345,14 +362,14 @@ export default function PlantProfile() {
                         <Link to={`/compounds/${l.compound_id}`} className="font-semibold text-botanical hover:text-forest">
                           {c?.name ?? l.compound_id}
                         </Link>
-                        {l.note && <p className="mt-0.5 max-w-sm text-xs text-subtle">{l.note}</p>}
+                        {l.note && <p className="mt-0.5 max-w-sm text-xs text-subtle">{trd(l.note)}</p>}
                       </td>
                       <td>{c?.compound_class ?? <NotEstablished />}</td>
                       <td>
                         <Formula value={c?.formula ?? null} />
                       </td>
                       <td>
-                        <Value>{l.plant_part}</Value>
+                        <Value>{trd(l.plant_part)}</Value>
                       </td>
                       <td>{l.concentration ? `${l.concentration}${l.concentration_unit ? ` ${l.concentration_unit}` : ''}` : <NotEstablished />}</td>
                       <td>
@@ -408,8 +425,8 @@ export default function PlantProfile() {
                       <Badge tone="warn">{q.origin === 'ai_hypothesis' ? tr('AI-suggested hypothesis') : tr('Curator question')}</Badge>
                       <Badge>{GAP_LABEL[q.gap_type]}</Badge>
                     </div>
-                    <p className="font-display font-semibold text-forest">{q.title}</p>
-                    <p className="mt-1 text-sm text-ink">{q.rationale}</p>
+                    <p className="font-display font-semibold text-forest">{trd(q.title)}</p>
+                    <p className="mt-1 text-sm text-ink">{trd(q.rationale)}</p>
                     <p className="mt-2 flex flex-wrap items-center gap-2 text-xs text-subtle">
                       {tr('Based on')}
                       {q.source_ids.map((s) => (
@@ -548,13 +565,13 @@ function Distribution({ plant, curated }: { plant: Plant; curated: MapPoint[] })
           <Cite id={plant.origin_source_id} />
         </div>
         <p className="mt-2 text-sm text-ink">
-          {plant.origin_note ??
+          {trd(plant.origin_note) ??
             (plant.origin_status === 'uncertain'
               ? tr('No source confirming native, cultivated or introduced status has been recorded.')
               : tr('Recorded as {0} in Uzbekistan according to the cited source.', ORIGIN_LABEL[plant.origin_status].toLowerCase()))}
         </p>
         <p className="mt-2 text-sm text-subtle">
-          {tr('Native range:')} <Value>{plant.native_range}</Value>
+          {tr('Native range:')} <Value>{trd(plant.native_range)}</Value>
         </p>
         <p className="mt-3 text-xs text-subtle">
           {tr('Native, cultivated, introduced and uncertain are recorded separately. An occurrence record alone is never treated as proof of native status.')}
