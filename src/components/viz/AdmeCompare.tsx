@@ -95,9 +95,12 @@ export function AdmeCompare({ records }: { records: AdmeRecord[] }) {
       key: r.id,
       text: `${name} (${context})`,
       label: (
-        <Link to={`/compounds/${r.compound_id}`} className="font-medium text-botanical hover:text-forest" title={context}>
-          {name}
-        </Link>
+        <span title={context}>
+          <Link to={`/compounds/${r.compound_id}`} className="font-medium text-botanical hover:text-forest">
+            {name}
+          </Link>
+          {speciesOf(r).length > 0 && <span className="text-subtle"> · {speciesOf(r).map((x) => tr(capital(x))).join(', ')}</span>}
+        </span>
       ),
       value: n,
     })
