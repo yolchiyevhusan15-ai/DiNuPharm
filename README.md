@@ -15,12 +15,12 @@ evidence category. Where nothing has been curated the interface says
 | --- | --- | --- |
 | Dashboard | `/` | Counts, evidence overview, featured species, open research gaps |
 | Medicinal Plants | `/plants`, `/plants/:id` | Search and filter; profile with eight tabs (overview, botany, distribution, phytochemistry, pharmacology, pharmacokinetics, safety, references) |
-| Phytochemistry | `/compounds`, `/compounds/:id` | Compound records, 3D structure from PubChem, plant sources, LOTUS occurrences |
+| Medicines & Compounds | `/compounds`, `/compounds/:id` | For each compound: source plant, use, key pharmacokinetic values and open questions; then identity, 3D structure from PubChem, LOTUS occurrences |
 | Pharmacology | `/pharmacology` | Claims separated into traditional use, in vitro, animal, case report, clinical trial and review |
 | PhytoADME | `/adme` | Pharmacokinetic findings by phase, with species, route, formulation and study design; filters for compound, stage, species, study design and data type; study comparison charts |
 | Safety & Interactions | `/safety` | Adverse effects, toxicity, drug interactions |
 | GeoPhyto Map | `/map` | Curated GBIF occurrences on a Leaflet map, with live GBIF search |
-| Research Opportunities | `/opportunities` | Gaps computed from the data, plus AI suggestions labelled as hypotheses |
+| Promising Directions | `/opportunities` | Knowledge map (what is on record and what is missing per compound), gaps computed from the data, AI suggestions labelled as hypotheses |
 | Research Library | `/library` | References with DOI, PMID, citation export (BibTeX, RIS), live Europe PMC and PubMed search |
 | Compound Comparison | `/compare` | Side-by-side comparison of up to four compounds |
 | Methodology | `/about` | Evidence rules and the source integration matrix |
@@ -36,9 +36,12 @@ set to Uzbek starts in Uzbek, every other browser in English.
   when it contains React nodes) from `src/lib/i18n.tsx` and add its Uzbek text to
   `src/locales/uz.ts`. Placeholders are written `{0}`, `{1}`.
 - `npm test` fails if a string used in the code has no Uzbek entry (`src/lib/i18n.test.ts`).
-- Only the interface is translated. Curated scientific records (findings, limitations,
-  reference titles) are shown as curated, in English. Controlled vocabularies (evidence
-  levels, compound classes, finding categories, plant parts) are translated.
+- Curated scientific records (findings, limitations, pharmacokinetic notes, research
+  questions, plant notes) of the starting dataset have Uzbek versions in
+  `src/locales/content.uz.ts`, keyed by the English text and shown through `trd()`. The
+  English text stays the reference; a record added later without an entry there is shown
+  as written. `npm test` fails if a text of the starting dataset has no Uzbek version.
+  Reference titles stay in their original language.
 - The curation workspace under `/admin` is still English only.
 
 ## Requirements

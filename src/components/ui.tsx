@@ -24,7 +24,7 @@ import {
   formulaParts,
 } from '../lib/labels'
 import type { EvidenceLevel, OriginStatus, RecordStatus, VerificationStatus } from '../lib/types'
-import { tr, trn } from '../lib/i18n'
+import { tr, trd, trn } from '../lib/i18n'
 
 export const cx = (...parts: (string | false | null | undefined)[]) => parts.filter(Boolean).join(' ')
 
@@ -143,7 +143,7 @@ export function Badge({ tone = 'neutral', children, title, className }: { tone?:
       title={title}
       className={cx('inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-xs font-medium whitespace-nowrap', TONE[tone], className)}
     >
-      {typeof children === 'string' ? tr(children) : children}
+      {typeof children === 'string' ? trd(children) : children}
     </span>
   )
 }
@@ -420,7 +420,7 @@ export function SelectFilter({
         <option value="">{allLabel}</option>
         {options.map((o) => (
           <option key={o.value} value={o.value}>
-            {tr(o.label)}
+            {trd(o.label)}
           </option>
         ))}
       </select>

@@ -1,12 +1,12 @@
 import {
   Activity,
   BookOpen,
-  FlaskConical,
   GitCompareArrows,
-  LayoutDashboard,
+  Home,
   Leaf,
   Lightbulb,
   Map as MapIcon,
+  Pill,
   ShieldAlert,
   Waypoints,
   type LucideIcon,
@@ -19,21 +19,26 @@ export interface NavItem {
   short: string
   icon: LucideIcon
   description: string
+  /** `main`: the path a reader follows from plant to medicine. `more`: reference sections. */
+  group: 'main' | 'more'
 }
 
-/** The ten primary destinations, in the order specified for the product. */
+/**
+ * Navigation in the order a reader needs it: the plant, the medicine isolated from it,
+ * how the body handles it, what is still unknown. Reference sections come after.
+ */
 export const NAV: NavItem[] = [
-  { to: '/', label: tr('Dashboard'), short: tr('Home'), icon: LayoutDashboard, description: tr('Overview and search') },
-  { to: '/plants', label: tr('Medicinal Plants'), short: tr('Plants'), icon: Leaf, description: tr('Catalog of plants recorded in Uzbekistan') },
-  { to: '/compounds', label: tr('Phytochemistry'), short: tr('Compounds'), icon: FlaskConical, description: tr('Bioactive compounds and their source plants') },
-  { to: '/pharmacology', label: tr('Pharmacology'), short: tr('Pharmacology'), icon: Activity, description: tr('Findings by evidence category') },
-  { to: '/adme', label: tr('PhytoADME'), short: tr('ADME'), icon: Waypoints, description: tr('Pharmacokinetic evidence explorer') },
-  { to: '/safety', label: tr('Safety & Interactions'), short: tr('Safety'), icon: ShieldAlert, description: tr('Toxicity, adverse effects, interactions') },
-  { to: '/map', label: tr('GeoPhyto Map'), short: tr('Map'), icon: MapIcon, description: tr('Occurrence records across Uzbekistan') },
-  { to: '/opportunities', label: tr('Research Opportunities'), short: tr('Gaps'), icon: Lightbulb, description: tr('Literature gaps and open questions') },
-  { to: '/library', label: tr('Research Library'), short: tr('Library'), icon: BookOpen, description: tr('References with citation export') },
-  { to: '/compare', label: tr('Compound Comparison'), short: tr('Compare'), icon: GitCompareArrows, description: tr('Side-by-side evidence comparison') },
+  { to: '/', label: tr('Home'), short: tr('Home'), icon: Home, description: tr('Start here: search and overview'), group: 'main' },
+  { to: '/plants', label: tr('Medicinal Plants'), short: tr('Plants'), icon: Leaf, description: tr('Plants recorded in Uzbekistan and what is isolated from them'), group: 'main' },
+  { to: '/compounds', label: tr('Medicines & Compounds'), short: tr('Medicines'), icon: Pill, description: tr('What each compound is used for'), group: 'main' },
+  { to: '/adme', label: tr('Pharmacokinetics'), short: tr('Kinetics'), icon: Waypoints, description: tr('How the body absorbs, distributes and removes each compound'), group: 'main' },
+  { to: '/opportunities', label: tr('Promising Directions'), short: tr('Future'), icon: Lightbulb, description: tr('What still has to be studied'), group: 'main' },
+  { to: '/pharmacology', label: tr('Pharmacology'), short: tr('Pharmacology'), icon: Activity, description: tr('Findings by evidence category'), group: 'more' },
+  { to: '/safety', label: tr('Safety & Interactions'), short: tr('Safety'), icon: ShieldAlert, description: tr('Toxicity, adverse effects, interactions'), group: 'more' },
+  { to: '/map', label: tr('Map of Records'), short: tr('Map'), icon: MapIcon, description: tr('Where the plants were collected or observed'), group: 'more' },
+  { to: '/library', label: tr('Research Library'), short: tr('Library'), icon: BookOpen, description: tr('References with citation export'), group: 'more' },
+  { to: '/compare', label: tr('Comparison'), short: tr('Compare'), icon: GitCompareArrows, description: tr('Side-by-side evidence comparison'), group: 'more' },
 ]
 
-/** Five destinations shown in the mobile bottom bar; the rest live under "More". */
-export const MOBILE_PRIMARY = ['/', '/plants', '/compounds', '/map']
+/** Destinations shown in the mobile bottom bar; the rest live under "More". */
+export const MOBILE_PRIMARY = ['/', '/plants', '/compounds', '/opportunities']

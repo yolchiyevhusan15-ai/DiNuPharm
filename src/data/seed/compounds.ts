@@ -39,6 +39,9 @@ export const compounds: Compound[] = [
   compound({ id: 'chicoric-acid', name: 'Chicoric acid', compound_class: 'Phenolic acid', subclass: 'Hydroxycinnamic acid derivative', formula: 'C22H18O12', molecular_weight: 474.4, pubchem_cid: 5281764, synonyms: ['Cichoric acid'] }),
   compound({ id: 'carvacrol', name: 'Carvacrol', compound_class: 'Terpenoid', subclass: 'Monoterpenoid phenol', formula: 'C10H14O', molecular_weight: 150.22, pubchem_cid: 10364 }),
   compound({ id: 'chamazulene', name: 'Chamazulene', compound_class: 'Terpenoid', subclass: 'Azulene sesquiterpenoid', formula: 'C14H16', molecular_weight: 184.28, pubchem_cid: 10719 }),
+  compound({ id: 'lappaconitine', name: 'Lappaconitine', compound_class: 'Alkaloid', subclass: 'Diterpenoid alkaloid', formula: 'C32H44N2O8', molecular_weight: 584.7, synonyms: ['Allapinin (hydrobromide)', 'Allapinine'] }),
+  compound({ id: 'ecdysterone', name: '20-Hydroxyecdysone', compound_class: 'Terpenoid', subclass: 'Ecdysteroid', formula: 'C27H44O7', molecular_weight: 480.6, pubchem_cid: 5459840, synonyms: ['Ecdysterone', 'BIO101', 'β-Ecdysone'] }),
+  compound({ id: 'turkesterone', name: 'Turkesterone', compound_class: 'Terpenoid', subclass: 'Ecdysteroid', formula: 'C27H44O8', molecular_weight: 496.6 }),
 ]
 
 type LinkSeed = Pick<PlantCompound, 'plant_id' | 'compound_id' | 'source_id'> & Partial<PlantCompound>
@@ -80,4 +83,7 @@ export const plantCompounds: PlantCompound[] = [
     note: 'The cited review names pulegone as the main compound of the plant. No plant part or concentration is stated in its abstract.',
     verification_status: 'source_verified',
   }),
+  link({ plant_id: 'aconitum-leucostomum', compound_id: 'lappaconitine', source_id: 'sadikov-1988', plant_part: 'Aerial parts', note: 'The paper describes the industrial process for obtaining lappaconitine hydrobromide (allapinine) from this plant.', verification_status: 'source_verified' }),
+  link({ plant_id: 'ajuga-turkestanica', compound_id: 'turkesterone', source_id: 'guibout-2015', note: 'Turkesterone was the main ecdysteroid of the plant fraction studied.', verification_status: 'source_verified' }),
+  link({ plant_id: 'ajuga-turkestanica', compound_id: 'ecdysterone', source_id: 'guibout-2015', verification_status: 'source_verified' }),
 ]

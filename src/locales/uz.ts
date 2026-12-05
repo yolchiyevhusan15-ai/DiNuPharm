@@ -71,8 +71,6 @@ export const UZ: Record<string, string> = {
     'Fitofarmakologiya',
   'Primary':
     'Asosiy boʻlimlar',
-  'Research':
-    'Tadqiqot',
   'Administration and account':
     'Boshqaruv va hisob',
   'Curation & Admin':
@@ -157,24 +155,16 @@ export const UZ: Record<string, string> = {
     '“{0}” soʻroviga mos oʻsimlik, birikma yoki adabiyot topilmadi. Lotincha nom, birikma nomi yoki DOI kiritib koʻring.',
   'Search suggestions':
     'Qidiruv takliflari',
-  'Dashboard':
-    'Bosh sahifa',
   'Home':
     'Asosiy',
-  'Overview and search':
-    'Umumiy koʻrinish va qidiruv',
   'Medicinal Plants':
     'Dorivor oʻsimliklar',
   'Plants':
     'Oʻsimliklar',
-  'Catalog of plants recorded in Uzbekistan':
-    'Oʻzbekistonda qayd etilgan oʻsimliklar katalogi',
   'Phytochemistry':
     'Fitokimyo',
   'Compounds':
     'Birikmalar',
-  'Bioactive compounds and their source plants':
-    'Biofaol birikmalar va ularning manba oʻsimliklari',
   'Pharmacology':
     'Farmakologiya',
   'Findings by evidence category':
@@ -193,12 +183,6 @@ export const UZ: Record<string, string> = {
     'Xarita',
   'Occurrence records across Uzbekistan':
     'Oʻzbekiston boʻylab tarqalish yozuvlari',
-  'Research Opportunities':
-    'Tadqiqot imkoniyatlari',
-  'Gaps':
-    'Boʻshliqlar',
-  'Literature gaps and open questions':
-    'Adabiyotdagi boʻshliqlar va ochiq savollar',
   'Research Library':
     'Ilmiy kutubxona',
   'Library':
@@ -993,10 +977,6 @@ export const UZ: Record<string, string> = {
     'Farmakokinetik maʼlumoti bor',
   'Has a safety record':
     'Xavfsizlik yozuvi bor',
-  'Bioactive compounds':
-    'Biofaol birikmalar',
-  'Flavonoids, alkaloids, saponins, glycosides, terpenoids and phenolic compounds linked to their source plants. Identifiers are compared live with PubChem on each compound page.':
-    'Manba oʻsimliklariga bogʻlangan flavonoidlar, alkaloidlar, saponinlar, glikozidlar, terpenoidlar va fenol birikmalar. Identifikatorlar har bir birikma sahifasida PubChem bilan jonli solishtiriladi.',
   'Search compounds':
     'Birikmalarni qidirish',
   'Name, synonym, formula, InChIKey or PubChem CID':
@@ -1017,12 +997,6 @@ export const UZ: Record<string, string> = {
     'Bazada hozircha {0} ta birikma bor.',
   '{0} of {1} compounds':
     '{1} ta birikmadan {0} tasi',
-  'Welcome to {0}':
-    '{0} platformasiga xush kelibsiz',
-  'Botany, phytochemistry, pharmacology, pharmacokinetics and safety of medicinal plants recorded in Uzbekistan. Every statement links to its source, and what is not known is shown as “Not yet established”.':
-    'Oʻzbekistonda qayd etilgan dorivor oʻsimliklarning botanikasi, fitokimyosi, farmakologiyasi, farmakokinetikasi va xavfsizligi. Har bir bayon oʻz manbasiga havola qiladi, nomaʼlum narsalar esa “Hali aniqlanmagan” deb koʻrsatiladi.',
-  'Try “Shirinmiya”, “Peganum”, “quercetin” or a DOI.':
-    'Sinab koʻring: “Shirinmiya”, “Peganum”, “quercetin” yoki DOI.',
   'The database could not be loaded':
     'Maʼlumotlar bazasini yuklab boʻlmadi',
   'Database statistics':
@@ -1061,10 +1035,6 @@ export const UZ: Record<string, string> = {
     'Faqat shu brauzerda saqlanadi',
   'Recently viewed':
     'Yaqinda koʻrilganlar',
-  'Ten connected modules, one evidence base':
-    'Oʻnta bogʻlangan modul, yagona dalillar bazasi',
-  'Explore the platform':
-    'Platformani oʻrganing',
   '{0} curated GBIF records with coordinates':
     'Koordinatali {0} ta kuratsiyadan oʻtgan GBIF yozuvi',
   'Open the map':
@@ -1073,24 +1043,12 @@ export const UZ: Record<string, string> = {
     'Yozuvlar qayerdan olingan',
   'A record shows that a plant was collected or observed at a place. It does not by itself show that the species is native there.':
     'Yozuv oʻsimlik oʻsha joyda yigʻilgani yoki kuzatilganini koʻrsatadi. Bu oʻz-oʻzidan tur oʻsha yerda mahalliy ekanini anglatmaydi.',
-  '{0} gaps detected in this database':
-    'Bu bazada {0} ta boʻshliq aniqlangan',
-  'All opportunities':
-    'Barcha imkoniyatlar',
-  'Research opportunities':
-    'Tadqiqot imkoniyatlari',
   'AI-suggested hypothesis':
     'SI taklif qilgan gipoteza',
   'Curator question':
     'Kurator savoli',
   'No research question has been published yet.':
     'Hali tadqiqot savoli eʼlon qilinmagan.',
-  'Most recent publications among the curated references':
-    'Kiritilgan adabiyotlar orasidagi eng soʻnggi nashrlar',
-  'Research library':
-    'Ilmiy kutubxona',
-  'Recent research in the library':
-    'Kutubxonadagi soʻnggi tadqiqotlar',
   'Journal article':
     'Jurnal maqolasi',
   'Review':
@@ -1333,10 +1291,6 @@ export const UZ: Record<string, string> = {
     'Bosh sahifaga oʻtish',
   'The address does not match any page of the platform.':
     'Bu manzil platformaning hech bir sahifasiga mos kelmaydi.',
-  'Where the evidence runs out':
-    'Dalillar tugaydigan joy',
-  'Understudied plants, missing pharmacokinetic data, limited toxicity research and missing clinical evidence, found by analysing the records in this database.':
-    'Kam oʻrganilgan oʻsimliklar, yetishmayotgan farmakokinetik maʼlumotlar, cheklangan toksiklik tadqiqotlari va yetishmayotgan klinik dalillar — ushbu bazadagi yozuvlar tahlili asosida aniqlangan.',
   'Research opportunities could not be loaded':
     'Tadqiqot imkoniyatlarini yuklab boʻlmadi',
   'Gaps by type':
@@ -1733,4 +1687,184 @@ export const UZ: Record<string, string> = {
     'Profilni ochish',
   'Most findings in the starting dataset are “Citation verified”: the reference was confirmed with Crossref, and the statement is a curator summary that still has to be compared with the full text. Numeric pharmacokinetic values are entered only where the abstract of the cited paper states them; no compound concentration has been entered yet.':
     'Boshlangʻich toʻplamdagi topilmalarning aksariyati “Iqtibos tasdiqlangan” holatida: manba Crossref orqali tasdiqlangan, bayon esa kurator xulosasi boʻlib, toʻliq matn bilan hali solishtirilishi kerak. Sonli farmakokinetik qiymatlar faqat keltirilgan maqola annotatsiyasida yozilgan boʻlsagina kiritiladi; birikma konsentratsiyalari hali kiritilmagan.',
+  'Medicine in use':
+    'Amaliyotdagi dori',
+  'Medicine under trial':
+    'Sinovdagi dori',
+  'Compound under study':
+    'Oʻrganilayotgan modda',
+  'A sourced record describes it as a medicine used in practice.':
+    'Manbali yozuvda u amaliyotda qoʻllaniladigan dori deb taʼriflangan.',
+  'It is being tested in people; it is not an approved medicine.':
+    'U odamlarda sinovdan oʻtmoqda; tasdiqlangan dori emas.',
+  'Studied in the laboratory or in people, but no record describes it as a medicine.':
+    'Laboratoriyada yoki odamlarda oʻrganilgan, lekin hech bir yozuvda dori deb taʼriflanmagan.',
+  '{0} descriptive record{1}, no measured value yet':
+    '{0} ta tavsifiy yozuv bor, oʻlchangan qiymat hali yoʻq',
+  'No pharmacokinetic record yet':
+    'Farmakokinetik yozuv hali yoʻq',
+  'Use':
+    'Qoʻllanilishi',
+  'In the body':
+    'Organizmda',
+  '{0} open question{1}':
+    '{0} ta ochiq savol',
+  'No open question recorded':
+    'Ochiq savol kiritilmagan',
+  'At a glance':
+    'Qisqacha',
+  'Where it comes from':
+    'Qaysi oʻsimlikdan olinadi',
+  'What it is used for':
+    'Nima uchun qoʻllaniladi',
+  'No sourced record of a medical use has been entered.':
+    'Tibbiyotda qoʻllanilishi haqida manbali yozuv kiritilmagan.',
+  'How the body handles it':
+    'Organizmdagi taqdiri (farmakokinetika)',
+  'All {0} pharmacokinetic record{1}':
+    'Barcha {0} ta farmakokinetik yozuv',
+  'What still has to be studied':
+    'Hali nimani oʻrganish kerak',
+  'hypothesis':
+    'gipoteza',
+  'All promising directions':
+    'Barcha istiqbolli yoʻnalishlar',
+  'Pharmacokinetics described, no measured value yet':
+    'Farmakokinetikasi tavsiflangan, oʻlchangan qiymat hali yoʻq',
+  'From plant to medicine':
+    'Oʻsimlikdan dorigacha',
+  'More sections':
+    'Qoʻshimcha boʻlimlar',
+  'Start here: search and overview':
+    'Shu yerdan boshlang: qidiruv va umumiy koʻrinish',
+  'Plants recorded in Uzbekistan and what is isolated from them':
+    'Oʻzbekistonda qayd etilgan oʻsimliklar va ulardan ajratib olingan moddalar',
+  'Medicines & Compounds':
+    'Dorilar va faol moddalar',
+  'Medicines':
+    'Dorilar',
+  'What each compound is used for':
+    'Har bir modda nima uchun qoʻllaniladi',
+  'Kinetics':
+    'Kinetika',
+  'How the body absorbs, distributes and removes each compound':
+    'Modda organizmda qanday soʻriladi, taqsimlanadi va chiqariladi',
+  'Promising Directions':
+    'Istiqbolli yoʻnalishlar',
+  'Future':
+    'Istiqbol',
+  'Map of Records':
+    'Topilgan joylar xaritasi',
+  'Where the plants were collected or observed':
+    'Oʻsimliklar qayerda yigʻilgan yoki kuzatilgan',
+  'Comparison':
+    'Taqqoslash',
+  'No findings entered yet':
+    'Topilma hali kiritilmagan',
+  'Studied in people':
+    'Odamlarda oʻrganilgan',
+  'Laboratory and animal studies only':
+    'Faqat laboratoriya va hayvonlarda',
+  'Described in reviews only':
+    'Faqat sharhlarda tasvirlangan',
+  'Traditional use only':
+    'Faqat anʼanaviy qoʻllanilish',
+  'Back to medicines and compounds':
+    'Dorilar va moddalarga qaytish',
+  'Medicines and compounds from the plants':
+    'Oʻsimliklardan olingan dorilar va faol moddalar',
+  'For each compound isolated from these plants: which plant it comes from, what it is used for, how the body handles it and what is still unknown. A compound is called a medicine only when a sourced record says so.':
+    'Bu oʻsimliklardan ajratib olingan har bir modda uchun: qaysi oʻsimlikdan olinadi, nima uchun qoʻllaniladi, organizmda qanday harakatlanadi va nimasi hali nomaʼlum. Modda faqat manbali yozuvda shunday deyilgan boʻlsagina dori deb ataladi.',
+  'Show':
+    'Koʻrsatish',
+  'Choose a plant':
+    'Oʻsimlikni tanlang',
+  'Plants recorded in Uzbekistan, with their origin status and where they were found.':
+    'Oʻzbekistonda qayd etilgan oʻsimliklar, ularning kelib chiqish maqomi va topilgan joylari.',
+  '{0} species':
+    '{0} ta tur',
+  'See the medicine or compound':
+    'Dori yoki moddani koʻring',
+  'What is isolated from the plant and what it is used for, with the strength of the evidence.':
+    'Oʻsimlikdan nima ajratib olingan va u nima uchun qoʻllaniladi — dalil kuchi bilan birga.',
+  '{0} compounds':
+    '{0} ta modda',
+  'See how the body handles it':
+    'Farmakokinetikasini koʻring',
+  'Absorption, peak level, half-life and removal, only where a paper reports them.':
+    'Soʻrilish, eng yuqori daraja, yarim chiqarilish davri va chiqarilish — faqat maqolada keltirilgan boʻlsa.',
+  '{0} records':
+    '{0} ta yozuv',
+  'Find what is still unknown':
+    'Nima hali nomaʼlumligini toping',
+  'Missing studies and open questions that could become future research.':
+    'Kelajakdagi tadqiqotga aylanishi mumkin boʻlgan yetishmayotgan tadqiqotlar va ochiq savollar.',
+  '{0} open questions':
+    '{0} ta ochiq savol',
+  'Medicines from the plants of Uzbekistan':
+    'Oʻzbekiston oʻsimliklaridan olingan dorilar',
+  'Which plant, which compound, what it is used for, how the body handles it and what still has to be studied. Every statement carries its source, and what is not known is shown as “Not yet established”.':
+    'Qaysi oʻsimlik, qaysi modda, nima uchun qoʻllaniladi, organizmda qanday harakatlanadi va nimani hali oʻrganish kerak. Har bir fikr oʻz manbasi bilan berilgan, nomaʼlum narsalar esa “Hali aniqlanmagan” deb koʻrsatilgan.',
+  'Try “Shirinmiya”, “galantamine”, “Peganum” or a DOI.':
+    '“Shirinmiya”, “galantamin”, “Peganum” yoki DOI yozib koʻring.',
+  'Four steps, in the order a researcher needs them':
+    'Toʻrt qadam — tadqiqotchiga kerak boʻladigan tartibda',
+  'Step {0}':
+    '{0}-qadam',
+  'Compounds that a sourced record describes as a medicine in use or under trial':
+    'Manbali yozuvda amaliyotdagi yoki sinovdagi dori deb taʼriflangan moddalar',
+  'All medicines and compounds':
+    'Barcha dorilar va moddalar',
+  'Medicines isolated from these plants':
+    'Shu oʻsimliklardan ajratib olingan dorilar',
+  'Computed from the records in this database':
+    'Shu bazadagi yozuvlar asosida hisoblangan',
+  'Promising directions for future study':
+    'Kelajakda oʻrganish uchun istiqbolli yoʻnalishlar',
+  'No human pharmacokinetic record':
+    'Odamdagi farmakokinetikasi kiritilmagan',
+  'Content in the plant not measured':
+    'Oʻsimlikdagi miqdori oʻlchanmagan',
+  '“No record” means nothing has been entered in DiNuPharm. It does not prove that no study exists.':
+    '“Yozuv yoʻq” degani DiNuPharm’ga hech narsa kiritilmaganini bildiradi. Bu tadqiqot umuman yoʻqligini isbotlamaydi.',
+  'Open the knowledge map':
+    'Bilim xaritasini ochish',
+  'Reference sections for deeper work':
+    'Chuqurroq ishlash uchun maʼlumot boʻlimlari',
+  'What the database holds today':
+    'Bazada hozir nima bor',
+  'Content in the plant':
+    'Oʻsimlikdagi miqdori',
+  'Effect in people':
+    'Odamdagi taʼsiri',
+  'Pharmacokinetics in people':
+    'Odamdagi farmakokinetika',
+  'Measured values':
+    'Oʻlchangan qiymatlar',
+  'For every compound: what is already on record and what is missing. The empty cells are the promising directions: missing pharmacokinetics, missing human studies, unmeasured content in the plant.':
+    'Har bir modda uchun: nima allaqachon kiritilgan va nima yetishmaydi. Boʻsh kataklar — istiqbolli yoʻnalishlar: farmakokinetikasi yoʻq, odamlarda oʻrganilmagan, oʻsimlikdagi miqdori oʻlchanmagan.',
+  'Knowledge map':
+    'Bilim xaritasi',
+  '“Missing” means nothing has been entered in DiNuPharm. It does not prove that no study exists. Check the literature before designing a study.':
+    '“Yoʻq” degani DiNuPharm’ga hech narsa kiritilmaganini bildiradi. Bu tadqiqot umuman yoʻqligini isbotlamaydi. Tadqiqotni rejalashtirishdan oldin adabiyotni tekshiring.',
+  'On record':
+    'Bor',
+  'Missing':
+    'Yoʻq',
+  'What it is used for and how the body handles it':
+    'Nima uchun qoʻllaniladi va organizmda qanday harakatlanadi',
+  'Medicines and compounds from this plant':
+    'Shu oʻsimlikdan olingan dorilar va moddalar',
+  'No compound has been linked to this plant yet.':
+    'Bu oʻsimlikka hali birorta modda bogʻlanmagan.',
+  'Peak level':
+    'Eng yuqori daraja',
+  'Time to peak':
+    'Eng yuqori darajaga yetish vaqti',
+  'Half-life':
+    'Yarim chiqarilish davri',
+  'Finding for preparations of {0}, not for the pure compound.':
+    'Bu topilma toza moddaga emas, {0} preparatlariga tegishli.',
+  'The cells describe the compound itself. Findings about whole-plant preparations are shown on the plant page.':
+    'Kataklar moddaning oʻziga tegishli. Butun oʻsimlik preparatlari boʻyicha topilmalar oʻsimlik sahifasida koʻrsatilgan.',
 }

@@ -29,13 +29,22 @@
 
 ## State of the initial dataset (2026-12-05)
 
-- 15 plant species, 16 compounds, 49 sources, 43 claims, 17 pharmacokinetic findings,
-  72 occurrence records, 7 research questions.
+- 17 plant species, 19 compounds, 54 sources, 48 claims, 18 pharmacokinetic findings,
+  72 occurrence records, 10 research questions.
+- A compound is presented as a medicine only when a finding with the category
+  `Medical use` and its own source says so (galantamine: Cochrane review; lappaconitine
+  hydrobromide: the active ingredient of Allapinin). `Investigational use` marks a compound
+  under clinical trial (20-hydroxyecdysone, phase 1). Every other compound is shown as
+  "under study". When no finding names a compound itself, its card shows the strongest
+  finding about a preparation of the source plant and says so in words.
+- *Aconitum leucostomum* is stored with origin status `uncertain`: no source read so far
+  confirms that it grows in Uzbekistan. *Ajuga turkestanica* is stored as native on the
+  statement of the cited paper; its POWO page has not been read yet.
 - Journal references were confirmed through the Crossref API. Most claims are therefore
   `citation_verified`; those compared with an abstract are `source_verified`.
 - Ten numeric pharmacokinetic values are stored (hyperforin in rats and humans, rutin and
   galantamine in humans). Each was read in the abstract of the cited paper and is stored as
-  printed, with its dose, formulation and species. The other seven records are qualitative.
+  printed, with its dose, formulation and species. The other eight records are qualitative.
   No compound concentration is stored yet.
 - One conservation status is stored: *Tribulus terrestris*, Least Concern in the global IUCN
   Red List, read on the POWO taxon page. No Red Book of Uzbekistan status has been entered.
@@ -43,7 +52,7 @@
   The compound page compares the stored values with PubChem live each time it opens and
   shows any mismatch.
 - Origin status follows the POWO taxon pages read on 2026-12-05. Fourteen species list
-  Uzbekistan as native. *Hypericum perforatum* is stored as `uncertain` and has an open
+  Uzbekistan as native there. *Hypericum perforatum* is stored as `uncertain` and has an open
   research question.
 - Occurrence records come from GBIF (iNaturalist research-grade observations and herbarium
   specimens, among them datasets of the Academy of Sciences of Uzbekistan). Each keeps its

@@ -1,6 +1,8 @@
 import { afterEach, describe, expect, it } from 'vitest'
+import { seedDataset } from '../data/seed'
+import { CONTENT_UZ } from '../locales/content.uz'
 import { UZ } from '../locales/uz'
-import { getLang, setLang, tr, trc, trn } from './i18n'
+import { getLang, setLang, tr, trc, trd, trn } from './i18n'
 
 const sources = import.meta.glob('../**/*.{ts,tsx}', { query: '?raw', import: 'default', eager: true }) as Record<string, string>
 
@@ -49,6 +51,31 @@ describe('interface translation', () => {
 
   it('has an Uzbek string for every interface string used in the code', () => {
     const missing = [...literalKeys()].filter(([key]) => !(key in UZ) && !SAME.has(key)).map(([key, file]) => `${file}: ${key}`)
+    expect(missing).toEqual([])
+  })
+
+  it('shows a curated record text in Uzbek when a translation of that exact text exists', () => {
+    const statement = seedDataset.claims[0].statement
+    expect(trd(statement)).toBe(statement)
+    expect(trd(null)).toBeNull()
+    setLang('uz', { reload: false })
+    expect(trd(statement)).toBe(CONTENT_UZ[statement])
+    expect(trd('A record a curator added later')).toBe('A record a curator added later')
+  })
+
+  it('has an Uzbek version of every record text in the starting dataset', () => {
+    /** Terms written the same way in Uzbek. */
+    const same = new Set(['Cmax', 'Tmax', 'Saponin', 'Terpenoid', 'Alkaloid', 'Flavonoid', 'Flavonol'])
+    const d = seedDataset
+    const texts: (string | null | undefined)[] = [
+      ...d.claims.flatMap((c) => [c.statement, c.mechanism, c.study_design, c.limitations, c.category]),
+      ...d.adme_records.flatMap((a) => [a.parameter, a.finding, a.species, a.dose, a.formulation, a.route, a.study_design]),
+      ...d.research_questions.flatMap((q) => [q.title, q.rationale]),
+      ...d.plants.flatMap((p) => [p.life_form, p.native_range, p.origin_note, p.description, p.conservation_status, ...p.parts_used]),
+      ...d.plant_compounds.flatMap((l) => [l.plant_part, l.note]),
+      ...d.compounds.flatMap((c) => [c.subclass, c.compound_class, c.description]),
+    ]
+    const missing = [...new Set(texts)].filter((t): t is string => typeof t === 'string' && /[A-Za-z]{3,}/.test(t) && !(t in CONTENT_UZ) && !(t in UZ) && !same.has(t))
     expect(missing).toEqual([])
   })
 

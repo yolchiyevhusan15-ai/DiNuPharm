@@ -2,6 +2,7 @@ import { ChevronLeft, GitCompareArrows } from 'lucide-react'
 import { lazy, Suspense, useEffect, useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router'
 import { Cite, ReferenceItem } from '../components/Cite'
+import { DrugOverview } from '../components/drugs'
 import { LiteraturePanel, LotusTaxaPanel, TrialsPanel } from '../components/live'
 import { AdmeTable, ClaimsByEvidence, SourceLinks } from '../components/records'
 import {
@@ -27,17 +28,18 @@ import { EvidenceLadder } from '../components/viz/EvidenceLadder'
 import { useData } from '../lib/data'
 import { compoundLinks } from '../lib/external/links'
 import { compoundByCid, conformer3d, type PubChemCompound } from '../lib/external/pubchem'
-import { compoundMaturity } from '../lib/gaps'
+import { summariseDrug } from '../lib/drugs'
+import { compoundMaturity, deriveGaps } from '../lib/gaps'
 import { useAsync } from '../lib/hooks'
 import { formatDate } from '../lib/labels'
 import type { Compound, Source } from '../lib/types'
-import { tr, trn } from '../lib/i18n'
+import { tr, trd, trn } from '../lib/i18n'
 
 const Molecule3D = lazy(() => import('../components/viz/Molecule3D'))
 
 export default function CompoundProfile() {
   const { id = '' } = useParams()
-  const { index, loading, error, reload } = useData()
+  const { data, index, loading, error, reload } = useData()
   const compound = index.compound.get(id)
 
   useEffect(() => {
@@ -61,8 +63,12 @@ export default function CompoundProfile() {
       safety: claims.filter((c) => c.domain === 'safety'),
       sources: [...ids].map((s) => index.source.get(s)).filter((s): s is Source => Boolean(s)),
       maturity: compoundMaturity(compound, index),
+      drug: summariseDrug(compound, data, index),
+      gaps: deriveGaps(data, index)
+        .filter((g) => g.compound?.id === compound.id)
+        .map((g) => ({ id: g.id, title: g.title })),
     }
-  }, [compound, index])
+  }, [compound, data, index])
 
   if (error) return <ErrorState title={tr('This profile could not be loaded')} message={error} onRetry={() => void reload()} />
   if (loading)
@@ -75,7 +81,7 @@ export default function CompoundProfile() {
     )
   if (!compound || !view)
     return (
-      <EmptyState title={tr('Compound not found')} action={<LinkButton to="/compounds" variant="primary">Back to phytochemistry</LinkButton>}>
+      <EmptyState title={tr('Compound not found')} action={<LinkButton to="/compounds" variant="primary">{tr('Back to medicines and compounds')}</LinkButton>}>
         {trn('No published compound has the identifier “{0}”.', id)}
       </EmptyState>
     )
@@ -83,7 +89,7 @@ export default function CompoundProfile() {
   return (
     <article className="space-y-6">
       <Link to="/compounds" className="inline-flex items-center gap-1 text-sm font-medium text-botanical no-underline hover:text-forest">
-        <ChevronLeft aria-hidden className="size-4" /> {tr('Phytochemistry')}
+        <ChevronLeft aria-hidden className="size-4" /> {tr('Medicines & Compounds')}
       </Link>
 
       <Card as="section">
@@ -91,7 +97,7 @@ export default function CompoundProfile() {
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
               <Badge tone="gold">{compound.compound_class}</Badge>
-              {compound.subclass && <Badge>{compound.subclass}</Badge>}
+              {compound.subclass && <Badge>{trd(compound.subclass)}</Badge>}
               <VerificationBadge status={compound.verification_status} />
             </div>
             <h1 className="mt-3 text-2xl font-bold sm:text-[2rem]">{compound.name}</h1>
@@ -109,6 +115,8 @@ export default function CompoundProfile() {
           </LinkButton>
         </div>
       </Card>
+
+      <DrugOverview drug={view.drug} gaps={view.gaps} />
 
       <div className="grid gap-6 xl:grid-cols-2">
         <Identity compound={compound} />
@@ -140,10 +148,10 @@ export default function CompoundProfile() {
                           <i className="latin">{p?.latin_name ?? l.plant_id}</i>
                         </Link>
                         {p?.uz_name && <span className="ml-2 text-subtle">{p.uz_name}</span>}
-                        {l.note && <p className="mt-0.5 max-w-md text-xs text-subtle">{l.note}</p>}
+                        {l.note && <p className="mt-0.5 max-w-md text-xs text-subtle">{trd(l.note)}</p>}
                       </td>
                       <td>
-                        <Value>{l.plant_part}</Value>
+                        <Value>{trd(l.plant_part)}</Value>
                       </td>
                       <td>{l.concentration ? `${l.concentration}${l.concentration_unit ? ` ${l.concentration_unit}` : ''}` : <NotEstablished />}</td>
                       <td>
@@ -167,7 +175,7 @@ export default function CompoundProfile() {
         )}
       </section>
 
-      <section>
+      <section id="pharmacokinetics" className="scroll-mt-20">
         <SectionTitle hint={tr('Absorption, distribution, metabolism and excretion')}>{tr('Pharmacokinetics (ADME)')}</SectionTitle>
         <AdmeFlow records={view.adme} />
         <div className="mt-4">
@@ -290,7 +298,7 @@ function Identity({ compound }: { compound: Compound }) {
             term: tr('Description'),
             value: compound.description ? (
               <span>
-                {compound.description} <Cite id={compound.description_source_id} />
+                {trd(compound.description)} <Cite id={compound.description_source_id} />
               </span>
             ) : (
               <NotEstablished />

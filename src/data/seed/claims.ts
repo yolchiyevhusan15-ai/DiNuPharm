@@ -590,6 +590,70 @@ export const claims: Claim[] = [
     source_id: 'kennedy-2004',
     verification_status: 'source_verified',
   }),
+
+  /* ---------- medicines and candidate medicines (added 2026-12-05; checked against the abstracts) ---------- */
+  claim({
+    id: 'galantamine-medical-use',
+    compound: 'galantamine',
+    domain: 'pharmacology',
+    category: 'Medical use',
+    statement:
+      "A Cochrane review found that galantamine, at doses of 16 mg per day or more, improves global and cognitive symptoms in people with mild to moderate Alzheimer's disease.",
+    evidence_level: 'systematic_review',
+    study_design: 'Cochrane systematic review of randomised controlled trials',
+    limitations: 'Longer-term use had not been assessed in a controlled way. A newer version of the review (2024) has not been curated yet.',
+    source_id: 'loy-2006',
+    verification_status: 'source_verified',
+  }),
+  claim({
+    id: 'galantamine-adverse-effects',
+    compound: 'galantamine',
+    domain: 'safety',
+    category: 'Adverse effect',
+    statement: 'In the same review the adverse effects of galantamine were dose related and similar to those of other cholinesterase inhibitors.',
+    evidence_level: 'systematic_review',
+    study_design: 'Cochrane systematic review of randomised controlled trials',
+    source_id: 'loy-2006',
+    verification_status: 'source_verified',
+  }),
+  claim({
+    id: 'lappaconitine-medical-use',
+    compound: 'lappaconitine',
+    domain: 'pharmacology',
+    category: 'Medical use',
+    statement:
+      'Lappaconitine hydrobromide is the main component of the antiarrhythmic medicines Allapinin and Allaforte, which are described as class IC antiarrhythmic agents.',
+    evidence_level: 'narrative_review',
+    study_design: 'Statement in an analytical study of the pharmaceutical substance',
+    limitations: 'The cited paper analyses the composition of the substance; it is not a clinical trial. No clinical trial of the medicine has been curated yet.',
+    source_id: 'rogov-2024',
+    verification_status: 'source_verified',
+  }),
+  claim({
+    id: 'ecdysterone-phase-1',
+    compound: 'ecdysterone',
+    domain: 'pharmacology',
+    category: 'Investigational use',
+    statement:
+      'Purified 20-hydroxyecdysone (BIO101) is an investigational medicine studied for age-related loss of muscle (sarcopenia). In a Phase 1 study in healthy young and older adults it showed a good safety profile, with only mild to moderate adverse events.',
+    evidence_level: 'clinical_trial',
+    study_design: 'Phase 1 single and 14-day multiple ascending dose study',
+    limitations: 'Healthy volunteers and small groups; a Phase 1 study does not show that the medicine works.',
+    source_id: 'dioh-2023',
+    verification_status: 'source_verified',
+  }),
+  claim({
+    id: 'ajuga-traditional-use',
+    plant: 'ajuga-turkestanica',
+    domain: 'traditional_use',
+    category: 'Folk medicine',
+    statement: 'Ajuga turkestanica is used in traditional medicine; the use is attributed to its high content of ecdysteroids, among them turkesterone.',
+    evidence_level: 'traditional',
+    study_design: 'Statement in the introduction of a phytochemical study',
+    limitations: 'Documents use, not efficacy.',
+    source_id: 'guibout-2015',
+    verification_status: 'source_verified',
+  }),
 ]
 
 /* ---------- pharmacokinetic (ADME) records ---------- */
@@ -865,6 +929,22 @@ export const admeRecords: AdmeRecord[] = [
     source_id: 'bickel-1991',
     verification_status: 'source_verified',
   }),
+
+  adme({
+    id: 'ecdysterone-human-pk',
+    compound_id: 'ecdysterone',
+    phase: 'absorption',
+    parameter: 'Plasma pharmacokinetics',
+    finding:
+      'Plasma pharmacokinetics were measured after single oral doses of 100 to 1400 mg. With 350 mg and 450 mg twice daily for 14 days there was a slight accumulation (mean accumulation ratio 1.31).',
+    species: 'Human',
+    dose: '100 to 1400 mg single dose; 350 or 450 mg twice daily for 14 days',
+    formulation: 'Purified 20-hydroxyecdysone (BIO101)',
+    route: 'Oral',
+    study_design: 'Phase 1 single and 14-day multiple ascending dose study',
+    source_id: 'dioh-2023',
+    verification_status: 'source_verified',
+  }),
 ]
 
 /* ---------- research questions (AI-generated hypotheses, always labelled as such) ---------- */
@@ -948,5 +1028,35 @@ export const researchQuestions: ResearchQuestion[] = [
     gap_type: 'clinical_evidence',
     plant_id: 'peganum-harmala',
     source_ids: ['herraiz-2010', 'frison-2008'],
+  }),
+
+  question({
+    id: 'q-lappaconitine-human-pk',
+    title: 'What are the pharmacokinetics of lappaconitine hydrobromide and its metabolites in humans?',
+    rationale:
+      'Lappaconitine hydrobromide is the main component of marketed antiarrhythmic medicines, yet DiNuPharm holds no absorption, distribution, metabolism or excretion record for it.',
+    gap_type: 'missing_adme',
+    plant_id: 'aconitum-leucostomum',
+    compound_id: 'lappaconitine',
+    source_ids: ['rogov-2024', 'sadikov-1988'],
+  }),
+  question({
+    id: 'q-turkesterone-human-exposure',
+    title: 'Does turkesterone from Ajuga turkestanica reach measurable plasma levels in humans?',
+    rationale:
+      'A Phase 1 study describes the pharmacokinetics of purified 20-hydroxyecdysone, but DiNuPharm holds no pharmacokinetic record for turkesterone, the main ecdysteroid of the plant fraction studied.',
+    gap_type: 'missing_adme',
+    plant_id: 'ajuga-turkestanica',
+    compound_id: 'turkesterone',
+    source_ids: ['guibout-2015', 'dioh-2023'],
+  }),
+  question({
+    id: 'q-aconitum-leucostomum-uzbekistan',
+    title: 'Does Aconitum leucostomum grow in Uzbekistan, and where does the raw material for allapinin come from?',
+    rationale:
+      'The medicine was developed in Tashkent, but no source confirming that the species grows in Uzbekistan has been read, so its origin status is recorded as uncertain.',
+    gap_type: 'distribution',
+    plant_id: 'aconitum-leucostomum',
+    source_ids: ['sadikov-1988'],
   }),
 ]

@@ -71,9 +71,17 @@ function Sidebar({ collapsed, onToggle }: { collapsed: boolean; onToggle: () => 
         <Logo collapsed={collapsed} />
       </div>
       <nav aria-label={tr('Primary')} className="flex-1 space-y-0.5 overflow-y-auto px-2.5 py-4">
-        {!collapsed && <p className="px-3 pb-2 text-[0.68rem] font-semibold tracking-[0.14em] text-ivory/45 uppercase">{tr('Research')}</p>}
-        {NAV.map((n) => (
+        {!collapsed && <p className="px-3 pb-2 text-[0.68rem] font-semibold tracking-[0.14em] text-ivory/45 uppercase">{tr('From plant to medicine')}</p>}
+        {NAV.filter((n) => n.group === 'main').map((n) => (
           <SideLink key={n.to} to={n.to} label={n.label} icon={n.icon} collapsed={collapsed} end={n.to === '/'} />
+        ))}
+        {!collapsed ? (
+          <p className="px-3 pt-5 pb-2 text-[0.68rem] font-semibold tracking-[0.14em] text-ivory/45 uppercase">{tr('More sections')}</p>
+        ) : (
+          <div aria-hidden className="mx-3 my-3 border-t border-white/10" />
+        )}
+        {NAV.filter((n) => n.group === 'more').map((n) => (
+          <SideLink key={n.to} to={n.to} label={n.label} icon={n.icon} collapsed={collapsed} />
         ))}
       </nav>
       {/* Administration and account settings are kept apart from the research navigation. */}
@@ -286,8 +294,13 @@ function MobileMenu({ onClose }: { onClose: () => void }) {
       </div>
       <nav aria-label={tr('All sections')} className="flex-1 overflow-y-auto px-3 pb-8">
         <LanguageChoice />
-        <ul className="space-y-1">
-          {NAV.map((n) => (
+        {(['main', 'more'] as const).map((g) => (
+          <div key={g}>
+            <p className="px-3 pt-4 pb-1.5 text-[0.68rem] font-semibold tracking-[0.14em] text-ivory/45 uppercase">
+              {g === 'main' ? tr('From plant to medicine') : tr('More sections')}
+            </p>
+            <ul className="space-y-1">
+              {NAV.filter((n) => n.group === g).map((n) => (
             <li key={n.to}>
               <NavLink
                 to={n.to}
@@ -304,8 +317,10 @@ function MobileMenu({ onClose }: { onClose: () => void }) {
                 </span>
               </NavLink>
             </li>
-          ))}
-        </ul>
+              ))}
+            </ul>
+          </div>
+        ))}
         <div className="my-4 border-t border-white/10" />
         <ul className="space-y-1">
           {extra.map((n) => (

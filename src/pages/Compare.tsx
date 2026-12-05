@@ -8,7 +8,7 @@ import { useData, type DataIndex } from '../lib/data'
 import { compoundMaturity, plantMaturity, type Maturity } from '../lib/gaps'
 import { EVIDENCE_LABEL, EVIDENCE_ORDER, ORIGIN_LABEL, PHASE_LABEL } from '../lib/labels'
 import { ADME_PHASES, type AdmeRecord, type Claim } from '../lib/types'
-import { tr, trn } from '../lib/i18n'
+import { tr, trd, trn } from '../lib/i18n'
 
 const MAX = 4
 
@@ -281,10 +281,10 @@ export default function Compare() {
                           <ul className="space-y-2">
                             {rows.map((r) => (
                               <li key={r.id}>
-                                <span className="font-medium">{r.parameter}</span>
+                                <span className="font-medium">{trd(r.parameter)}</span>
                                 {r.value ? `: ${r.value} ${r.unit ?? ''}` : ''}
                                 <span className="block text-xs text-subtle">
-                                  {[r.species, r.route].filter(Boolean).join(' · ') || tr('Species not stated')} <Cite id={r.source_id} />
+                                  {[r.species, r.route].filter(Boolean).map((x) => trd(x)).join(' · ') || tr('Species not stated')} <Cite id={r.source_id} />
                                 </span>
                               </li>
                             ))}
