@@ -1867,4 +1867,6 @@ export const UZ: Record<string, string> = {
     'Bu topilma toza moddaga emas, {0} preparatlariga tegishli.',
   'The cells describe the compound itself. Findings about whole-plant preparations are shown on the plant page.':
     'Kataklar moddaning oʻziga tegishli. Butun oʻsimlik preparatlari boʻyicha topilmalar oʻsimlik sahifasida koʻrsatilgan.',
+  'Back to the catalog':
+    'Katalogga qaytish',
 }
