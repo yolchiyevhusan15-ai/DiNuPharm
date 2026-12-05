@@ -1,0 +1,142 @@
+import { useMemo } from 'react'
+import { useSearchParams } from 'react-router'
+import { PlantCard } from '../components/records'
+import { Button, EmptyState, ErrorState, FilterBar, PageHeader, SearchInput, SelectFilter, SkeletonCards } from '../components/ui'
+import { REGIONS } from '../data/regions'
+import { useData } from '../lib/data'
+import { plantMaturity } from '../lib/gaps'
+import { NOT_ESTABLISHED, ORIGIN_LABEL } from '../lib/labels'
+import { ORIGIN_STATUSES, type Plant } from '../lib/types'
+
+const norm = (s: string) =>
+  s
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[̀-ͯ]/g, '')
+    .replace(/[ʻʼ’`']/g, '')
+
+const EVIDENCE_OPTIONS = [
+  { value: 'human', label: 'Has human evidence' },
+  { value: 'preclinical', label: 'Preclinical evidence only' },
+  { value: 'safety', label: 'Has a safety record' },
+  { value: 'adme', label: 'Has pharmacokinetic data' },
+  { value: 'none', label: 'No curated findings yet' },
+]
+const KEYS = ['q', 'region', 'family', 'category', 'compound', 'evidence', 'conservation', 'origin'] as const
+
+export default function Plants() {
+  const { data, index, loading, error, reload } = useData()
+  const [params, setParams] = useSearchParams()
+  const get = (k: (typeof KEYS)[number]) => params.get(k) ?? ''
+  const set = (k: (typeof KEYS)[number], v: string) => {
+    const next = new URLSearchParams(params)
+    if (v) next.set(k, v)
+    else next.delete(k)
+    setParams(next, { replace: true })
+  }
+  const active = KEYS.filter((k) => get(k)).length
+
+  const options = useMemo(() => {
+    const uniq = (xs: (string | null)[]) => [...new Set(xs.filter((x): x is string => Boolean(x)))].sort()
+    const regionIds = new Set(data.occurrences.map((o) => o.region_id))
+    return {
+      families: uniq(data.plants.map((p) => p.family)),
+      categories: uniq(data.plants.map((p) => p.category)),
+      conservation: uniq(data.plants.map((p) => p.conservation_status)),
+      regions: REGIONS.filter((r) => regionIds.has(r.id)),
+      compounds: data.compounds.filter((c) => index.plantsOfCompound.has(c.id)).sort((a, b) => a.name.localeCompare(b.name)),
+    }
+  }, [data, index])
+
+  const q = get('q')
+  const region = get('region')
+  const family = get('family')
+  const category = get('category')
+  const compound = get('compound')
+  const evidence = get('evidence')
+  const conservation = get('conservation')
+  const origin = get('origin')
+
+  const results = useMemo(() => {
+    const nq = norm(q.trim())
+    const match = (p: Plant) => {
+      if (nq) {
+        const hay = norm([p.latin_name, p.uz_name, p.ru_name, p.en_name, p.family, ...p.synonyms].filter(Boolean).join(' '))
+        if (!nq.split(/\s+/).every((t) => hay.includes(t))) return false
+      }
+      if (family && p.family !== family) return false
+      if (category && p.category !== category) return false
+      if (origin && p.origin_status !== origin) return false
+      if (conservation === '__none' ? p.conservation_status : conservation && p.conservation_status !== conservation) return false
+      if (region && !(index.occurrencesOfPlant.get(p.id) ?? []).some((o) => o.region_id === region)) return false
+      if (compound && !(index.compoundsOfPlant.get(p.id) ?? []).some((l) => l.compound_id === compound)) return false
+      if (evidence) {
+        const m = plantMaturity(p, index)
+        if (evidence === 'human' && !m.hasHuman) return false
+        if (evidence === 'preclinical' && (m.hasHuman || m.total === 0)) return false
+        if (evidence === 'safety' && !m.hasSafety) return false
+        if (evidence === 'adme' && m.admePhases.length === 0) return false
+        if (evidence === 'none' && m.total > 0) return false
+      }
+      return true
+    }
+    return data.plants.filter(match).sort((a, b) => a.latin_name.localeCompare(b.latin_name))
+  }, [data.plants, index, q, region, family, category, compound, evidence, conservation, origin])
+
+  return (
+    <>
+      <PageHeader
+        eyebrow="Medicinal plant database"
+        title="Medicinal plants recorded in Uzbekistan"
+        lead="Uzbek, Latin, Russian and English names, taxonomy, origin status, occurrence records and the evidence curated for each species."
+      />
+      <FilterBar activeCount={active} onReset={() => setParams({}, { replace: true })}>
+        <div className="sm:col-span-2">
+          <span className="mb-1 block text-xs font-semibold text-subtle">Search</span>
+          <SearchInput value={q} onChange={(v) => set('q', v)} label="Search plants by name" placeholder="Latin, Uzbek, Russian or English name" />
+        </div>
+        <SelectFilter label="Region with records" value={region} onChange={(v) => set('region', v)} options={options.regions.map((r) => ({ value: r.id, label: r.name }))} allLabel="All regions" />
+        <SelectFilter label="Family" value={family} onChange={(v) => set('family', v)} options={options.families.map((f) => ({ value: f, label: f }))} allLabel="All families" />
+        <SelectFilter label="Plant category" value={category} onChange={(v) => set('category', v)} options={options.categories.map((f) => ({ value: f, label: f }))} allLabel="All categories" />
+        <SelectFilter label="Bioactive compound" value={compound} onChange={(v) => set('compound', v)} options={options.compounds.map((c) => ({ value: c.id, label: c.name }))} allLabel="Any compound" />
+        <SelectFilter label="Evidence availability" value={evidence} onChange={(v) => set('evidence', v)} options={EVIDENCE_OPTIONS} allLabel="Any evidence" />
+        <SelectFilter label="Origin status in Uzbekistan" value={origin} onChange={(v) => set('origin', v)} options={ORIGIN_STATUSES.map((o) => ({ value: o, label: ORIGIN_LABEL[o] }))} allLabel="Any status" />
+        <SelectFilter
+          label="Conservation status"
+          value={conservation}
+          onChange={(v) => set('conservation', v)}
+          options={[...options.conservation.map((c) => ({ value: c, label: c })), { value: '__none', label: NOT_ESTABLISHED }]}
+          allLabel="Any status"
+        />
+      </FilterBar>
+
+      {error ? (
+        <ErrorState title="Plants could not be loaded" message={error} onRetry={() => void reload()} />
+      ) : loading ? (
+        <SkeletonCards />
+      ) : results.length === 0 ? (
+        <EmptyState
+          title="No plant matches these filters"
+          action={
+            <Button variant="primary" onClick={() => setParams({}, { replace: true })}>
+              Clear filters
+            </Button>
+          }
+        >
+          Try a different name or remove a filter. The catalog currently holds {data.plants.length} species.
+        </EmptyState>
+      ) : (
+        <>
+          <p className="mb-3 text-sm text-subtle" role="status">
+            {results.length} of {data.plants.length} species
+          </p>
+          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
+            {results.map((p) => (
+              <PlantCard key={p.id} plant={p} />
+            ))}
+          </div>
+        </>
+      )}
+    </>
+  )
+}

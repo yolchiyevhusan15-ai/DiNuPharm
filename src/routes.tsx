@@ -1,0 +1,59 @@
+import { lazy } from 'react'
+import { createBrowserRouter } from 'react-router'
+import { AppShell } from './components/layout/AppShell'
+import { ErrorState } from './components/ui'
+import Dashboard from './pages/Dashboard'
+
+const Plants = lazy(() => import('./pages/Plants'))
+const PlantProfile = lazy(() => import('./pages/PlantProfile'))
+const Compounds = lazy(() => import('./pages/Compounds'))
+const CompoundProfile = lazy(() => import('./pages/CompoundProfile'))
+const Pharmacology = lazy(() => import('./pages/Pharmacology'))
+const Adme = lazy(() => import('./pages/Adme'))
+const Safety = lazy(() => import('./pages/Safety'))
+const MapPage = lazy(() => import('./pages/MapPage'))
+const Opportunities = lazy(() => import('./pages/Opportunities'))
+const Library = lazy(() => import('./pages/Library'))
+const Compare = lazy(() => import('./pages/Compare'))
+const About = lazy(() => import('./pages/About'))
+const Login = lazy(() => import('./pages/Login'))
+const Account = lazy(() => import('./pages/Account'))
+const Admin = lazy(() => import('./pages/admin/Admin'))
+const NotFound = lazy(() => import('./pages/NotFound'))
+
+function RouteError() {
+  return (
+    <div className="mx-auto max-w-xl p-6">
+      <ErrorState title="This page could not be displayed" message="An unexpected error occurred. Reload the page to try again." onRetry={() => window.location.reload()} />
+    </div>
+  )
+}
+
+export const router = createBrowserRouter(
+  [
+    {
+      element: <AppShell />,
+      errorElement: <RouteError />,
+      children: [
+        { index: true, element: <Dashboard /> },
+        { path: 'plants', element: <Plants /> },
+        { path: 'plants/:id', element: <PlantProfile /> },
+        { path: 'compounds', element: <Compounds /> },
+        { path: 'compounds/:id', element: <CompoundProfile /> },
+        { path: 'pharmacology', element: <Pharmacology /> },
+        { path: 'adme', element: <Adme /> },
+        { path: 'safety', element: <Safety /> },
+        { path: 'map', element: <MapPage /> },
+        { path: 'opportunities', element: <Opportunities /> },
+        { path: 'library', element: <Library /> },
+        { path: 'compare', element: <Compare /> },
+        { path: 'about', element: <About /> },
+        { path: 'login', element: <Login /> },
+        { path: 'account', element: <Account /> },
+        { path: 'admin', element: <Admin /> },
+        { path: '*', element: <NotFound /> },
+      ],
+    },
+  ],
+  { basename: import.meta.env.BASE_URL },
+)

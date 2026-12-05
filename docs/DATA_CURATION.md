@@ -1,0 +1,78 @@
+# Data curation and provenance
+
+## Rules
+
+1. **Nothing is invented.** A value is stored only if a cited source states it. Missing
+   information is shown as "Not yet established".
+2. **Every claim keeps its provenance**: source, DOI or URL, publication date, evidence
+   category, study design and limitations.
+3. **Evidence levels are never merged.** Traditional use, in vitro, animal, case report,
+   clinical trial, systematic review and narrative review are separate categories and are
+   displayed separately.
+4. **Growing in Uzbekistan is not the same as native to Uzbekistan.** Origin status
+   (native, endemic, cultivated, introduced, uncertain) is recorded with its own source.
+   If the sources disagree or are silent, the status is `uncertain`.
+5. **Predictions are not experiments.** ADME records carry a data type (experimental,
+   predicted, review summary) that is always shown.
+6. **AI suggestions are hypotheses.** They are labelled as such and never counted as
+   evidence.
+7. **No scraping** where an official API or permitted download exists. Sources without
+   either are linked, not copied, until permission is obtained.
+
+## Verification status
+
+| Status | Meaning |
+| --- | --- |
+| Checked against source (`source_verified`) | A curator compared the record with the abstract or page of the cited source |
+| Citation verified (`citation_verified`) | The reference exists and its metadata was confirmed (Crossref), but the statement has not yet been compared with the full text |
+| Awaiting verification (`unverified`) | Not yet checked. Shown with a caution label |
+
+## State of the initial dataset (2026-12-05)
+
+- 12 plant species, 16 compounds, 43 sources, 35 claims, 7 pharmacokinetic findings,
+  72 occurrence records, 7 research questions.
+- Journal references were confirmed through the Crossref API. Most claims are therefore
+  `citation_verified`; those compared with an abstract are `source_verified`.
+- No numeric pharmacokinetic values and no concentrations are stored yet. The records
+  describe findings qualitatively until a curator extracts values from the full texts.
+- Compound identifiers (PubChem CID, formula, molecular weight) are marked `unverified`.
+  The compound page compares the stored values with PubChem live each time it opens and
+  shows any mismatch.
+- Origin status follows the POWO taxon pages read on 2026-12-05. Eleven species list
+  Uzbekistan as native. *Hypericum perforatum* is stored as `uncertain` and has an open
+  research question.
+- Occurrence records come from GBIF (iNaturalist research-grade observations and herbarium
+  specimens, among them datasets of the Academy of Sciences of Uzbekistan). Each keeps its
+  GBIF identifier, dataset key, licence and link. Regions were assigned by point-in-polygon
+  against geoBoundaries ADM1 polygons (`scripts/build-occurrences.mjs`).
+- Conservation status and habitat are empty for all species: no permitted source for them
+  has been curated yet.
+
+## Sources that need a decision or permission
+
+| Source | Situation | What is needed |
+| --- | --- | --- |
+| FloraCA | No public API or licence statement; registration is approved by the administrators | Written permission from the Institute of Botany to reuse data |
+| FloraGridMap | The site did not load on the access date | Access terms, once reachable |
+| Kew MPNS | Data extracts are delivered by agreement | Contact with Kew |
+| Kew POWO | No documented API; WCVP is available as a download | Decide whether to import the WCVP checklist |
+| Crossref, NCBI | Ask API users for a contact address | Set `VITE_CONTACT_EMAIL` |
+
+## Adding or changing records
+
+In the application: Admin → choose the record type → New. Forms validate every field, and
+references can be prefilled from Crossref by DOI, taxa from GBIF, and compounds from
+PubChem. A curator saves a draft and submits it for review; an admin publishes it. Every
+change is stored in the revision history with the previous and new version.
+
+In bulk: edit `src/data/seed`, run `npm test` (the seed tests check that every record
+points to an existing source, plant and compound, and that every source has a DOI, PMID or
+URL), then `npm run seed:sql` and load `supabase/seed.sql`.
+
+## Attribution
+
+Each plant and compound profile lists the sources used on that page with links, and names
+the external services (GBIF, POWO, PubChem, LOTUS/Wikidata, Europe PMC, PubMed, Crossref,
+ClinicalTrials.gov) next to the data they supply. Photographs are shown only when GBIF
+reports an open licence, with the author and licence beside the image. Map tiles are
+© OpenStreetMap contributors.

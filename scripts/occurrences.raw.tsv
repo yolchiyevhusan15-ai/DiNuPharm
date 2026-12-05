@@ -1,0 +1,73 @@
+plant_id	gbif_id	lat	lon	event_date	locality	basis	institution	dataset_key	license
+glycyrrhiza-glabra	5886505314	40.381908	70.605714	2025-04-23	Fergana region. Beshariq district. Yangi Bakhmal settlement	PRESERVED_SPECIMEN	Academy of Sciences of the Republic of Uzbekistan	c65b8cbf-8294-49f0-9c5c-295f1e3728c7	CC0 1.0
+glycyrrhiza-glabra	6251833301	38.878454	65.868447	2026-04-23	Karshi, Kashkadarya	HUMAN_OBSERVATION	iNaturalist	50c9509d-22c7-4a22-a47d-8c48425ef4a7	CC BY-NC 4.0
+glycyrrhiza-glabra	6274340700	39.777676	64.399803	2026-04-23		HUMAN_OBSERVATION	iNaturalist	50c9509d-22c7-4a22-a47d-8c48425ef4a7	CC BY-NC 4.0
+glycyrrhiza-glabra	6320107078	41.379359	69.268035	2026-05-14	Tashkent	HUMAN_OBSERVATION	iNaturalist	50c9509d-22c7-4a22-a47d-8c48425ef4a7	CC0 1.0
+glycyrrhiza-glabra	6334221605	39.682939	66.880822	2026-05-17	Samarqand, Samarqand viloyati	HUMAN_OBSERVATION	iNaturalist	50c9509d-22c7-4a22-a47d-8c48425ef4a7	CC BY 4.0
+glycyrrhiza-glabra	6500302576	38.621735	68.051058	2026-06-23	Surkhandarya	HUMAN_OBSERVATION	iNaturalist	50c9509d-22c7-4a22-a47d-8c48425ef4a7	CC BY-NC 4.0
+glycyrrhiza-glabra	5198522834	39.951191	65.983945	2025-06-11	Xatirchi	HUMAN_OBSERVATION	iNaturalist	50c9509d-22c7-4a22-a47d-8c48425ef4a7	CC BY 4.0
+peganum-harmala	6188013845	41.006635	71.598343	2026-03-30	Namangan	HUMAN_OBSERVATION	iNaturalist	50c9509d-22c7-4a22-a47d-8c48425ef4a7	CC BY-NC 4.0
+peganum-harmala	6188310934	39.696626	66.930352	2026-04-02	Samarqand, Samarqand viloyati	HUMAN_OBSERVATION	iNaturalist	50c9509d-22c7-4a22-a47d-8c48425ef4a7	CC BY 4.0
+peganum-harmala	6195517588	38.848108	65.78751	2026-04-11	Karshi, Kashkadarya	HUMAN_OBSERVATION	iNaturalist	50c9509d-22c7-4a22-a47d-8c48425ef4a7	CC BY-NC 4.0
+peganum-harmala	6235195686	40.732597	66.29157	2026-04-08	Nurata district, Navoi region	HUMAN_OBSERVATION	iNaturalist	50c9509d-22c7-4a22-a47d-8c48425ef4a7	CC BY-NC 4.0
+peganum-harmala	6273903706	38.045776	67.233668	2026-04-28	Surkhandarya	HUMAN_OBSERVATION	iNaturalist	50c9509d-22c7-4a22-a47d-8c48425ef4a7	CC BY-NC 4.0
+peganum-harmala	6320700761	41.129168	71.274095	2026-04-12	Chust district, Namangan region	HUMAN_OBSERVATION	iNaturalist	50c9509d-22c7-4a22-a47d-8c48425ef4a7	CC BY-NC 4.0
+peganum-harmala	6321013430	39.922644	64.708462	2026-04-24	Qiziltepa	HUMAN_OBSERVATION	iNaturalist	50c9509d-22c7-4a22-a47d-8c48425ef4a7	CC BY-NC 4.0
+hypericum-perforatum	6352719588	41.601838	70.047435	2026-05-29	Yusufxona, Tashkent region	HUMAN_OBSERVATION	iNaturalist	50c9509d-22c7-4a22-a47d-8c48425ef4a7	CC0 1.0
+hypericum-perforatum	6422789865	38.64592	68.0516	2026-06-22	Surkhandarya	HUMAN_OBSERVATION	iNaturalist	50c9509d-22c7-4a22-a47d-8c48425ef4a7	CC BY-NC 4.0
+hypericum-perforatum	6423114529	39.732909	68.429597	2026-06-29	Zomin	HUMAN_OBSERVATION	iNaturalist	50c9509d-22c7-4a22-a47d-8c48425ef4a7	CC BY-NC 4.0
+hypericum-perforatum	6431759673	41.104451	70.607512	2026-07-02	Pap district, Namangan region	HUMAN_OBSERVATION	iNaturalist	50c9509d-22c7-4a22-a47d-8c48425ef4a7	CC BY-NC 4.0
+hypericum-perforatum	6441950836	39.081195	67.474791	2026-07-11	Kashkadarya	HUMAN_OBSERVATION	iNaturalist	50c9509d-22c7-4a22-a47d-8c48425ef4a7	CC BY-NC 4.0
+hypericum-perforatum	6579807615	41.331753	69.818439	2026-08-01	Parkent district, Tashkent region	HUMAN_OBSERVATION	iNaturalist	50c9509d-22c7-4a22-a47d-8c48425ef4a7	CC BY-NC 4.0
+hypericum-perforatum	5935944467	37.945021	66.800187	2025-06-01	Khatak, Surxondaryo Region	HUMAN_OBSERVATION	iNaturalist	50c9509d-22c7-4a22-a47d-8c48425ef4a7	CC BY-NC 4.0
+ziziphora-clinopodioides	6441436559	41.548486	70.029557	2026-07-10	Chimgan, Tashkent region	HUMAN_OBSERVATION	iNaturalist	50c9509d-22c7-4a22-a47d-8c48425ef4a7	CC BY-NC 4.0
+ziziphora-clinopodioides	6552974513	39.103438	67.635956	2026-08-05	Kashkadarya	HUMAN_OBSERVATION	iNaturalist	50c9509d-22c7-4a22-a47d-8c48425ef4a7	CC BY-NC 4.0
+ziziphora-clinopodioides	6907123527	39.284387	66.931403	2026-10-30	Urgut	HUMAN_OBSERVATION	iNaturalist	50c9509d-22c7-4a22-a47d-8c48425ef4a7	CC BY-NC 4.0
+ziziphora-clinopodioides	6500356604	37.857972	66.643967	2025-06-15	Surkhandarya	HUMAN_OBSERVATION	iNaturalist	50c9509d-22c7-4a22-a47d-8c48425ef4a7	CC BY-NC 4.0
+ziziphora-clinopodioides	5758718439	40.337264	67.223519	2024-05-16	Jizzakh region. Forish district. Osmonsoy. 931 m a. s. l.	PRESERVED_SPECIMEN	Academy of Sciences of the Republic of Uzbekistan	848e9e37-d74a-431a-911a-b86843e4b6b9	CC0 1.0
+ziziphora-clinopodioides	5758718562	40.442572	65.929832	2024-07-10	Navoi region, Nurota district, vicinity of Chuya village, Ambarsay area, 896 m a. s. l.	PRESERVED_SPECIMEN	Academy of Sciences of the Republic of Uzbekistan	848e9e37-d74a-431a-911a-b86843e4b6b9	CC0 1.0
+capparis-spinosa	6334201742	41.236447	69.191475	2026-04-26		HUMAN_OBSERVATION	iNaturalist	50c9509d-22c7-4a22-a47d-8c48425ef4a7	CC BY-NC 4.0
+capparis-spinosa	6251585322	40.292301	71.95786	2026-05-02	Fergana region	HUMAN_OBSERVATION	iNaturalist	50c9509d-22c7-4a22-a47d-8c48425ef4a7	CC BY-NC 4.0
+capparis-spinosa	6320590504	41.674754	70.056756	2026-05-17	Bostanliq district, Tashkent region	HUMAN_OBSERVATION	iNaturalist	50c9509d-22c7-4a22-a47d-8c48425ef4a7	CC0 1.0
+capparis-spinosa	6334212488	39.677381	66.876854	2026-05-17	Samarqand, Samarqand viloyati	HUMAN_OBSERVATION	iNaturalist	50c9509d-22c7-4a22-a47d-8c48425ef4a7	CC BY 4.0
+capparis-spinosa	6869913743	42.16187	60.252147	2026-05-28	Karakalpakstan	HUMAN_OBSERVATION	iNaturalist	50c9509d-22c7-4a22-a47d-8c48425ef4a7	CC BY-NC 4.0
+hippophae-rhamnoides	6352965406	41.644347	69.95245	2026-05-30	Charvak, Tashkent region	HUMAN_OBSERVATION	iNaturalist	50c9509d-22c7-4a22-a47d-8c48425ef4a7	CC BY-NC 4.0
+hippophae-rhamnoides	6551645648	39.744892	66.870926	2026-08-26	Samarkand, Samarqand Region	HUMAN_OBSERVATION	iNaturalist	50c9509d-22c7-4a22-a47d-8c48425ef4a7	CC BY 4.0
+hippophae-rhamnoides	6567090341	39.725122	67.171127	2026-08-21	Jomboy District, Samarqand Region	HUMAN_OBSERVATION	iNaturalist	50c9509d-22c7-4a22-a47d-8c48425ef4a7	CC BY 4.0
+hippophae-rhamnoides	6063638572	39.013451	67.312406	2025-06-30	Qashqadaryo viloyati Shahrisabz tumani, Tamshush qishlog'i	PRESERVED_SPECIMEN	Academy of Sciences of the Republic of Uzbekistan	2b432dab-3640-4b2d-8fc4-9afe0a899fd6	CC0 1.0
+hippophae-rhamnoides	6063638559	38.902049	67.255075	2025-07-28	Qashqadaryo viloyati Tanxoz daryo xavzasi, Qoratut qishlog'i	PRESERVED_SPECIMEN	Academy of Sciences of the Republic of Uzbekistan	2b432dab-3640-4b2d-8fc4-9afe0a899fd6	CC0 1.0
+achillea-millefolium	6063638813	38.553118	66.715181	2025-04-20	Qashqadaryo viloyati Dehqonobod tumani	PRESERVED_SPECIMEN	Academy of Sciences of the Republic of Uzbekistan	2b432dab-3640-4b2d-8fc4-9afe0a899fd6	CC0 1.0
+achillea-millefolium	6063638713	39.717144	68.506332	2025-05-15	Jizzax viloyati, Zomin tumani	PRESERVED_SPECIMEN	Academy of Sciences of the Republic of Uzbekistan	2b432dab-3640-4b2d-8fc4-9afe0a899fd6	CC0 1.0
+achillea-millefolium	6063638718	42.238696	71.056505	2023-05-06	Toshkent viloyati Bo'stonliq tumani, Oygaing, Shabirsoy	PRESERVED_SPECIMEN	Academy of Sciences of the Republic of Uzbekistan	2b432dab-3640-4b2d-8fc4-9afe0a899fd6	CC0 1.0
+achillea-millefolium	6185201212	41.515103	70.032102	2024-07-19	Bo'stonliq tumani, Toshkent viloyati	HUMAN_OBSERVATION	iNaturalist	50c9509d-22c7-4a22-a47d-8c48425ef4a7	CC BY-NC 4.0
+achillea-millefolium	4926218229	39.613287	68.427503	2024-08-07	Zaamin district, Jizzakh region	HUMAN_OBSERVATION	iNaturalist	50c9509d-22c7-4a22-a47d-8c48425ef4a7	CC BY-NC 4.0
+achillea-millefolium	6579489553	41.203736	70.405529	2023-06-23	Akhangaran district	HUMAN_OBSERVATION	iNaturalist	50c9509d-22c7-4a22-a47d-8c48425ef4a7	CC BY-NC 4.0
+ephedra-equisetina	6579524694	38.662305	68.03947	2026-06-20	Surkhandarya	HUMAN_OBSERVATION	iNaturalist	50c9509d-22c7-4a22-a47d-8c48425ef4a7	CC BY-NC 4.0
+ephedra-equisetina	6567516878	41.598481	69.935462	2026-08-18	Bostanliq district, Tashkent region	HUMAN_OBSERVATION	iNaturalist	50c9509d-22c7-4a22-a47d-8c48425ef4a7	CC BY-NC 4.0
+ephedra-equisetina	5134826409	39.859203	68.03305	2025-04-08	Jizzakh	HUMAN_OBSERVATION	iNaturalist	50c9509d-22c7-4a22-a47d-8c48425ef4a7	CC BY-NC 4.0
+ephedra-equisetina	6540588826	41.674148	64.50909	2025-04-15	Navai Region, Tamdy District	HUMAN_OBSERVATION	Bukhara State University	f67ba5da-5666-4514-8170-391aab87b6c6	CC0 1.0
+ephedra-equisetina	5236313337	40.46401	65.82161	2025-05-04	Navoi Region, Nurata District. Chuya neighbourhood, vicinity of Qizil village	PRESERVED_SPECIMEN	Academy of Sciences of the Republic of Uzbekistan	2f25f6a6-7689-48ac-bd69-93de1bcdb30d	CC0 1.0
+ephedra-equisetina	6579040893	40.474289	66.682683	2025-05-25	Koshrabat district, Samarkand region	HUMAN_OBSERVATION	iNaturalist	50c9509d-22c7-4a22-a47d-8c48425ef4a7	CC BY-NC 4.0
+ungernia-victoris	6063638317	38.723991	68.030362	2025-06-16	Surxondaryo viloyati Sariosiyo tumani Xonqasuv massivi	PRESERVED_SPECIMEN	Academy of Sciences of the Republic of Uzbekistan	2b432dab-3640-4b2d-8fc4-9afe0a899fd6	CC0 1.0
+ungernia-victoris	6063638319	38.54673	67.712461	2025-06-22	Surxondaryo viloyati Sariosiyo tumani Nilu qishlog'i yuqorisi	PRESERVED_SPECIMEN	Academy of Sciences of the Republic of Uzbekistan	2b432dab-3640-4b2d-8fc4-9afe0a899fd6	CC0 1.0
+ungernia-victoris	6063638316	38.848012	67.918144	2025-07-15	Surxondaryo viloyati Sariosiyo tumani Qushtut qishlog'i	PRESERVED_SPECIMEN	Academy of Sciences of the Republic of Uzbekistan	2b432dab-3640-4b2d-8fc4-9afe0a899fd6	CC0 1.0
+ungernia-victoris	6063638313	38.490952	67.69121	2024-05-14	Sangardak daryosi qirg'og'i	PRESERVED_SPECIMEN	Academy of Sciences of the Republic of Uzbekistan	2b432dab-3640-4b2d-8fc4-9afe0a899fd6	CC0 1.0
+ungernia-victoris	5761203899	38.269313	67.292128	2023-03-30	Surxondaryo viloyati	HUMAN_OBSERVATION	iNaturalist	50c9509d-22c7-4a22-a47d-8c48425ef4a7	CC BY-NC 4.0
+ungernia-victoris	5760208444	38.614932	68.002198	2022-03-26	Surkhandarya	HUMAN_OBSERVATION	iNaturalist	50c9509d-22c7-4a22-a47d-8c48425ef4a7	CC BY-NC 4.0
+plantago-major	6178343275	38.841756	65.79572	2026-03-08	Karshi, Kashkadarya	HUMAN_OBSERVATION	iNaturalist	50c9509d-22c7-4a22-a47d-8c48425ef4a7	CC BY-NC 4.0
+plantago-major	6235031027	40.982077	71.70123	2026-04-21	Namangan	HUMAN_OBSERVATION	iNaturalist	50c9509d-22c7-4a22-a47d-8c48425ef4a7	CC BY-NC 4.0
+plantago-major	6235340879	39.679775	66.904991	2026-04-25	Samarqand, Samarqand viloyati	HUMAN_OBSERVATION	iNaturalist	50c9509d-22c7-4a22-a47d-8c48425ef4a7	CC BY 4.0
+plantago-major	6235452819	41.309406	69.273033	2026-04-21		HUMAN_OBSERVATION	iNaturalist	50c9509d-22c7-4a22-a47d-8c48425ef4a7	CC BY-NC 4.0
+plantago-major	6273179047	39.776661	64.400001	2026-04-23		HUMAN_OBSERVATION	iNaturalist	50c9509d-22c7-4a22-a47d-8c48425ef4a7	CC BY-NC 4.0
+plantago-major	6422068987	41.302161	69.470819	2026-06-29	Tashkent region	HUMAN_OBSERVATION	iNaturalist	50c9509d-22c7-4a22-a47d-8c48425ef4a7	CC BY-NC 4.0
+cichorium-intybus	6235426879	39.703337	66.882755	2026-04-24	Samarqand, Samarqand viloyati	HUMAN_OBSERVATION	iNaturalist	50c9509d-22c7-4a22-a47d-8c48425ef4a7	CC BY 4.0
+cichorium-intybus	6253336771	38.87229	65.864278	2026-04-25	Karshi, Kashkadarya	HUMAN_OBSERVATION	iNaturalist	50c9509d-22c7-4a22-a47d-8c48425ef4a7	CC BY-NC 4.0
+cichorium-intybus	6334697594	41.377965	69.268882	2026-04-21		HUMAN_OBSERVATION	iNaturalist	50c9509d-22c7-4a22-a47d-8c48425ef4a7	CC BY-NC 4.0
+cichorium-intybus	6352500619	41.178166	71.644453	2026-05-28	Namangan region	HUMAN_OBSERVATION	iNaturalist	50c9509d-22c7-4a22-a47d-8c48425ef4a7	CC BY-NC 4.0
+cichorium-intybus	6352619664	41.640238	69.94751	2026-05-29	Charvak, Tashkent region	HUMAN_OBSERVATION	iNaturalist	50c9509d-22c7-4a22-a47d-8c48425ef4a7	CC BY-NC 4.0
+origanum-vulgare	5935865567	37.933407	66.78221	2025-06-01	Lyaylyakan, Surxondaryo Region	HUMAN_OBSERVATION	iNaturalist	50c9509d-22c7-4a22-a47d-8c48425ef4a7	CC BY-NC 4.0
+origanum-vulgare	5238128604	41.144917	70.124243	2025-07-15	Akhangaran district, Tashkent region	HUMAN_OBSERVATION	iNaturalist	50c9509d-22c7-4a22-a47d-8c48425ef4a7	CC0 1.0
+origanum-vulgare	6063638863	39.690795	68.451416	2023-05-10	Jizzax viloyati	PRESERVED_SPECIMEN	Academy of Sciences of the Republic of Uzbekistan	2b432dab-3640-4b2d-8fc4-9afe0a899fd6	CC0 1.0
+origanum-vulgare	6063638866	41.060883	70.768741	2023-06-15	Pop tumani, Chodak soyning yuqori qismi	PRESERVED_SPECIMEN	Academy of Sciences of the Republic of Uzbekistan	2b432dab-3640-4b2d-8fc4-9afe0a899fd6	CC0 1.0
+origanum-vulgare	4162019033	41.524745	70.018483	2023-07-12	Bo'stonliq, Ugam-Chatkal	HUMAN_OBSERVATION	iNaturalist	50c9509d-22c7-4a22-a47d-8c48425ef4a7	CC BY-NC 4.0
+origanum-vulgare	6561521346	41.243833	69.815667	2004-07-17	Parkent District	PRESERVED_SPECIMEN	MO	7bd65a7a-f762-11e1-a439-00145eb45e9a	
