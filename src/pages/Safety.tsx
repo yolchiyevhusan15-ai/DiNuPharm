@@ -49,7 +49,7 @@ export default function Safety() {
                       <SubjectLink claim={c} />
                     </td>
                     <td className="min-w-[18rem] text-sm">{trd(c.statement)}</td>
-                    <td className="min-w-[12rem] text-sm">{c.mechanism ?? <span className="text-subtle italic">{tr('Not yet established')}</span>}</td>
+                    <td className="min-w-[12rem] text-sm">{trd(c.mechanism) ?? <span className="text-subtle italic">{tr('Not yet established')}</span>}</td>
                     <td>
                       <EvidenceBadge level={c.evidence_level} />
                     </td>

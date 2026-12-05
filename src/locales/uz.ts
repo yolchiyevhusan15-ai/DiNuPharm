@@ -1869,4 +1869,20 @@ export const UZ: Record<string, string> = {
     'Kataklar moddaning oʻziga tegishli. Butun oʻsimlik preparatlari boʻyicha topilmalar oʻsimlik sahifasida koʻrsatilgan.',
   'Back to the catalog':
     'Katalogga qaytish',
+  '{0} has no record for this request.':
+    '{0} bazasida bu soʻrov boʻyicha yozuv yoʻq.',
+  '{0} is rate-limiting requests. Please try again in a minute.':
+    '{0} soʻrovlar sonini cheklamoqda. Bir daqiqadan soʻng qayta urinib koʻring.',
+  '{0} answered with an error (HTTP {1}).':
+    '{0} xato bilan javob berdi (HTTP {1}).',
+  '{0} did not answer in time.':
+    '{0} oʻz vaqtida javob bermadi.',
+  '{0} could not be reached. Check the network connection.':
+    '{0} bilan bogʻlanib boʻlmadi. Internet aloqasini tekshiring.',
+  'Findings on record by evidence category':
+    'Dalil toifalari boʻyicha kiritilgan topilmalar soni',
+  'Hide filters':
+    'Filtrlarni yashirish',
+  'More filters':
+    'Boshqa filtrlar',
 }

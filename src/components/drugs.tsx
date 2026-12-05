@@ -127,14 +127,16 @@ export function DrugCard({ drug }: { drug: DrugSummary }) {
           <PkFacts drug={drug} />
         </Row>
       </div>
-      <p className="mt-auto flex items-center justify-between gap-2 border-t border-line pt-3 text-sm">
-        <span className="text-subtle">
-          {drug.questions.length > 0 ? trn('{0} open question{1}', drug.questions.length, drug.questions.length === 1 ? '' : 's') : tr('No open question recorded')}
-        </span>
-        <span className="flex items-center gap-1 font-semibold text-botanical group-hover:text-forest">
-          {tr('Details')} <ArrowRight aria-hidden className="size-4" />
-        </span>
-      </p>
+      <div className="mt-auto pt-4">
+        <p className="flex items-center justify-between gap-2 border-t border-line pt-3 text-sm">
+          <span className="text-subtle">
+            {drug.questions.length > 0 ? trn('{0} open question{1}', drug.questions.length, drug.questions.length === 1 ? '' : 's') : tr('No open question recorded')}
+          </span>
+          <span className="flex items-center gap-1 font-semibold text-botanical group-hover:text-forest">
+            {tr('Details')} <ArrowRight aria-hidden className="size-4" />
+          </span>
+        </p>
+      </div>
     </Link>
   )
 }

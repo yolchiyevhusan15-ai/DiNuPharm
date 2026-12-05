@@ -105,7 +105,30 @@ export default function Opportunities() {
                 {tr('“Missing” means nothing has been entered in DiNuPharm. It does not prove that no study exists. Check the literature before designing a study.')}
               </Notice>
             </div>
-            <Card className="!p-0">
+            <ul className="space-y-3 md:hidden">
+              {shownKnowledge.map(({ drug, cells }) => (
+                <Card as="li" key={drug.compound.id} className="!p-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <Link to={`/compounds/${drug.compound.id}`} className="font-display font-semibold text-forest">
+                      {drug.compound.name}
+                    </Link>
+                    <StageBadge stage={drug.stage} />
+                  </div>
+                  <dl className="mt-3 grid grid-cols-2 gap-x-3 gap-y-2">
+                    {KNOWLEDGE_KEYS.map((k) => (
+                      <div key={k} className="flex items-start gap-1.5 text-sm">
+                        {cells[k] ? <Check aria-hidden className="mt-0.5 size-4 shrink-0 text-botanical" /> : <Minus aria-hidden className="mt-0.5 size-4 shrink-0 text-gold-ink" />}
+                        <div>
+                          <dt className={cells[k] ? 'text-ink' : 'font-semibold text-gold-ink'}>{KNOWLEDGE_LABEL[k]}</dt>
+                          <dd className="text-xs text-subtle">{cells[k] ? tr('On record') : tr('Missing')}</dd>
+                        </div>
+                      </div>
+                    ))}
+                  </dl>
+                </Card>
+              ))}
+            </ul>
+            <Card className="hidden !p-0 md:block">
               <div className="overflow-x-auto">
                 <table className="table-sci min-w-[46rem]" aria-label={tr('Knowledge map')}>
                   <thead>
@@ -121,7 +144,7 @@ export default function Opportunities() {
                   <tbody>
                     {shownKnowledge.map(({ drug, cells }) => (
                       <tr key={drug.compound.id}>
-                        <th scope="row" className="!font-normal">
+                        <th scope="row" className="!text-left !text-sm !font-normal !tracking-normal !normal-case">
                           <Link to={`/compounds/${drug.compound.id}`} className="font-semibold text-botanical hover:text-forest">
                             {drug.compound.name}
                           </Link>
