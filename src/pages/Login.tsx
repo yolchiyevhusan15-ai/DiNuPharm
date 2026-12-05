@@ -4,11 +4,12 @@ import { Button, Card, Notice, PageHeader, cx, useToast } from '../components/ui
 import { BRAND } from '../config/brand'
 import { useAuth } from '../lib/auth'
 import type { Role } from '../lib/types'
+import { tr, trn } from '../lib/i18n'
 
 const DEMO: { role: Role; title: string; text: string }[] = [
-  { role: 'viewer', title: 'Viewer', text: 'Reads published records, like any visitor.' },
-  { role: 'curator', title: 'Curator', text: 'Drafts and edits records, submits them for review.' },
-  { role: 'admin', title: 'Administrator', text: 'Approves, publishes, archives and manages roles.' },
+  { role: 'viewer', title: tr('Viewer'), text: tr('Reads published records, like any visitor.') },
+  { role: 'curator', title: tr('Curator'), text: tr('Drafts and edits records, submits them for review.') },
+  { role: 'admin', title: tr('Administrator'), text: tr('Approves, publishes, archives and manages roles.') },
 ]
 
 export default function Login() {
@@ -34,20 +35,20 @@ export default function Login() {
     e.preventDefault()
     setError(null)
     setInfo(null)
-    if (!/^\S+@\S+\.\S+$/.test(email)) return setError('Enter a valid email address.')
-    if (password.length < 8) return setError('The password must have at least 8 characters.')
+    if (!/^\S+@\S+\.\S+$/.test(email)) return setError(tr('Enter a valid email address.'))
+    if (password.length < 8) return setError(tr('The password must have at least 8 characters.'))
     setBusy(true)
     try {
       if (tab === 'in') {
         await signIn(email, password)
-        toast.success('Signed in.')
+        toast.success(tr('Signed in.'))
       } else {
         const r = await signUp(email, password, name.trim())
-        if (r.needsConfirmation) setInfo('Account created. Open the confirmation link sent to your email, then sign in.')
-        else toast.success('Account created. You are signed in as a viewer.')
+        if (r.needsConfirmation) setInfo(tr('Account created. Open the confirmation link sent to your email, then sign in.'))
+        else toast.success(tr('Account created. You are signed in as a viewer.'))
       }
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Sign-in failed.')
+      setError(err instanceof Error ? err.message : tr('Sign-in failed.'))
     } finally {
       setBusy(false)
     }
@@ -55,11 +56,11 @@ export default function Login() {
 
   return (
     <div className="mx-auto max-w-xl">
-      <PageHeader eyebrow="Account" title={`Sign in to ${BRAND.name}`} lead="Reading is open to everyone. An account is needed only to curate records." />
+      <PageHeader eyebrow={tr('Account')} title={tr('Sign in to {0}', BRAND.name)} lead={tr('Reading is open to everyone. An account is needed only to curate records.')} />
       {mode === 'demo' ? (
         <Card>
-          <Notice tone="gold" title="Demo mode">
-            No database is connected, so there are no real accounts. Choose a sample account to explore each role. Nothing leaves this browser.
+          <Notice tone="gold" title={tr('Demo mode')}>
+            {tr('No database is connected, so there are no real accounts. Choose a sample account to explore each role. Nothing leaves this browser.')}
           </Notice>
           <ul className="mt-5 space-y-3">
             {DEMO.map((d) => (
@@ -68,12 +69,12 @@ export default function Login() {
                   type="button"
                   onClick={() => {
                     signInDemo(d.role)
-                    toast.success(`Signed in as demo ${d.title.toLowerCase()}.`)
+                    toast.success(tr('Signed in as demo {0}.', d.title.toLowerCase()))
                   }}
                   className="flex w-full items-center justify-between gap-4 rounded-xl border border-line bg-white p-4 text-left transition-colors hover:border-botanical hover:bg-botanical-tint/30"
                 >
                   <span>
-                    <span className="block font-display font-semibold text-forest">Continue as {d.title.toLowerCase()}</span>
+                    <span className="block font-display font-semibold text-forest">{trn('Continue as {0}', d.title.toLowerCase())}</span>
                     <span className="block text-sm text-subtle">{d.text}</span>
                   </span>
                   <span aria-hidden className="text-botanical">
@@ -86,7 +87,7 @@ export default function Login() {
         </Card>
       ) : (
         <Card>
-          <div role="tablist" aria-label="Sign in or create an account" className="mb-5 grid grid-cols-2 gap-1 rounded-lg bg-ivory-deep p-1">
+          <div role="tablist" aria-label={tr('Sign in or create an account')} className="mb-5 grid grid-cols-2 gap-1 rounded-lg bg-ivory-deep p-1">
             {(['in', 'up'] as const).map((t) => (
               <button
                 key={t}
@@ -100,7 +101,7 @@ export default function Login() {
                 }}
                 className={cx('min-h-10 rounded-md text-sm font-semibold transition-colors', tab === t ? 'bg-white text-forest shadow-sm' : 'text-subtle hover:text-forest')}
               >
-                {t === 'in' ? 'Sign in' : 'Create account'}
+                {t === 'in' ? tr('Sign in') : tr('Create account')}
               </button>
             ))}
           </div>
@@ -108,20 +109,20 @@ export default function Login() {
             {tab === 'up' && (
               <div>
                 <label htmlFor="login-name" className="mb-1 block text-sm font-medium">
-                  Full name <span className="font-normal text-muted">(optional)</span>
+                  {tr('Full name')} <span className="font-normal text-muted">{tr('(optional)')}</span>
                 </label>
                 <input id="login-name" className="input" autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} />
               </div>
             )}
             <div>
               <label htmlFor="login-email" className="mb-1 block text-sm font-medium">
-                Email
+                {tr('Email')}
               </label>
               <input id="login-email" type="email" className="input" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} />
             </div>
             <div>
               <label htmlFor="login-password" className="mb-1 block text-sm font-medium">
-                Password
+                {tr('Password')}
               </label>
               <input
                 id="login-password"
@@ -135,7 +136,7 @@ export default function Login() {
                 aria-describedby="login-password-help"
               />
               <p id="login-password-help" className="mt-1 text-xs text-subtle">
-                At least 8 characters.
+                {tr('At least 8 characters.')}
               </p>
             </div>
             {error && (
@@ -149,10 +150,10 @@ export default function Login() {
               </p>
             )}
             <Button type="submit" variant="primary" className="w-full" disabled={busy}>
-              {busy ? 'Please wait…' : tab === 'in' ? 'Sign in' : 'Create account'}
+              {busy ? tr('Please wait…') : tab === 'in' ? tr('Sign in') : tr('Create account')}
             </Button>
           </form>
-          <p className="mt-4 text-xs text-subtle">New accounts start as viewers. An administrator grants curator or administrator rights.</p>
+          <p className="mt-4 text-xs text-subtle">{tr('New accounts start as viewers. An administrator grants curator or administrator rights.')}</p>
         </Card>
       )}
     </div>

@@ -2,6 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState, t
 import { canCurate, useAuth } from './auth'
 import { repo } from './repo'
 import { emptyDataset, type AdmeRecord, type Claim, type Compound, type Dataset, type Occurrence, type Plant, type PlantCompound, type Source } from './types'
+import { tr } from './i18n'
 
 interface DataState {
   /** Published records: what every visitor sees. */
@@ -67,7 +68,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
     try {
       setAll(await repo.load(curator))
     } catch (e) {
-      setError(e instanceof Error ? e.message : 'The database could not be reached.')
+      setError(e instanceof Error ? e.message : tr('The database could not be reached.'))
     } finally {
       setLoading(false)
     }

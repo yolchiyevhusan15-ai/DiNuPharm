@@ -5,6 +5,7 @@ import { formatCitation, sourceLink } from '../lib/citation'
 import { formatDate } from '../lib/labels'
 import type { Source } from '../lib/types'
 import { ExternalLink, NotEstablished, VerificationBadge } from './ui'
+import { tr, trn } from '../lib/i18n'
 
 /** Short "Author Year" label used for inline citations. */
 export function shortCite(s: Source): string {
@@ -17,9 +18,9 @@ export function shortCite(s: Source): string {
 /** Inline citation chip: every scientific statement in the interface carries one. */
 export function Cite({ id }: { id: string | null | undefined }) {
   const { index } = useData()
-  if (!id) return <NotEstablished label="Source not yet linked" />
+  if (!id) return <NotEstablished label={tr('Source not yet linked')} />
   const s = index.source.get(id)
-  if (!s) return <NotEstablished label="Source unavailable" />
+  if (!s) return <NotEstablished label={tr('Source unavailable')} />
   return (
     <Link
       to={`/library?ref=${s.id}`}
@@ -36,15 +37,15 @@ export function Cite({ id }: { id: string | null | undefined }) {
 export function ReferenceItem({ source, compact }: { source: Source; compact?: boolean }) {
   const href = sourceLink(source)
   return (
-    <div className="text-sm">
+    <div className="text-sm [overflow-wrap:anywhere]">
       <p className="text-ink">{formatCitation(source)}</p>
       <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs">
-        {source.doi && <ExternalLink href={`https://doi.org/${source.doi}`}>DOI</ExternalLink>}
-        {source.pmid && <ExternalLink href={`https://pubmed.ncbi.nlm.nih.gov/${source.pmid}/`}>PMID {source.pmid}</ExternalLink>}
-        {!source.doi && href && <ExternalLink href={href}>Source website</ExternalLink>}
+        {source.doi && <ExternalLink href={`https://doi.org/${source.doi}`}>{tr('DOI')}</ExternalLink>}
+        {source.pmid && <ExternalLink href={`https://pubmed.ncbi.nlm.nih.gov/${source.pmid}/`}>{trn('PMID {0}', source.pmid)}</ExternalLink>}
+        {!source.doi && href && <ExternalLink href={href}>{tr('Source website')}</ExternalLink>}
         {!compact && <VerificationBadge status={source.verification_status} />}
-        {!compact && source.metadata_verified_via && <span className="text-subtle">Metadata via {source.metadata_verified_via}</span>}
-        {!compact && <span className="text-subtle">Reviewed {formatDate(source.last_reviewed)}</span>}
+        {!compact && source.metadata_verified_via && <span className="text-subtle">{trn('Metadata via {0}', source.metadata_verified_via)}</span>}
+        {!compact && <span className="text-subtle">{trn('Reviewed {0}', formatDate(source.last_reviewed))}</span>}
       </div>
     </div>
   )

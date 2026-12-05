@@ -8,6 +8,7 @@ import { useData, type DataIndex } from '../lib/data'
 import { compoundMaturity, plantMaturity, type Maturity } from '../lib/gaps'
 import { EVIDENCE_LABEL, EVIDENCE_ORDER, ORIGIN_LABEL, PHASE_LABEL } from '../lib/labels'
 import { ADME_PHASES, type AdmeRecord, type Claim } from '../lib/types'
+import { tr, trn } from '../lib/i18n'
 
 const MAX = 4
 
@@ -30,10 +31,10 @@ function compoundColumn(id: string, index: DataIndex): Column | null {
     title: c.name,
     to: `/compounds/${id}`,
     facts: [
-      { label: 'Chemical class', value: c.subclass ? `${c.compound_class} · ${c.subclass}` : c.compound_class },
-      { label: 'Formula', value: <Formula value={c.formula} /> },
-      { label: 'Molecular weight', value: c.molecular_weight != null ? `${c.molecular_weight} g/mol` : <NotEstablished /> },
-      { label: 'Source plants', value: plants.length ? <i className="latin">{[...new Set(plants)].join(', ')}</i> : <NotEstablished /> },
+      { label: tr('Chemical class'), value: c.subclass ? `${tr(c.compound_class)} · ${tr(c.subclass)}` : tr(c.compound_class) },
+      { label: tr('Formula'), value: <Formula value={c.formula} /> },
+      { label: tr('Molecular weight'), value: c.molecular_weight != null ? `${c.molecular_weight} g/mol` : <NotEstablished /> },
+      { label: tr('Source plants'), value: plants.length ? <i className="latin">{[...new Set(plants)].join(', ')}</i> : <NotEstablished /> },
     ],
     maturity: compoundMaturity(c, index),
     claims: index.claimsOfCompound.get(id) ?? [],
@@ -51,10 +52,10 @@ function plantColumn(id: string, index: DataIndex): Column | null {
     title: <i className="latin">{p.latin_name}</i>,
     to: `/plants/${id}`,
     facts: [
-      { label: 'Family', value: p.family },
-      { label: 'Status in Uzbekistan', value: ORIGIN_LABEL[p.origin_status] },
-      { label: 'Parts used', value: p.parts_used.length ? p.parts_used.join(', ') : <NotEstablished /> },
-      { label: 'Linked compounds', value: compoundIds.length ? compoundIds.map((c) => index.compound.get(c)?.name ?? c).join(', ') : <NotEstablished /> },
+      { label: tr('Family'), value: p.family },
+      { label: tr('Status in Uzbekistan'), value: ORIGIN_LABEL[p.origin_status] },
+      { label: tr('Parts used'), value: p.parts_used.length ? p.parts_used.map((x: string) => tr(x)).join(', ') : <NotEstablished /> },
+      { label: tr('Linked compounds'), value: compoundIds.length ? compoundIds.map((c) => index.compound.get(c)?.name ?? c).join(', ') : <NotEstablished /> },
     ],
     maturity: plantMaturity(p, index),
     claims: [...(index.claimsOfPlant.get(id) ?? []), ...compoundIds.flatMap((c) => index.claimsOfCompound.get(c) ?? [])],
@@ -124,14 +125,14 @@ export default function Compare() {
   return (
     <>
       <PageHeader
-        eyebrow="Compound Comparison"
-        title="Compare evidence side by side"
-        lead={`Put up to ${MAX} compounds or plants next to each other: activity, pharmacokinetic coverage, safety records and the maturity of the evidence.`}
+        eyebrow={tr('Compound Comparison')}
+        title={tr('Compare evidence side by side')}
+        lead={tr('Put up to {0} compounds or plants next to each other: activity, pharmacokinetic coverage, safety records and the maturity of the evidence.', MAX)}
       />
 
       <Card className="mb-5">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-end">
-          <div role="group" aria-label="What to compare" className="flex gap-1 self-start rounded-lg border border-line p-0.5">
+          <div role="group" aria-label={tr('What to compare')} className="flex gap-1 self-start rounded-lg border border-line p-0.5">
             {(['compounds', 'plants'] as const).map((m) => (
               <Button key={m} variant={mode === m ? 'primary' : 'ghost'} aria-pressed={mode === m} className="min-h-9 px-4 py-1.5 capitalize" onClick={() => update([], m)}>
                 {m}
@@ -140,7 +141,7 @@ export default function Compare() {
           </div>
           <div className="min-w-0 flex-1">
             <label htmlFor="cmp-add" className="mb-1 block text-xs font-semibold text-subtle">
-              Add a {mode === 'plants' ? 'plant' : 'compound'} ({ids.length}/{MAX})
+              {trn('Add a {0} ({1}/{2})', mode === 'plants' ? tr('plant') : tr('compound'), ids.length, MAX)}
             </label>
             <select
               id="cmp-add"
@@ -149,7 +150,7 @@ export default function Compare() {
               disabled={ids.length >= MAX || loading}
               onChange={(e) => e.target.value && update([...ids, e.target.value])}
             >
-              <option value="">{ids.length >= MAX ? 'Remove one to add another' : `Choose a ${mode === 'plants' ? 'plant' : 'compound'}…`}</option>
+              <option value="">{ids.length >= MAX ? tr('Remove one to add another') : tr('Choose a {0}…', mode === 'plants' ? tr('plant') : tr('compound'))}</option>
               {candidates.map((c) => (
                 <option key={c.id} value={c.id}>
                   {c.label}
@@ -159,7 +160,7 @@ export default function Compare() {
           </div>
           {ids.length > 0 && (
             <Button variant="ghost" onClick={() => update([])}>
-              <X aria-hidden className="size-4" /> Clear
+              <X aria-hidden className="size-4" /> {tr('Clear')}
             </Button>
           )}
         </div>
@@ -168,7 +169,7 @@ export default function Compare() {
             {columns.map((c) => (
               <li key={c.id} className="inline-flex items-center gap-1 rounded-full border border-botanical/30 bg-botanical-tint py-1 pr-1 pl-3 text-sm font-medium text-forest">
                 {c.title}
-                <button type="button" aria-label="Remove from comparison" onClick={() => update(ids.filter((x) => x !== c.id))} className="flex size-6 items-center justify-center rounded-full hover:bg-botanical/20">
+                <button type="button" aria-label={tr('Remove from comparison')} onClick={() => update(ids.filter((x) => x !== c.id))} className="flex size-6 items-center justify-center rounded-full hover:bg-botanical/20">
                   <X aria-hidden className="size-3.5" />
                 </button>
               </li>
@@ -178,32 +179,31 @@ export default function Compare() {
       </Card>
 
       {error ? (
-        <ErrorState title="The comparison could not be loaded" message={error} onRetry={() => void reload()} />
+        <ErrorState title={tr('The comparison could not be loaded')} message={error} onRetry={() => void reload()} />
       ) : loading ? (
         <Skeleton className="h-80 w-full" />
       ) : columns.length < 2 ? (
         <EmptyState
-          title={columns.length === 0 ? `Choose two or more ${mode} to compare` : 'Add one more to start comparing'}
+          title={columns.length === 0 ? tr('Choose two or more {0} to compare', mode === 'plants' ? tr('plants') : tr('compounds')) : tr('Add one more to start comparing')}
           action={
             columns.length === 0 && suggestion.length === 2 ? (
               <Button variant="primary" onClick={() => update(suggestion.map((s) => s.id))}>
-                <Plus aria-hidden className="size-4" /> Try {suggestion.map((s) => s.label).join(' and ')}
+                <Plus aria-hidden className="size-4" /> {tr('Try')} {suggestion.map((s) => s.label).join(tr(' and '))}
               </Button>
             ) : undefined
           }
         >
-          Use the selector above. The comparison can be shared through the page address.
+          {tr('Use the selector above. The comparison can be shared through the page address.')}
         </EmptyState>
       ) : (
         <>
           <div className="mb-4">
             <Notice>
-              The comparison shows what has been curated in DiNuPharm, with the evidence category of each record. More records do not mean a stronger effect,
-              and an empty cell means “not yet established”, not “absent”.
+              {tr('The comparison shows what has been curated in DiNuPharm, with the evidence category of each record. More records do not mean a stronger effect, and an empty cell means “not yet established”, not “absent”.')}
             </Notice>
           </div>
           <div className="overflow-x-auto rounded-card border border-line bg-white shadow-card">
-            <div className="grid min-w-max" style={gridStyle} role="table" aria-label="Evidence comparison">
+            <div className="grid min-w-max" style={gridStyle} role="table" aria-label={tr('Evidence comparison')}>
               <div className="px-3 py-3" />
               {columns.map((c) => (
                 <div key={c.id} className="border-l border-line px-3 py-3">
@@ -213,7 +213,7 @@ export default function Compare() {
                 </div>
               ))}
 
-              <Section>Identity</Section>
+              <Section>{tr('Identity')}</Section>
               {columns[0].facts.map((f, i) => (
                 <Fragment key={f.label}>
                   <div className={rowHead}>{f.label}</div>
@@ -225,8 +225,8 @@ export default function Compare() {
                 </Fragment>
               ))}
 
-              <Section>Evidence maturity</Section>
-              <div className={rowHead}>Evidence by category</div>
+              <Section>{tr('Evidence maturity')}</Section>
+              <div className={rowHead}>{tr('Evidence by category')}</div>
               {columns.map((c) => (
                 <div key={c.id} className={cx(cell, 'border-l')}>
                   <EvidenceLadder maturity={c.maturity} compact />
@@ -245,7 +245,7 @@ export default function Compare() {
                             <span className="block h-2 rounded-full bg-botanical" style={{ width: `${(n / max) * 100}%`, minWidth: n ? 4 : 0 }} />
                           </span>
                           <span className="w-16 text-right text-xs text-subtle tabular-nums">
-                            {n} record{n === 1 ? '' : 's'}
+                            {trn('{0} record{1}', n, n === 1 ? '' : 's')}
                           </span>
                         </div>
                       </div>
@@ -254,8 +254,8 @@ export default function Compare() {
                 </Fragment>
               ))}
 
-              <Section>Biological activity</Section>
-              {activityCategories.length === 0 && <div className={cx(cell, 'col-span-full text-subtle italic')}>Not yet established for any selected item.</div>}
+              <Section>{tr('Biological activity')}</Section>
+              {activityCategories.length === 0 && <div className={cx(cell, 'col-span-full text-subtle italic')}>{tr('Not yet established for any selected item.')}</div>}
               {activityCategories.map((cat) => (
                 <Fragment key={cat}>
                   <div className={rowHead}>{cat}</div>
@@ -267,7 +267,7 @@ export default function Compare() {
                 </Fragment>
               ))}
 
-              <Section>ADME properties</Section>
+              <Section>{tr('ADME properties')}</Section>
               {ADME_PHASES.map((phase) => (
                 <Fragment key={phase}>
                   <div className={rowHead}>{PHASE_LABEL[phase]}</div>
@@ -284,7 +284,7 @@ export default function Compare() {
                                 <span className="font-medium">{r.parameter}</span>
                                 {r.value ? `: ${r.value} ${r.unit ?? ''}` : ''}
                                 <span className="block text-xs text-subtle">
-                                  {[r.species, r.route].filter(Boolean).join(' · ') || 'Species not stated'} <Cite id={r.source_id} />
+                                  {[r.species, r.route].filter(Boolean).join(' · ') || tr('Species not stated')} <Cite id={r.source_id} />
                                 </span>
                               </li>
                             ))}
@@ -296,8 +296,8 @@ export default function Compare() {
                 </Fragment>
               ))}
 
-              <Section>Safety</Section>
-              {safetyCategories.length === 0 && <div className={cx(cell, 'col-span-full text-subtle italic')}>Not yet established for any selected item.</div>}
+              <Section>{tr('Safety')}</Section>
+              {safetyCategories.length === 0 && <div className={cx(cell, 'col-span-full text-subtle italic')}>{tr('Not yet established for any selected item.')}</div>}
               {safetyCategories.map((cat) => (
                 <Fragment key={cat}>
                   <div className={rowHead}>{cat}</div>

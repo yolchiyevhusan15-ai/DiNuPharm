@@ -12,6 +12,7 @@ import { useAsync } from '../lib/hooks'
 import { BASIS_LABEL, ORIGIN_LABEL, formatDate } from '../lib/labels'
 import { curatedPoint, livePoint } from '../lib/mapPoints'
 import { ORIGIN_STATUSES } from '../lib/types'
+import { tr, trn } from '../lib/i18n'
 
 const UzMap = lazy(() => import('../components/viz/UzMap'))
 const KEYS = ['plant', 'region', 'basis', 'origin'] as const
@@ -82,33 +83,32 @@ export default function MapPage() {
   return (
     <>
       <PageHeader
-        eyebrow="GeoPhyto Map"
-        title="Occurrence records across Uzbekistan"
-        lead="Herbarium specimens and field observations with coordinates, date, holder and licence. Each point links to its GBIF record."
+        eyebrow={tr('GeoPhyto Map')}
+        title={tr('Occurrence records across Uzbekistan')}
+        lead={tr('Herbarium specimens and field observations with coordinates, date, holder and licence. Each point links to its GBIF record.')}
         actions={
           <Button onClick={exportCsv} disabled={points.length === 0}>
-            <Download aria-hidden className="size-4" /> Export CSV
+            <Download aria-hidden className="size-4" /> {tr('Export CSV')}
           </Button>
         }
       />
       <div className="mb-5">
-        <Notice tone="gold" title="A record is not proof of native status">
-          Points show where a plant was collected or observed. Whether a species is native, cultivated or introduced is recorded per species from a taxonomic
-          source and shown in every popup. When GBIF states how an individual plant got there (establishment means), that is shown too.
+        <Notice tone="gold" title={tr('A record is not proof of native status')}>
+          {tr('Points show where a plant was collected or observed. Whether a species is native, cultivated or introduced is recorded per species from a taxonomic source and shown in every popup. When GBIF states how an individual plant got there (establishment means), that is shown too.')}
         </Notice>
       </div>
 
       <FilterBar activeCount={KEYS.filter((k) => get(k)).length} onReset={() => setParams({}, { replace: true })}>
         <div className="sm:col-span-2">
-          <SelectFilter label="Plant" value={plantId} onChange={(v) => set('plant', v)} options={plantsWithRecords.map((p) => ({ value: p.id, label: `${p.latin_name}${p.uz_name ? ` · ${p.uz_name}` : ''}` }))} allLabel="All plants" />
+          <SelectFilter label={tr('Plant')} value={plantId} onChange={(v) => set('plant', v)} options={plantsWithRecords.map((p) => ({ value: p.id, label: `${p.latin_name}${p.uz_name ? ` · ${p.uz_name}` : ''}` }))} allLabel={tr('All plants')} />
         </div>
-        <SelectFilter label="Region" value={region} onChange={(v) => set('region', v)} options={REGIONS.map((r) => ({ value: r.id, label: r.name }))} allLabel="All regions" />
-        <SelectFilter label="Record type" value={basis} onChange={(v) => set('basis', v)} options={bases.map((b) => ({ value: b, label: BASIS_LABEL[b] ?? b }))} allLabel="All types" />
-        <SelectFilter label="Species status" value={origin} onChange={(v) => set('origin', v)} options={ORIGIN_STATUSES.map((o) => ({ value: o, label: ORIGIN_LABEL[o] }))} allLabel="Any status" />
+        <SelectFilter label={tr('Region')} value={region} onChange={(v) => set('region', v)} options={REGIONS.map((r) => ({ value: r.id, label: r.name }))} allLabel={tr('All regions')} />
+        <SelectFilter label={tr('Record type')} value={basis} onChange={(v) => set('basis', v)} options={bases.map((b) => ({ value: b, label: BASIS_LABEL[b] ?? b }))} allLabel={tr('All types')} />
+        <SelectFilter label={tr('Species status')} value={origin} onChange={(v) => set('origin', v)} options={ORIGIN_STATUSES.map((o) => ({ value: o, label: ORIGIN_LABEL[o] }))} allLabel={tr('Any status')} />
       </FilterBar>
 
       {error ? (
-        <ErrorState title="Occurrence records could not be loaded" message={error} onRetry={() => void reload()} />
+        <ErrorState title={tr('Occurrence records could not be loaded')} message={error} onRetry={() => void reload()} />
       ) : (
         <div className="grid gap-6 xl:grid-cols-[minmax(0,3fr)_minmax(0,1.25fr)]">
           <div>
@@ -122,16 +122,16 @@ export default function MapPage() {
             <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
               <MapLegend />
               <p className="text-xs text-subtle" role="status">
-                {points.length} record{points.length === 1 ? '' : 's'} · {species.size} species
+                {trn('{0} record{1} · {2} species', points.length, points.length === 1 ? '' : 's', species.size)}
               </p>
             </div>
           </div>
 
           <div className="space-y-4">
             <Card>
-              <SectionTitle hint={region ? regionName(region) : 'All regions'}>Species on the map</SectionTitle>
+              <SectionTitle hint={region ? regionName(region) : tr('All regions')}>{tr('Species on the map')}</SectionTitle>
               {speciesList.length === 0 ? (
-                <EmptyState title="No record matches">Remove a filter to see records.</EmptyState>
+                <EmptyState title={tr('No record matches')}>{tr('Remove a filter to see records.')}</EmptyState>
               ) : (
                 <ul className="max-h-72 space-y-1 overflow-y-auto pr-1">
                   {speciesList.map(({ plant: p, n }) => (
@@ -151,45 +151,44 @@ export default function MapPage() {
 
             <Card>
               <h2 className="flex flex-wrap items-center gap-2 text-base font-semibold">
-                Live GBIF records <Badge tone="green">Live · GBIF</Badge>
+                {tr('Live GBIF records')} <Badge tone="green">{tr('Live · GBIF')}</Badge>
               </h2>
               {!plant ? (
-                <p className="mt-1 text-sm text-subtle">Choose a plant to load its full set of georeferenced Uzbekistan records from the GBIF API.</p>
+                <p className="mt-1 text-sm text-subtle">{tr('Choose a plant to load its full set of georeferenced Uzbekistan records from the GBIF API.')}</p>
               ) : !plant.gbif_key ? (
-                <p className="mt-1 text-sm text-subtle">No GBIF taxon key is recorded for this plant.</p>
+                <p className="mt-1 text-sm text-subtle">{tr('No GBIF taxon key is recorded for this plant.')}</p>
               ) : !liveOn ? (
                 <>
                   <p className="mt-1 text-sm text-subtle">
-                    Add up to 300 uncurated records for <i className="latin">{plant.latin_name}</i> to the map.
+                    {tr('Add up to 300 uncurated records for')} <i className="latin">{plant.latin_name}</i> {tr('to the map.')}
                   </p>
                   <Button className="mt-3" onClick={() => setLiveFor(plantId)}>
-                    Load live records
+                    {tr('Load live records')}
                   </Button>
                 </>
               ) : gbif.status === 'error' ? (
                 <div className="mt-3">
-                  <ErrorState title="GBIF could not be reached" message={gbif.error} onRetry={gbif.retry} />
+                  <ErrorState title={tr('GBIF could not be reached')} message={gbif.error} onRetry={gbif.retry} />
                 </div>
               ) : gbif.status !== 'success' ? (
-                <Loading label="Contacting GBIF" />
+                <Loading label={tr('Contacting GBIF')} />
               ) : (
                 <p className="mt-1 text-sm text-ink" role="status">
-                  GBIF reports {gbif.data.total.toLocaleString()} georeferenced records for this species in Uzbekistan. Live records are shown as published and are
-                  not curated. <ExternalLink href={`https://www.gbif.org/occurrence/search?country=UZ&taxon_key=${plant.gbif_key}`}>Open in GBIF</ExternalLink>
+                  {tr('GBIF reports')} {gbif.data.total.toLocaleString()} {tr('georeferenced records for this species in Uzbekistan. Live records are shown as published and are not curated.')} <ExternalLink href={`https://www.gbif.org/occurrence/search?country=UZ&taxon_key=${plant.gbif_key}`}>{tr('Open in GBIF')}</ExternalLink>
                 </p>
               )}
             </Card>
 
             <Card>
-              <SectionTitle>Uzbekistan-specific sources</SectionTitle>
+              <SectionTitle>{tr('Uzbekistan-specific sources')}</SectionTitle>
               <ul className="space-y-2 text-sm">
                 <li>
-                  <ExternalLink href="https://floraca.uz/">FloraCA</ExternalLink>
-                  <p className="text-xs text-subtle">Flora of Central Asia, Institute of Botany. No public API; linked for reference.</p>
+                  <ExternalLink href="https://floraca.uz/">{tr('FloraCA')}</ExternalLink>
+                  <p className="text-xs text-subtle">{tr('Flora of Central Asia, Institute of Botany. No public API; linked for reference.')}</p>
                 </li>
                 <li>
-                  <ExternalLink href="https://floragridmap.uz/">FloraGridMap</ExternalLink>
-                  <p className="text-xs text-subtle">Grid distribution maps of the flora of Uzbekistan. Linked for reference.</p>
+                  <ExternalLink href="https://floragridmap.uz/">{tr('FloraGridMap')}</ExternalLink>
+                  <p className="text-xs text-subtle">{tr('Grid distribution maps of the flora of Uzbekistan. Linked for reference.')}</p>
                 </li>
               </ul>
             </Card>
@@ -200,17 +199,17 @@ export default function MapPage() {
       {points.length > 0 && (
         <div className="mt-6 overflow-x-auto rounded-card border border-line bg-white">
           <table className="table-sci min-w-[56rem]">
-            <caption className="sr-only">Occurrence records shown on the map</caption>
+            <caption className="sr-only">{tr('Occurrence records shown on the map')}</caption>
             <thead>
               <tr>
-                <th scope="col">Species</th>
-                <th scope="col">Date</th>
-                <th scope="col">Region</th>
-                <th scope="col">Locality</th>
-                <th scope="col">Coordinates</th>
-                <th scope="col">Record type</th>
-                <th scope="col">Confidence</th>
-                <th scope="col">Record</th>
+                <th scope="col">{tr('Species')}</th>
+                <th scope="col">{tr('Date')}</th>
+                <th scope="col">{tr('Region')}</th>
+                <th scope="col">{tr('Locality')}</th>
+                <th scope="col">{tr('Coordinates')}</th>
+                <th scope="col">{tr('Record type')}</th>
+                <th scope="col">{tr('Confidence')}</th>
+                <th scope="col">{tr('Record')}</th>
               </tr>
             </thead>
             <tbody>
@@ -221,20 +220,20 @@ export default function MapPage() {
                       {p.plantName}
                     </Link>
                   </td>
-                  <td>{p.date ? formatDate(p.date) : 'Not recorded'}</td>
+                  <td>{p.date ? formatDate(p.date) : tr('Not recorded')}</td>
                   <td>{regionName(p.regionId)}</td>
-                  <td className="max-w-xs text-sm">{p.locality ?? 'Not recorded'}</td>
+                  <td className="max-w-xs text-sm">{p.locality ?? tr('Not recorded')}</td>
                   <td className="tabular-nums">
                     {p.lat.toFixed(4)}, {p.lon.toFixed(4)}
                   </td>
                   <td>{BASIS_LABEL[p.basis] ?? p.basis}</td>
-                  <td>{p.curated ? <Badge tone="green">Curated</Badge> : <Badge>Live, not curated</Badge>}</td>
-                  <td>{p.url && <ExternalLink href={p.url}>GBIF</ExternalLink>}</td>
+                  <td>{p.curated ? <Badge tone="green">{tr('Curated')}</Badge> : <Badge>{tr('Live, not curated')}</Badge>}</td>
+                  <td>{p.url && <ExternalLink href={p.url}>{tr('GBIF')}</ExternalLink>}</td>
                 </tr>
               ))}
             </tbody>
           </table>
-          {points.length > 50 && <p className="border-t border-line px-4 py-2 text-xs text-subtle">Showing the first 50 of {points.length} records. Export CSV for the full list.</p>}
+          {points.length > 50 && <p className="border-t border-line px-4 py-2 text-xs text-subtle">{trn('Showing the first 50 of {0} records. Export CSV for the full list.', points.length)}</p>}
         </div>
       )}
     </>

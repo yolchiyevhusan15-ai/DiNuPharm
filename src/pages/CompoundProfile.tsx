@@ -31,6 +31,7 @@ import { compoundMaturity } from '../lib/gaps'
 import { useAsync } from '../lib/hooks'
 import { formatDate } from '../lib/labels'
 import type { Compound, Source } from '../lib/types'
+import { tr, trn } from '../lib/i18n'
 
 const Molecule3D = lazy(() => import('../components/viz/Molecule3D'))
 
@@ -63,10 +64,10 @@ export default function CompoundProfile() {
     }
   }, [compound, index])
 
-  if (error) return <ErrorState title="This profile could not be loaded" message={error} onRetry={() => void reload()} />
+  if (error) return <ErrorState title={tr('This profile could not be loaded')} message={error} onRetry={() => void reload()} />
   if (loading)
     return (
-      <div className="space-y-4" role="status" aria-label="Loading compound profile">
+      <div className="space-y-4" role="status" aria-label={tr('Loading compound profile')}>
         <Skeleton className="h-6 w-40" />
         <Skeleton className="h-48 w-full" />
         <Skeleton className="h-64 w-full" />
@@ -74,15 +75,15 @@ export default function CompoundProfile() {
     )
   if (!compound || !view)
     return (
-      <EmptyState title="Compound not found" action={<LinkButton to="/compounds" variant="primary">Back to phytochemistry</LinkButton>}>
-        No published compound has the identifier “{id}”.
+      <EmptyState title={tr('Compound not found')} action={<LinkButton to="/compounds" variant="primary">Back to phytochemistry</LinkButton>}>
+        {trn('No published compound has the identifier “{0}”.', id)}
       </EmptyState>
     )
 
   return (
     <article className="space-y-6">
       <Link to="/compounds" className="inline-flex items-center gap-1 text-sm font-medium text-botanical no-underline hover:text-forest">
-        <ChevronLeft aria-hidden className="size-4" /> Phytochemistry
+        <ChevronLeft aria-hidden className="size-4" /> {tr('Phytochemistry')}
       </Link>
 
       <Card as="section">
@@ -94,17 +95,17 @@ export default function CompoundProfile() {
               <VerificationBadge status={compound.verification_status} />
             </div>
             <h1 className="mt-3 text-2xl font-bold sm:text-[2rem]">{compound.name}</h1>
-            {compound.synonyms.length > 0 && <p className="mt-1 text-sm text-subtle">Also known as {compound.synonyms.join(', ')}</p>}
+            {compound.synonyms.length > 0 && <p className="mt-1 text-sm text-subtle">{trn('Also known as {0}', compound.synonyms.join(', '))}</p>}
             <p className="mt-3 text-lg">
               <Formula value={compound.formula} />
-              {compound.molecular_weight != null && <span className="ml-3 text-base text-subtle tabular-nums">{compound.molecular_weight} g/mol</span>}
+              {compound.molecular_weight != null && <span className="ml-3 text-base text-subtle tabular-nums">{trn('{0} g/mol', compound.molecular_weight)}</span>}
             </p>
             <div className="mt-5 max-w-lg">
               <EvidenceLadder maturity={view.maturity} />
             </div>
           </div>
           <LinkButton to={`/compare?ids=${compound.id}`}>
-            <GitCompareArrows aria-hidden className="size-4" /> Compare with another compound
+            <GitCompareArrows aria-hidden className="size-4" /> {tr('Compare with another compound')}
           </LinkButton>
         </div>
       </Card>
@@ -115,18 +116,18 @@ export default function CompoundProfile() {
       </div>
 
       <Card as="section">
-        <SectionTitle hint="Plant–compound links, each with its own source">Source plants</SectionTitle>
+        <SectionTitle hint={tr('Plant–compound links, each with its own source')}>{tr('Source plants')}</SectionTitle>
         {view.links.length === 0 ? (
-          <EmptyState title="Not yet established">No source plant has been linked to this compound.</EmptyState>
+          <EmptyState title={tr('Not yet established')}>{tr('No source plant has been linked to this compound.')}</EmptyState>
         ) : (
           <div className="overflow-x-auto">
             <table className="table-sci min-w-[40rem]">
               <thead>
                 <tr>
-                  <th scope="col">Plant</th>
-                  <th scope="col">Plant part</th>
-                  <th scope="col">Concentration</th>
-                  <th scope="col">Source</th>
+                  <th scope="col">{tr('Plant')}</th>
+                  <th scope="col">{tr('Plant part')}</th>
+                  <th scope="col">{tr('Concentration')}</th>
+                  <th scope="col">{tr('Source')}</th>
                 </tr>
               </thead>
               <tbody>
@@ -158,32 +159,32 @@ export default function CompoundProfile() {
       </Card>
 
       <section>
-        <SectionTitle hint="Grouped by evidence category">Pharmacological activity</SectionTitle>
+        <SectionTitle hint={tr('Grouped by evidence category')}>{tr('Pharmacological activity')}</SectionTitle>
         {view.pharmacology.length ? (
           <ClaimsByEvidence claims={view.pharmacology} showSubject={false} />
         ) : (
-          <EmptyState title="Not yet established">No pharmacological finding has been curated for this compound.</EmptyState>
+          <EmptyState title={tr('Not yet established')}>{tr('No pharmacological finding has been curated for this compound.')}</EmptyState>
         )}
       </section>
 
       <section>
-        <SectionTitle hint="Absorption, distribution, metabolism and excretion">Pharmacokinetics (ADME)</SectionTitle>
+        <SectionTitle hint={tr('Absorption, distribution, metabolism and excretion')}>{tr('Pharmacokinetics (ADME)')}</SectionTitle>
         <AdmeFlow records={view.adme} />
         <div className="mt-4">
           {view.adme.length ? (
             <AdmeTable records={view.adme} showCompound={false} />
           ) : (
-            <EmptyState title="Not yet established">No pharmacokinetic record has been curated for this compound.</EmptyState>
+            <EmptyState title={tr('Not yet established')}>{tr('No pharmacokinetic record has been curated for this compound.')}</EmptyState>
           )}
         </div>
       </section>
 
       <section>
-        <SectionTitle hint="Toxicity, adverse effects, contraindications and interactions">Safety</SectionTitle>
+        <SectionTitle hint={tr('Toxicity, adverse effects, contraindications and interactions')}>{tr('Safety')}</SectionTitle>
         {view.safety.length ? (
           <ClaimsByEvidence claims={view.safety} showSubject={false} />
         ) : (
-          <EmptyState title="Not yet established">No safety record has been curated for this compound. That is a gap, not a finding of safety.</EmptyState>
+          <EmptyState title={tr('Not yet established')}>{tr('No safety record has been curated for this compound. That is a gap, not a finding of safety.')}</EmptyState>
         )}
       </section>
 
@@ -191,11 +192,11 @@ export default function CompoundProfile() {
 
       <div className="grid gap-6 xl:grid-cols-2">
         <Card as="section">
-          <SectionTitle hint="Where this profile’s information comes from">Sources and attribution</SectionTitle>
+          <SectionTitle hint={tr('Where this profile’s information comes from')}>{tr('Sources and attribution')}</SectionTitle>
           <SourceLinks links={compoundLinks(compound)} />
         </Card>
         <Card as="section">
-          <SectionTitle>Cited references ({view.sources.length})</SectionTitle>
+          <SectionTitle>{trn('Cited references ({0})', view.sources.length)}</SectionTitle>
           {view.sources.length ? (
             <ol className="divide-y divide-line">
               {view.sources.map((s) => (
@@ -205,7 +206,7 @@ export default function CompoundProfile() {
               ))}
             </ol>
           ) : (
-            <p className="text-sm text-subtle">No reference is cited in this profile yet.</p>
+            <p className="text-sm text-subtle">{tr('No reference is cited in this profile yet.')}</p>
           )}
         </Card>
       </div>
@@ -231,14 +232,14 @@ function Identity({ compound }: { compound: Compound }) {
     if (compound.inchikey && pc.inchikey && !same(compound.inchikey, pc.inchikey)) mismatches.push(`InChIKey (PubChem: ${pc.inchikey})`)
   }
   const status = (ok: boolean | null) =>
-    ok === null ? null : ok ? <Badge tone="green">Matches PubChem</Badge> : <Badge tone="danger">Differs from PubChem</Badge>
+    ok === null ? null : ok ? <Badge tone="green">{tr('Matches PubChem')}</Badge> : <Badge tone="danger">{tr('Differs from PubChem')}</Badge>
   return (
     <Card as="section">
-      <SectionTitle hint="Stored record compared with the live PubChem entry">Chemical identity</SectionTitle>
+      <SectionTitle hint={tr('Stored record compared with the live PubChem entry')}>{tr('Chemical identity')}</SectionTitle>
       <DefinitionList
         items={[
           {
-            term: 'Molecular formula',
+            term: tr('Molecular formula'),
             value: (
               <span className="flex flex-wrap items-center gap-2">
                 <Formula value={compound.formula} /> {status(pc && compound.formula && pc.formula ? same(compound.formula, pc.formula) : null)}
@@ -246,47 +247,47 @@ function Identity({ compound }: { compound: Compound }) {
             ),
           },
           {
-            term: 'Molecular weight',
+            term: tr('Molecular weight'),
             value: (
               <span className="flex flex-wrap items-center gap-2">
-                {compound.molecular_weight != null ? `${compound.molecular_weight} g/mol` : <NotEstablished />}
+                {compound.molecular_weight != null ? tr('{0} g/mol', compound.molecular_weight) : <NotEstablished />}
                 {status(pc && compound.molecular_weight != null && pc.molecularWeight != null ? Math.abs(compound.molecular_weight - pc.molecularWeight) <= 0.6 : null)}
               </span>
             ),
           },
           {
-            term: 'PubChem CID',
+            term: tr('PubChem CID'),
             value: cid ? <ExternalLink href={`https://pubchem.ncbi.nlm.nih.gov/compound/${cid}`}>{cid}</ExternalLink> : <NotEstablished />,
           },
           {
-            term: 'PubChem title',
+            term: tr('PubChem title'),
             value:
               live.status === 'loading' ? (
                 <Skeleton className="h-4 w-32" />
               ) : pc?.title ? (
                 <span className="flex flex-wrap items-center gap-2">
                   {pc.title}
-                  {!same(pc.title, compound.name) && !compound.synonyms.some((s) => same(s, pc.title)) && <Badge tone="warn">Name differs from stored name</Badge>}
+                  {!same(pc.title, compound.name) && !compound.synonyms.some((s) => same(s, pc.title)) && <Badge tone="warn">{tr('Name differs from stored name')}</Badge>}
                 </span>
               ) : (
-                <NotEstablished label={cid ? 'Not retrieved' : undefined} />
+                <NotEstablished label={cid ? tr('Not retrieved') : undefined} />
               ),
           },
           {
-            term: 'InChIKey',
+            term: tr('InChIKey'),
             value: compound.inchikey ? (
               <span className="font-mono text-xs break-all">{compound.inchikey}</span>
             ) : pc?.inchikey ? (
               <span>
-                <span className="font-mono text-xs break-all">{pc.inchikey}</span> <span className="text-xs text-subtle">(from PubChem, not yet stored)</span>
+                <span className="font-mono text-xs break-all">{pc.inchikey}</span> <span className="text-xs text-subtle">{tr('(from PubChem, not yet stored)')}</span>
               </span>
             ) : (
               <NotEstablished />
             ),
           },
-          { term: 'IUPAC name', value: pc?.iupacName ? <span className="text-xs break-words">{pc.iupacName} <span className="text-subtle">(PubChem)</span></span> : <NotEstablished /> },
+          { term: tr('IUPAC name'), value: pc?.iupacName ? <span className="text-xs break-words">{pc.iupacName} <span className="text-subtle">{tr('(PubChem)')}</span></span> : <NotEstablished /> },
           {
-            term: 'Description',
+            term: tr('Description'),
             value: compound.description ? (
               <span>
                 {compound.description} <Cite id={compound.description_source_id} />
@@ -295,19 +296,19 @@ function Identity({ compound }: { compound: Compound }) {
               <NotEstablished />
             ),
           },
-          { term: 'Last reviewed', value: formatDate(compound.last_reviewed) },
+          { term: tr('Last reviewed'), value: formatDate(compound.last_reviewed) },
         ]}
       />
       <div className="mt-4 space-y-3">
-        {live.status === 'error' && <ErrorState title="PubChem could not be reached" message={live.error} onRetry={live.retry} />}
+        {live.status === 'error' && <ErrorState title={tr('PubChem could not be reached')} message={live.error} onRetry={live.retry} />}
         {mismatches.length > 0 && (
-          <Notice tone="warn" title="Stored values differ from PubChem">
-            Check {mismatches.join('; ')}. A curator should confirm the PubChem CID and correct the record.
+          <Notice tone="warn" title={tr('Stored values differ from PubChem')}>
+            {trn('Check {0}. A curator should confirm the PubChem CID and correct the record.', mismatches.join('; '))}
           </Notice>
         )}
         {compound.verification_status === 'unverified' && (
           <Notice>
-            The identifiers of this compound are awaiting curator verification. The comparison above is made against PubChem each time the page is opened.
+            {tr('The identifiers of this compound are awaiting curator verification. The comparison above is made against PubChem each time the page is opened.')}
           </Notice>
         )}
       </div>
@@ -327,10 +328,10 @@ function Structure({ compound }: { compound: Compound }) {
   return (
     <Card as="section">
       <SectionTitle
-        hint="Rendered from PubChem data. No structure file is stored in DiNuPharm."
+        hint={tr('Rendered from PubChem data. No structure file is stored in DiNuPharm.')}
         action={
           cid ? (
-            <div className="flex gap-1 rounded-lg border border-line p-0.5" role="group" aria-label="Structure view">
+            <div className="flex gap-1 rounded-lg border border-line p-0.5" role="group" aria-label={tr('Structure view')}>
               <Button variant={show3d ? 'ghost' : 'primary'} className="min-h-8 px-3 py-1" aria-pressed={!show3d} onClick={() => setShow3d(false)}>
                 2D
               </Button>
@@ -341,39 +342,39 @@ function Structure({ compound }: { compound: Compound }) {
           ) : undefined
         }
       >
-        Structure
+        {tr('Structure')}
       </SectionTitle>
       <div className="flex aspect-square max-h-[24rem] w-full items-center justify-center overflow-hidden rounded-xl border border-line bg-ivory/50">
         {!cid ? (
-          <NotEstablished label="No PubChem CID recorded, so no structure can be shown" />
+          <NotEstablished label={tr('No PubChem CID recorded, so no structure can be shown')} />
         ) : !show3d ? (
           imgError ? (
-            <p className="px-6 text-center text-sm text-subtle">The structure image could not be loaded from PubChem.</p>
+            <p className="px-6 text-center text-sm text-subtle">{tr('The structure image could not be loaded from PubChem.')}</p>
           ) : (
             <img
               src={`https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/${cid}/PNG?image_size=400x400`}
-              alt={`2D structural formula of ${compound.name} from PubChem`}
+              alt={tr('2D structural formula of {0} from PubChem', compound.name)}
               loading="lazy"
               onError={() => setImgError(true)}
               className="h-full w-full object-contain mix-blend-multiply"
             />
           )
         ) : conformer.status === 'success' ? (
-          <Suspense fallback={<Loading label="Preparing 3D view" />}>
+          <Suspense fallback={<Loading label={tr('Preparing 3D view')} />}>
             <Molecule3D molecule={conformer.data} label={compound.name} />
           </Suspense>
         ) : conformer.status === 'error' ? (
           <div className="p-4">
-            <ErrorState title="No 3D conformer available" message={conformer.error} onRetry={conformer.retry} />
+            <ErrorState title={tr('No 3D conformer available')} message={conformer.error} onRetry={conformer.retry} />
           </div>
         ) : (
-          <Loading label="Loading 3D conformer from PubChem" />
+          <Loading label={tr('Loading 3D conformer from PubChem')} />
         )}
       </div>
       {cid && (
         <p className="mt-2 text-xs text-subtle">
-          {show3d ? 'Computed 3D conformer from PubChem (not a crystal structure). Drag to rotate.' : '2D depiction from PubChem.'}{' '}
-          <ExternalLink href={`https://pubchem.ncbi.nlm.nih.gov/compound/${cid}`}>PubChem CID {cid}</ExternalLink>
+          {show3d ? tr('Computed 3D conformer from PubChem (not a crystal structure). Drag to rotate.') : tr('2D depiction from PubChem.')}{' '}
+          <ExternalLink href={`https://pubchem.ncbi.nlm.nih.gov/compound/${cid}`}>{trn('PubChem CID {0}', cid)}</ExternalLink>
         </p>
       )}
     </Card>

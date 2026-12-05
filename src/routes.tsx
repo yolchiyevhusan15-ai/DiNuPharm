@@ -3,6 +3,7 @@ import { createBrowserRouter } from 'react-router'
 import { AppShell } from './components/layout/AppShell'
 import { ErrorState } from './components/ui'
 import Dashboard from './pages/Dashboard'
+import { tr } from './lib/i18n'
 
 const Plants = lazy(() => import('./pages/Plants'))
 const PlantProfile = lazy(() => import('./pages/PlantProfile'))
@@ -24,7 +25,7 @@ const NotFound = lazy(() => import('./pages/NotFound'))
 function RouteError() {
   return (
     <div className="mx-auto max-w-xl p-6">
-      <ErrorState title="This page could not be displayed" message="An unexpected error occurred. Reload the page to try again." onRetry={() => window.location.reload()} />
+      <ErrorState title={tr('This page could not be displayed')} message={tr('An unexpected error occurred. Reload the page to try again.')} onRetry={() => window.location.reload()} />
     </div>
   )
 }

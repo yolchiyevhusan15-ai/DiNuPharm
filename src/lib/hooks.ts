@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { tr } from './i18n'
 
 export type AsyncState<T> =
   | { status: 'idle'; data: null; error: null }
@@ -7,8 +8,8 @@ export type AsyncState<T> =
   | { status: 'error'; data: null; error: string }
 
 function describeError(e: unknown): string {
-  if (e instanceof Error && e.name === 'ZodError') return 'The service answered in an unexpected format. Please try again later.'
-  return e instanceof Error ? e.message : 'Something went wrong.'
+  if (e instanceof Error && e.name === 'ZodError') return tr('The service answered in an unexpected format. Please try again later.')
+  return e instanceof Error ? e.message : tr('Something went wrong.')
 }
 
 /** Runs an async loader when `enabled`, exposing loading, error and retry. */

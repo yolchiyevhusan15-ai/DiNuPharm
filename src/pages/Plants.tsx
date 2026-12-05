@@ -7,6 +7,7 @@ import { useData } from '../lib/data'
 import { plantMaturity } from '../lib/gaps'
 import { NOT_ESTABLISHED, ORIGIN_LABEL } from '../lib/labels'
 import { ORIGIN_STATUSES, type Plant } from '../lib/types'
+import { tr, trn } from '../lib/i18n'
 
 const norm = (s: string) =>
   s
@@ -16,11 +17,11 @@ const norm = (s: string) =>
     .replace(/[ʻʼ’`']/g, '')
 
 const EVIDENCE_OPTIONS = [
-  { value: 'human', label: 'Has human evidence' },
-  { value: 'preclinical', label: 'Preclinical evidence only' },
-  { value: 'safety', label: 'Has a safety record' },
-  { value: 'adme', label: 'Has pharmacokinetic data' },
-  { value: 'none', label: 'No curated findings yet' },
+  { value: 'human', label: tr('Has human evidence') },
+  { value: 'preclinical', label: tr('Preclinical evidence only') },
+  { value: 'safety', label: tr('Has a safety record') },
+  { value: 'adme', label: tr('Has pharmacokinetic data') },
+  { value: 'none', label: tr('No curated findings yet') },
 ]
 const KEYS = ['q', 'region', 'family', 'category', 'compound', 'evidence', 'conservation', 'origin'] as const
 
@@ -86,49 +87,49 @@ export default function Plants() {
   return (
     <>
       <PageHeader
-        eyebrow="Medicinal plant database"
-        title="Medicinal plants recorded in Uzbekistan"
-        lead="Uzbek, Latin, Russian and English names, taxonomy, origin status, occurrence records and the evidence curated for each species."
+        eyebrow={tr('Medicinal plant database')}
+        title={tr('Medicinal plants recorded in Uzbekistan')}
+        lead={tr('Uzbek, Latin, Russian and English names, taxonomy, origin status, occurrence records and the evidence curated for each species.')}
       />
       <FilterBar activeCount={active} onReset={() => setParams({}, { replace: true })}>
         <div className="sm:col-span-2">
-          <span className="mb-1 block text-xs font-semibold text-subtle">Search</span>
-          <SearchInput value={q} onChange={(v) => set('q', v)} label="Search plants by name" placeholder="Latin, Uzbek, Russian or English name" />
+          <span className="mb-1 block text-xs font-semibold text-subtle">{tr('Search')}</span>
+          <SearchInput value={q} onChange={(v) => set('q', v)} label={tr('Search plants by name')} placeholder={tr('Latin, Uzbek, Russian or English name')} />
         </div>
-        <SelectFilter label="Region with records" value={region} onChange={(v) => set('region', v)} options={options.regions.map((r) => ({ value: r.id, label: r.name }))} allLabel="All regions" />
-        <SelectFilter label="Family" value={family} onChange={(v) => set('family', v)} options={options.families.map((f) => ({ value: f, label: f }))} allLabel="All families" />
-        <SelectFilter label="Plant category" value={category} onChange={(v) => set('category', v)} options={options.categories.map((f) => ({ value: f, label: f }))} allLabel="All categories" />
-        <SelectFilter label="Bioactive compound" value={compound} onChange={(v) => set('compound', v)} options={options.compounds.map((c) => ({ value: c.id, label: c.name }))} allLabel="Any compound" />
-        <SelectFilter label="Evidence availability" value={evidence} onChange={(v) => set('evidence', v)} options={EVIDENCE_OPTIONS} allLabel="Any evidence" />
-        <SelectFilter label="Origin status in Uzbekistan" value={origin} onChange={(v) => set('origin', v)} options={ORIGIN_STATUSES.map((o) => ({ value: o, label: ORIGIN_LABEL[o] }))} allLabel="Any status" />
+        <SelectFilter label={tr('Region with records')} value={region} onChange={(v) => set('region', v)} options={options.regions.map((r) => ({ value: r.id, label: r.name }))} allLabel={tr('All regions')} />
+        <SelectFilter label={tr('Family')} value={family} onChange={(v) => set('family', v)} options={options.families.map((f) => ({ value: f, label: f }))} allLabel={tr('All families')} />
+        <SelectFilter label={tr('Plant category')} value={category} onChange={(v) => set('category', v)} options={options.categories.map((f) => ({ value: f, label: f }))} allLabel={tr('All categories')} />
+        <SelectFilter label={tr('Bioactive compound')} value={compound} onChange={(v) => set('compound', v)} options={options.compounds.map((c) => ({ value: c.id, label: c.name }))} allLabel={tr('Any compound')} />
+        <SelectFilter label={tr('Evidence availability')} value={evidence} onChange={(v) => set('evidence', v)} options={EVIDENCE_OPTIONS} allLabel={tr('Any evidence')} />
+        <SelectFilter label={tr('Origin status in Uzbekistan')} value={origin} onChange={(v) => set('origin', v)} options={ORIGIN_STATUSES.map((o) => ({ value: o, label: ORIGIN_LABEL[o] }))} allLabel={tr('Any status')} />
         <SelectFilter
-          label="Conservation status"
+          label={tr('Conservation status')}
           value={conservation}
           onChange={(v) => set('conservation', v)}
           options={[...options.conservation.map((c) => ({ value: c, label: c })), { value: '__none', label: NOT_ESTABLISHED }]}
-          allLabel="Any status"
+          allLabel={tr('Any status')}
         />
       </FilterBar>
 
       {error ? (
-        <ErrorState title="Plants could not be loaded" message={error} onRetry={() => void reload()} />
+        <ErrorState title={tr('Plants could not be loaded')} message={error} onRetry={() => void reload()} />
       ) : loading ? (
         <SkeletonCards />
       ) : results.length === 0 ? (
         <EmptyState
-          title="No plant matches these filters"
+          title={tr('No plant matches these filters')}
           action={
             <Button variant="primary" onClick={() => setParams({}, { replace: true })}>
               Clear filters
             </Button>
           }
         >
-          Try a different name or remove a filter. The catalog currently holds {data.plants.length} species.
+          {trn('Try a different name or remove a filter. The catalog currently holds {0} species.', data.plants.length)}
         </EmptyState>
       ) : (
         <>
           <p className="mb-3 text-sm text-subtle" role="status">
-            {results.length} of {data.plants.length} species
+            {trn('{0} of {1} species', results.length, data.plants.length)}
           </p>
           <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
             {results.map((p) => (

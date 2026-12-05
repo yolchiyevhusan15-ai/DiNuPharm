@@ -73,4 +73,11 @@ export const plantCompounds: PlantCompound[] = [
   link({ plant_id: 'plantago-major', compound_id: 'aucubin', source_id: 'samuelsen-2000', plant_part: 'Leaf' }),
   link({ plant_id: 'cichorium-intybus', compound_id: 'chicoric-acid', source_id: 'street-2013' }),
   link({ plant_id: 'origanum-vulgare', compound_id: 'carvacrol', source_id: 'sharifi-rad-2018', plant_part: 'Aerial parts (essential oil)' }),
+  link({
+    plant_id: 'mentha-longifolia',
+    compound_id: 'pulegone',
+    source_id: 'mikaili-2013',
+    note: 'The cited review names pulegone as the main compound of the plant. No plant part or concentration is stated in its abstract.',
+    verification_status: 'source_verified',
+  }),
 ]

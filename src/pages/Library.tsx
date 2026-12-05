@@ -29,16 +29,17 @@ import { abstractFor, searchEuropePmc, searchPubMed } from '../lib/external/lite
 import { useAsync } from '../lib/hooks'
 import { VERIFICATION_LABEL, formatDate } from '../lib/labels'
 import { SOURCE_TYPES, VERIFICATION_STATUSES, type Source } from '../lib/types'
+import { tr, trn } from '../lib/i18n'
 
 const TYPE_LABEL: Record<Source['source_type'], string> = {
-  journal_article: 'Journal article',
-  review: 'Review',
-  systematic_review: 'Systematic review',
-  clinical_trial: 'Clinical trial',
-  case_report: 'Case report',
-  database: 'Database',
-  book: 'Book',
-  official: 'Official document',
+  journal_article: tr('Journal article'),
+  review: tr('Review'),
+  systematic_review: tr('Systematic review'),
+  clinical_trial: tr('Clinical trial'),
+  case_report: tr('Case report'),
+  database: tr('Database'),
+  book: tr('Book'),
+  official: tr('Official document'),
 }
 const KEYS = ['q', 'type', 'from', 'to', 'verification'] as const
 
@@ -95,7 +96,7 @@ export default function Library() {
     const list = selected.size ? results.filter((s) => selected.has(s.id)) : results
     const e = exportSources(list, format)
     download(e.content, e.filename, e.mime)
-    toast.success(`Exported ${list.length} reference${list.length === 1 ? '' : 's'} as ${format === 'text' ? 'plain text' : format === 'bibtex' ? 'BibTeX' : 'RIS'}.`)
+    toast.success(tr('Exported {0} reference{1} as {2}.', list.length, list.length === 1 ? '' : 's', format === 'text' ? 'plain text' : format === 'bibtex' ? 'BibTeX' : 'RIS'))
   }
   const toggle = (id: string) => {
     const next = new Set(selected)
@@ -107,17 +108,17 @@ export default function Library() {
   return (
     <>
       <PageHeader
-        eyebrow="Research Library"
-        title="References behind every record"
-        lead="Search by title, author, DOI, PMID or keyword. Bibliographic metadata was confirmed with Crossref or PubMed. Export any selection as BibTeX, RIS or plain text."
+        eyebrow={tr('Research Library')}
+        title={tr('References behind every record')}
+        lead={tr('Search by title, author, DOI, PMID or keyword. Bibliographic metadata was confirmed with Crossref or PubMed. Export any selection as BibTeX, RIS or plain text.')}
       />
       <Tabs
-        label="Library views"
+        label={tr('Library views')}
         active={view}
         onChange={(v) => set('view', v === 'curated' ? '' : v)}
         tabs={[
-          { id: 'curated', label: 'Curated references', count: data.sources.length },
-          { id: 'search', label: 'Search Europe PMC and PubMed' },
+          { id: 'curated', label: tr('Curated references'), count: data.sources.length },
+          { id: 'search', label: tr('Search Europe PMC and PubMed') },
         ]}
       />
 
@@ -131,32 +132,32 @@ export default function Library() {
           }}
         >
           <div className="sm:col-span-2">
-            <span className="mb-1 block text-xs font-semibold text-subtle">Search</span>
-            <SearchInput value={q} onChange={(v) => set('q', v)} label="Search references" placeholder="Title, author, journal, DOI, PMID or keyword" />
+            <span className="mb-1 block text-xs font-semibold text-subtle">{tr('Search')}</span>
+            <SearchInput value={q} onChange={(v) => set('q', v)} label={tr('Search references')} placeholder={tr('Title, author, journal, DOI, PMID or keyword')} />
           </div>
-          <SelectFilter label="Publication type" value={type} onChange={(v) => set('type', v)} options={SOURCE_TYPES.map((t) => ({ value: t, label: TYPE_LABEL[t] }))} allLabel="All types" />
-          <SelectFilter label="Published from" value={from} onChange={(v) => set('from', v)} options={years.map((y) => ({ value: String(y), label: String(y) }))} allLabel="Any year" />
-          <SelectFilter label="Published until" value={to} onChange={(v) => set('to', v)} options={years.map((y) => ({ value: String(y), label: String(y) }))} allLabel="Any year" />
-          <SelectFilter label="Verification" value={verification} onChange={(v) => set('verification', v)} options={VERIFICATION_STATUSES.map((v) => ({ value: v, label: VERIFICATION_LABEL[v] }))} allLabel="Any status" />
+          <SelectFilter label={tr('Publication type')} value={type} onChange={(v) => set('type', v)} options={SOURCE_TYPES.map((t) => ({ value: t, label: TYPE_LABEL[t] }))} allLabel={tr('All types')} />
+          <SelectFilter label={tr('Published from')} value={from} onChange={(v) => set('from', v)} options={years.map((y) => ({ value: String(y), label: String(y) }))} allLabel={tr('Any year')} />
+          <SelectFilter label={tr('Published until')} value={to} onChange={(v) => set('to', v)} options={years.map((y) => ({ value: String(y), label: String(y) }))} allLabel={tr('Any year')} />
+          <SelectFilter label={tr('Verification')} value={verification} onChange={(v) => set('verification', v)} options={VERIFICATION_STATUSES.map((v) => ({ value: v, label: VERIFICATION_LABEL[v] }))} allLabel={tr('Any status')} />
         </FilterBar>
 
         {error ? (
-          <ErrorState title="References could not be loaded" message={error} onRetry={() => void reload()} />
+          <ErrorState title={tr('References could not be loaded')} message={error} onRetry={() => void reload()} />
         ) : loading ? (
           <SkeletonCards count={3} />
         ) : results.length === 0 ? (
-          <EmptyState title="No reference matches these filters">The library currently holds {data.sources.length} references.</EmptyState>
+          <EmptyState title={tr('No reference matches these filters')}>{trn('The library currently holds {0} references.', data.sources.length)}</EmptyState>
         ) : (
           <>
             <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
               <p className="text-sm text-subtle" role="status">
-                {results.length} of {data.sources.length} references{selected.size ? ` · ${selected.size} selected` : ''}
+                {trn('{0} of {1} references{2}', results.length, data.sources.length, selected.size ? tr(' · {0} selected', selected.size) : '')}
               </p>
               <div className="flex flex-wrap items-center gap-2">
-                <span className="text-xs text-subtle">Export {selected.size ? 'selected' : 'all shown'}:</span>
+                <span className="text-xs text-subtle">{trn('Export {0}:', selected.size ? tr('selected') : tr('all shown'))}</span>
                 {(['bibtex', 'ris', 'text'] as const).map((f) => (
                   <Button key={f} onClick={() => doExport(f)}>
-                    <Download aria-hidden className="size-4" /> {f === 'bibtex' ? 'BibTeX' : f === 'ris' ? 'RIS' : 'Text'}
+                    <Download aria-hidden className="size-4" /> {f === 'bibtex' ? tr('BibTeX') : f === 'ris' ? tr('RIS') : tr('Text')}
                   </Button>
                 ))}
               </div>
@@ -169,18 +170,18 @@ export default function Library() {
                       type="checkbox"
                       checked={selected.has(s.id)}
                       onChange={() => toggle(s.id)}
-                      aria-label={`Select “${s.title}” for export`}
+                      aria-label={tr('Select “{0}” for export', s.title)}
                       className="mt-1 size-4 shrink-0 accent-[#173F32]"
                     />
                     <div className="min-w-0 flex-1">
                       <div className="mb-1.5 flex flex-wrap items-center gap-2">
                         <Badge tone="gold">{TYPE_LABEL[s.source_type]}</Badge>
-                        {(usage.get(s.id) ?? 0) > 0 && <Badge>Cited by {usage.get(s.id)} record{usage.get(s.id) === 1 ? '' : 's'}</Badge>}
+                        {(usage.get(s.id) ?? 0) > 0 && <Badge>{trn('Cited by {0} record{1}', usage.get(s.id), usage.get(s.id) === 1 ? '' : 's')}</Badge>}
                       </div>
                       <ReferenceItem source={s} />
                     </div>
                     <Button className="shrink-0" onClick={() => set('ref', s.id)}>
-                      Details
+                      {tr('Details')}
                     </Button>
                   </div>
                 </Card>
@@ -196,8 +197,8 @@ export default function Library() {
 
       {opened && <SourceDetail source={opened} onClose={() => set('ref', '')} />}
       {ref && !opened && !loading && (
-        <Modal title="Reference not found" onClose={() => set('ref', '')}>
-          <p className="text-sm">No published reference has the identifier “{ref}”.</p>
+        <Modal title={tr('Reference not found')} onClose={() => set('ref', '')}>
+          <p className="text-sm">{trn('No published reference has the identifier “{0}”.', ref)}</p>
         </Modal>
       )}
     </>
@@ -215,78 +216,78 @@ function SourceDetail({ source, onClose }: { source: Source; onClose: () => void
   const copy = async (text: string, what: string) => {
     try {
       await navigator.clipboard.writeText(text)
-      toast.success(`${what} copied to the clipboard.`)
+      toast.success(tr('{0} copied to the clipboard.', what))
     } catch {
-      toast.error('The browser blocked clipboard access. Use an export button instead.')
+      toast.error(tr('The browser blocked clipboard access. Use an export button instead.'))
     }
   }
   return (
-    <Modal title="Reference" onClose={onClose} wide>
+    <Modal title={tr('Reference')} onClose={onClose} wide>
       <div className="space-y-5">
         <ReferenceItem source={source} />
         <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-sm">
-          <dt className="text-subtle">Type</dt>
+          <dt className="text-subtle">{tr('Type')}</dt>
           <dd>{TYPE_LABEL[source.source_type]}</dd>
-          <dt className="text-subtle">Published</dt>
-          <dd>{source.publication_date ? formatDate(source.publication_date) : (source.year ?? 'Not recorded')}</dd>
+          <dt className="text-subtle">{tr('Published')}</dt>
+          <dd>{source.publication_date ? formatDate(source.publication_date) : (source.year ?? tr('Not recorded'))}</dd>
           {source.accessed_date && (
             <>
-              <dt className="text-subtle">Accessed</dt>
+              <dt className="text-subtle">{tr('Accessed')}</dt>
               <dd>{formatDate(source.accessed_date)}</dd>
             </>
           )}
           {source.keywords.length > 0 && (
             <>
-              <dt className="text-subtle">Keywords</dt>
+              <dt className="text-subtle">{tr('Keywords')}</dt>
               <dd>{source.keywords.join(', ')}</dd>
             </>
           )}
           {source.notes && (
             <>
-              <dt className="text-subtle">Curator note</dt>
+              <dt className="text-subtle">{tr('Curator note')}</dt>
               <dd>{source.notes}</dd>
             </>
           )}
         </dl>
         <div className="flex flex-wrap gap-2">
-          <Button onClick={() => void copy(formatCitation(source), 'Citation')}>Copy citation</Button>
-          <Button onClick={() => void copy(toBibTeX(source), 'BibTeX entry')}>Copy BibTeX</Button>
+          <Button onClick={() => void copy(formatCitation(source), 'Citation')}>{tr('Copy citation')}</Button>
+          <Button onClick={() => void copy(toBibTeX(source), 'BibTeX entry')}>{tr('Copy BibTeX')}</Button>
           <Button
             onClick={() => {
               const e = exportSources([source], 'ris')
               download(e.content, `${source.id}.ris`, e.mime)
             }}
           >
-            <Download aria-hidden className="size-4" /> RIS
+            <Download aria-hidden className="size-4" /> {tr('RIS')}
           </Button>
         </div>
 
         <section>
           <h3 className="mb-2 flex flex-wrap items-center gap-2 text-sm font-semibold">
-            Abstract <Badge tone="green">Live · Europe PMC</Badge>
+            {tr('Abstract')} <Badge tone="green">{tr('Live · Europe PMC')}</Badge>
           </h3>
           {!canFetch ? (
-            <p className="text-sm text-subtle">This source has no DOI or PMID, so no abstract can be retrieved.</p>
+            <p className="text-sm text-subtle">{tr('This source has no DOI or PMID, so no abstract can be retrieved.')}</p>
           ) : !wanted ? (
             <>
-              <p className="mb-2 text-sm text-subtle">Abstracts are not stored in DiNuPharm for copyright reasons. They are read from Europe PMC on request.</p>
-              <Button onClick={() => setWanted(true)}>Load abstract</Button>
+              <p className="mb-2 text-sm text-subtle">{tr('Abstracts are not stored in DiNuPharm for copyright reasons. They are read from Europe PMC on request.')}</p>
+              <Button onClick={() => setWanted(true)}>{tr('Load abstract')}</Button>
             </>
           ) : abstract.status === 'error' ? (
-            <ErrorState title="Europe PMC could not be reached" message={abstract.error} onRetry={abstract.retry} />
+            <ErrorState title={tr('Europe PMC could not be reached')} message={abstract.error} onRetry={abstract.retry} />
           ) : abstract.status !== 'success' ? (
-            <Loading label="Loading abstract" />
+            <Loading label={tr('Loading abstract')} />
           ) : abstract.data?.abstract ? (
             <p className="text-sm leading-relaxed text-ink">{abstract.data.abstract}</p>
           ) : (
-            <p className="text-sm text-subtle">Europe PMC holds no abstract for this record. Use the DOI link to read it at the publisher.</p>
+            <p className="text-sm text-subtle">{tr('Europe PMC holds no abstract for this record. Use the DOI link to read it at the publisher.')}</p>
           )}
         </section>
 
         <section>
-          <h3 className="mb-2 text-sm font-semibold">Records citing this source ({claims.length + adme.length})</h3>
+          <h3 className="mb-2 text-sm font-semibold">{trn('Records citing this source ({0})', claims.length + adme.length)}</h3>
           {claims.length + adme.length === 0 ? (
-            <p className="text-sm text-subtle">No finding or pharmacokinetic record cites this source.</p>
+            <p className="text-sm text-subtle">{tr('No finding or pharmacokinetic record cites this source.')}</p>
           ) : (
             <ul className="space-y-2">
               {claims.map((c) => (
@@ -301,7 +302,7 @@ function SourceDetail({ source, onClose }: { source: Source; onClose: () => void
               {adme.map((a) => (
                 <li key={a.id} className="rounded-lg border border-line p-3 text-sm">
                   <div className="mb-1 flex flex-wrap items-center gap-2">
-                    <Badge>ADME · {a.parameter}</Badge>
+                    <Badge>{trn('ADME · {0}', a.parameter)}</Badge>
                     <SubjectLink claim={{ plant_id: null, compound_id: a.compound_id }} />
                   </div>
                   {a.finding ?? `${a.value ?? ''} ${a.unit ?? ''}`}
@@ -337,37 +338,36 @@ function ExternalSearch() {
   return (
     <div className="space-y-4">
       <Notice>
-        Results come directly from the official {provider === 'pubmed' ? 'NCBI E-utilities' : 'Europe PMC'} API and are <strong>not curated</strong>. A curator can add
-        a relevant paper to the library from the admin area, where its DOI is checked against Crossref.
+        {tr('Results come directly from the official')} {provider === 'pubmed' ? tr('NCBI E-utilities') : tr('Europe PMC')} {tr('API and are')} <strong>{tr('not curated')}</strong>{tr('. A curator can add a relevant paper to the library from the admin area, where its DOI is checked against Crossref.')}
       </Notice>
       <Card>
         <form onSubmit={submit} className="flex flex-col gap-3 sm:flex-row sm:items-end">
           <div className="min-w-0 flex-1">
             <label htmlFor="ext-term" className="mb-1 block text-xs font-semibold text-subtle">
-              Search term
+              {tr('Search term')}
             </label>
-            <input id="ext-term" className="input" value={draft} onChange={(e) => setDraft(e.target.value)} placeholder='e.g. "Ferula" Uzbekistan, or a compound name' />
+            <input id="ext-term" className="input" value={draft} onChange={(e) => setDraft(e.target.value)} placeholder={tr('e.g. "Ferula" Uzbekistan, or a compound name')} />
           </div>
           <div className="w-full sm:w-52">
-            <SelectFilter label="Provider" value={provider} onChange={(v) => setProvider(v || 'epmc')} options={[{ value: 'pubmed', label: 'PubMed (NCBI)' }]} allLabel="Europe PMC" />
+            <SelectFilter label={tr('Provider')} value={provider} onChange={(v) => setProvider(v || 'epmc')} options={[{ value: 'pubmed', label: tr('PubMed (NCBI)') }]} allLabel={tr('Europe PMC')} />
           </div>
           <Button type="submit" variant="primary" disabled={draft.trim().length < 3}>
-            <Search aria-hidden className="size-4" /> Search
+            <Search aria-hidden className="size-4" /> {tr('Search')}
           </Button>
         </form>
       </Card>
       {term.trim().length <= 2 ? (
-        <EmptyState title="Search the biomedical literature">Enter at least three characters, for example a Latin plant name in quotation marks.</EmptyState>
+        <EmptyState title={tr('Search the biomedical literature')}>{tr('Enter at least three characters, for example a Latin plant name in quotation marks.')}</EmptyState>
       ) : state.status === 'error' ? (
-        <ErrorState title={`${provider === 'pubmed' ? 'PubMed' : 'Europe PMC'} could not be reached`} message={state.error} onRetry={state.retry} />
+        <ErrorState title={tr('{0} could not be reached', provider === 'pubmed' ? 'PubMed' : 'Europe PMC')} message={state.error} onRetry={state.retry} />
       ) : state.status !== 'success' ? (
-        <Loading label="Searching" />
+        <Loading label={tr('Searching')} />
       ) : state.data.articles.length === 0 ? (
-        <EmptyState title="No publication found">Try fewer or different words.</EmptyState>
+        <EmptyState title={tr('No publication found')}>{tr('Try fewer or different words.')}</EmptyState>
       ) : (
         <Card>
           <p className="mb-3 text-xs text-subtle" role="status">
-            {state.data.total.toLocaleString()} publications found; showing the first {state.data.articles.length}.
+            {trn('{0} publications found; showing the first {1}.', state.data.total.toLocaleString(), state.data.articles.length)}
           </p>
           <ul className="divide-y divide-line">
             {state.data.articles.map((a) => (

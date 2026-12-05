@@ -2,6 +2,7 @@ import { ArrowRight } from 'lucide-react'
 import { PHASE_HELP, PHASE_LABEL } from '../../lib/labels'
 import { ADME_PHASES, type AdmePhase, type AdmeRecord } from '../../lib/types'
 import { cx } from '../ui'
+import { tr } from '../../lib/i18n'
 
 const GLYPH: Record<AdmePhase, string> = { absorption: 'A', distribution: 'D', metabolism: 'M', excretion: 'E' }
 
@@ -19,7 +20,7 @@ export function AdmeFlow({
   onSelect?: (phase: AdmePhase | null) => void
 }) {
   return (
-    <ol className="grid grid-cols-2 gap-3 lg:grid-cols-4" aria-label="ADME stages and available evidence">
+    <ol className="grid grid-cols-2 gap-3 lg:grid-cols-4" aria-label={tr('ADME stages and available evidence')}>
       {ADME_PHASES.map((phase, i) => {
         const rows = records.filter((r) => r.phase === phase)
         const numeric = rows.filter((r) => r.value).length
@@ -41,9 +42,9 @@ export function AdmeFlow({
             <p className="mt-3 font-display font-semibold text-forest">{PHASE_LABEL[phase]}</p>
             <p className="text-xs text-subtle">{PHASE_HELP[phase]}</p>
             <p className={cx('mt-3 text-sm font-semibold', has ? 'text-forest' : 'text-subtle italic')}>
-              {has ? `${rows.length} sourced record${rows.length === 1 ? '' : 's'}` : 'Not yet established'}
+              {has ? tr('{0} sourced record{1}', rows.length, rows.length === 1 ? '' : 's') : tr('Not yet established')}
             </p>
-            {has && <p className="text-xs text-subtle">{numeric > 0 ? `${numeric} with a reported value` : 'Qualitative findings only'}</p>}
+            {has && <p className="text-xs text-subtle">{numeric > 0 ? tr('{0} with a reported value', numeric) : tr('Qualitative findings only')}</p>}
           </>
         )
         const cls = cx(
