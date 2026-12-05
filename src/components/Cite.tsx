@@ -37,7 +37,7 @@ export function Cite({ id }: { id: string | null | undefined }) {
 export function ReferenceItem({ source, compact }: { source: Source; compact?: boolean }) {
   const href = sourceLink(source)
   return (
-    <div className="text-sm">
+    <div className="text-sm [overflow-wrap:anywhere]">
       <p className="text-ink">{formatCitation(source)}</p>
       <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs">
         {source.doi && <ExternalLink href={`https://doi.org/${source.doi}`}>{tr('DOI')}</ExternalLink>}
