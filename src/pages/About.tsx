@@ -86,7 +86,7 @@ export default function About() {
             </div>
           </dl>
           <p className="mt-4 border-t border-line pt-3 text-sm text-subtle">
-            {tr('Most findings in the starting dataset are “Citation verified”: the reference was confirmed with Crossref, and the statement is a curator summary that still has to be compared with the full text. No numeric pharmacokinetic value or compound concentration has been entered yet.')}
+            {tr('Most findings in the starting dataset are “Citation verified”: the reference was confirmed with Crossref, and the statement is a curator summary that still has to be compared with the full text. Numeric pharmacokinetic values are entered only where the abstract of the cited paper states them; no compound concentration has been entered yet.')}
           </p>
         </Card>
       </section>

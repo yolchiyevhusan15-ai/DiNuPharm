@@ -293,6 +293,8 @@ export const plants: Plant[] = [
     category: 'Annual herb',
     life_form: 'Annual or biennial; grows primarily in the temperate biome.',
     native_range: 'Old World.',
+    conservation_status: 'Least Concern (IUCN Red List, global assessment)',
+    conservation_source_id: 'iucn-tribulus-terrestris',
     powo_id: '873489-1',
   }),
   plant({

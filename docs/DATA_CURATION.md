@@ -29,12 +29,16 @@
 
 ## State of the initial dataset (2026-12-05)
 
-- 15 plant species, 16 compounds, 48 sources, 43 claims, 7 pharmacokinetic findings,
+- 15 plant species, 16 compounds, 49 sources, 43 claims, 17 pharmacokinetic findings,
   72 occurrence records, 7 research questions.
 - Journal references were confirmed through the Crossref API. Most claims are therefore
   `citation_verified`; those compared with an abstract are `source_verified`.
-- No numeric pharmacokinetic values and no concentrations are stored yet. The records
-  describe findings qualitatively until a curator extracts values from the full texts.
+- Ten numeric pharmacokinetic values are stored (hyperforin in rats and humans, rutin and
+  galantamine in humans). Each was read in the abstract of the cited paper and is stored as
+  printed, with its dose, formulation and species. The other seven records are qualitative.
+  No compound concentration is stored yet.
+- One conservation status is stored: *Tribulus terrestris*, Least Concern in the global IUCN
+  Red List, read on the POWO taxon page. No Red Book of Uzbekistan status has been entered.
 - Compound identifiers (PubChem CID, formula, molecular weight) are marked `unverified`.
   The compound page compares the stored values with PubChem live each time it opens and
   shows any mismatch.
@@ -45,8 +49,8 @@
   specimens, among them datasets of the Academy of Sciences of Uzbekistan). Each keeps its
   GBIF identifier, dataset key, licence and link. Regions were assigned by point-in-polygon
   against geoBoundaries ADM1 polygons (`scripts/build-occurrences.mjs`).
-- Conservation status and habitat are empty for all species: no permitted source for them
-  has been curated yet.
+- Habitat is empty for all species, and conservation status for fourteen of them: no
+  permitted source has been curated yet.
 
 - Three species were added later on 2026-12-05: *Tribulus terrestris*, *Mentha longifolia* and
   *Melissa officinalis*. POWO lists Uzbekistan under "Native to" for all three. Their eight

@@ -693,8 +693,6 @@ export const UZ: Record<string, string> = {
     'Tekshiruv holati',
   'No sourced value has been entered. It does not mean that no study exists.':
     'Manbali qiymat kiritilmagan. Bu tadqiqot mavjud emasligini anglatmaydi.',
-  'Most findings in the starting dataset are “Citation verified”: the reference was confirmed with Crossref, and the statement is a curator summary that still has to be compared with the full text. No numeric pharmacokinetic value or compound concentration has been entered yet.':
-    'Boshlangʻich toʻplamdagi topilmalarning aksariyati “Iqtibos tasdiqlangan” holatida: manba Crossref orqali tasdiqlangan, bayon esa kurator xulosasi boʻlib, toʻliq matn bilan hali solishtirilishi kerak. Hozircha hech bir sonli farmakokinetik qiymat yoki birikma konsentratsiyasi kiritilmagan.',
   'Growing in Uzbekistan is not the same as being native to Uzbekistan':
     'Oʻzbekistonda oʻsishi — Oʻzbekiston uchun mahalliy tur ekanini anglatmaydi',
   'Native, cultivated, introduced, uncertain':
@@ -1725,4 +1723,14 @@ export const UZ: Record<string, string> = {
     'Tarqalish',
   'Case reports@short':
     'Holatlar',
+  'Records in: {0}':
+    'Qayd etilgan hududlar: {0}',
+  ' and {0} more':
+    ' va yana {0} ta',
+  'No curated occurrence record yet':
+    'Hududlar boʻyicha yozuv hali kiritilmagan',
+  'Open profile':
+    'Profilni ochish',
+  'Most findings in the starting dataset are “Citation verified”: the reference was confirmed with Crossref, and the statement is a curator summary that still has to be compared with the full text. Numeric pharmacokinetic values are entered only where the abstract of the cited paper states them; no compound concentration has been entered yet.':
+    'Boshlangʻich toʻplamdagi topilmalarning aksariyati “Iqtibos tasdiqlangan” holatida: manba Crossref orqali tasdiqlangan, bayon esa kurator xulosasi boʻlib, toʻliq matn bilan hali solishtirilishi kerak. Sonli farmakokinetik qiymatlar faqat keltirilgan maqola annotatsiyasida yozilgan boʻlsagina kiritiladi; birikma konsentratsiyalari hali kiritilmagan.',
 }

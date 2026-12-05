@@ -1,5 +1,6 @@
-import { ArrowRight, FlaskConical, Leaf } from 'lucide-react'
+import { ArrowRight, FlaskConical, Leaf, MapPin } from 'lucide-react'
 import { Link } from 'react-router'
+import { REGIONS } from '../data/regions'
 import { useData } from '../lib/data'
 import type { ReferenceLink } from '../lib/external/links'
 import { compoundMaturity, plantMaturity } from '../lib/gaps'
@@ -17,6 +18,8 @@ export function PlantCard({ plant, photo = true }: { plant: Plant; photo?: boole
   const { index } = useData()
   const m = plantMaturity(plant, index)
   const compounds = index.compoundsOfPlant.get(plant.id)?.length ?? 0
+  const regionIds = new Set((index.occurrencesOfPlant.get(plant.id) ?? []).map((o) => o.region_id))
+  const regions = REGIONS.filter((r) => regionIds.has(r.id)).map((r) => r.name)
   return (
     <Link
       to={`/plants/${plant.id}`}
@@ -31,14 +34,27 @@ export function PlantCard({ plant, photo = true }: { plant: Plant; photo?: boole
           <OriginBadge status={plant.origin_status} />
         </div>
         <p className="mt-0.5 text-sm text-subtle">
-          {[plant.uz_name, plant.en_name].filter(Boolean).join(' · ') || tr('Common name not recorded')}
+          {[plant.uz_name, plant.ru_name, plant.en_name].filter(Boolean).join(' · ') || tr('Common name not recorded')}
         </p>
+        {plant.life_form && <p className="mt-2 line-clamp-2 text-sm text-ink">{plant.life_form}</p>}
         <p className="mt-2 text-xs text-muted">
           {trn('{0} · {1} compound{2} linked', plant.family, compounds, compounds === 1 ? '' : 's')}
+        </p>
+        <p className="mt-1 flex items-start gap-1 text-xs text-muted">
+          <MapPin aria-hidden className="mt-0.5 size-3.5 shrink-0" />
+          <span>
+            {regions.length
+              ? tr('Records in: {0}', regions.slice(0, 2).join(', ') + (regions.length > 2 ? tr(' and {0} more', regions.length - 2) : ''))
+              : tr('No curated occurrence record yet')}
+          </span>
         </p>
         <div className="mt-auto pt-4">
           <EvidenceLadder maturity={m} compact />
         </div>
+        <p className="mt-3 flex items-center gap-1 border-t border-line pt-3 text-sm font-semibold text-botanical group-hover:text-forest">
+          {tr('Open profile')}
+          <ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-0.5" />
+        </p>
       </div>
     </Link>
   )

@@ -48,6 +48,17 @@ export const sources: Source[] = [
       'Accepted names, life form and native-range statements were read from individual taxon pages. POWO describes itself as advisory.',
   }),
   base({
+    id: 'iucn-tribulus-terrestris',
+    source_type: 'database',
+    title: 'Tribulus terrestris. The IUCN Red List of Threatened Species',
+    authors: ['IUCN'],
+    url: 'https://www.iucnredlist.org/species/203497/84011807',
+    accessed_date: REVIEWED,
+    keywords: ['conservation status', 'Tribulus terrestris'],
+    metadata_verified_via: 'Category read on the POWO taxon page, which cites this assessment',
+    notes: 'Global assessment. It says nothing about the status of the species in the Red Book of Uzbekistan.',
+  }),
+  base({
     id: 'gbif',
     source_type: 'database',
     title: 'GBIF occurrence records for Uzbekistan (GBIF.org)',
