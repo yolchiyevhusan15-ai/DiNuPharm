@@ -1,0 +1,1 @@
+import{Ht as e,St as t,ht as n,nn as r}from"./index-DxLNYDMS.js";var i=e();function a(){return(0,i.jsx)(n,{title:r(`Page not found`),action:(0,i.jsx)(t,{to:`/`,variant:`primary`,children:r(`Go to the dashboard`)}),children:r(`The address does not match any page of the platform.`)})}export{a as default};
