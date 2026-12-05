@@ -2,6 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState, t
 import { DEMO_PROFILES, type Actor } from './repo'
 import { isSupabaseConfigured, supabase } from './supabase'
 import type { Role } from './types'
+import { tr } from './i18n'
 
 interface AuthState {
   user: Actor | null
@@ -57,13 +58,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, [])
 
   const signIn = useCallback(async (email: string, password: string) => {
-    if (!supabase) throw new Error('Supabase is not configured. Use a demo account instead.')
+    if (!supabase) throw new Error(tr('Supabase is not configured. Use a demo account instead.'))
     const { error } = await supabase.auth.signInWithPassword({ email, password })
     if (error) throw new Error(error.message)
   }, [])
 
   const signUp = useCallback(async (email: string, password: string, fullName: string) => {
-    if (!supabase) throw new Error('Supabase is not configured. Use a demo account instead.')
+    if (!supabase) throw new Error(tr('Supabase is not configured. Use a demo account instead.'))
     const { data, error } = await supabase.auth.signUp({ email, password, options: { data: { full_name: fullName } } })
     if (error) throw new Error(error.message)
     return { needsConfirmation: !data.session }

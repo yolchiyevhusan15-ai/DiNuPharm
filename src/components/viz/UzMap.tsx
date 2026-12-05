@@ -9,6 +9,7 @@ import { BASIS_LABEL, ORIGIN_LABEL, formatDate } from '../../lib/labels'
 import type { OriginStatus } from '../../lib/types'
 import { cx } from '../ui'
 import { MARKER } from './MapLegend'
+import { tr, trn } from '../../lib/i18n'
 
 export interface MapPoint {
   id: string
@@ -128,38 +129,38 @@ export default function UzMap({
                     </Link>
                   </p>
                   <dl className="!mt-1.5 grid grid-cols-[auto_1fr] gap-x-2 gap-y-0.5">
-                    <dt className="text-subtle">Record</dt>
+                    <dt className="text-subtle">{tr('Record')}</dt>
                     <dd>{BASIS_LABEL[p.basis] ?? p.basis}</dd>
-                    <dt className="text-subtle">Date</dt>
-                    <dd>{p.date ? formatDate(p.date) : 'Not recorded'}</dd>
-                    <dt className="text-subtle">Region</dt>
+                    <dt className="text-subtle">{tr('Date')}</dt>
+                    <dd>{p.date ? formatDate(p.date) : tr('Not recorded')}</dd>
+                    <dt className="text-subtle">{tr('Region')}</dt>
                     <dd>{regionName(p.regionId)}</dd>
                     {p.locality && (
                       <>
-                        <dt className="text-subtle">Locality</dt>
+                        <dt className="text-subtle">{tr('Locality')}</dt>
                         <dd>{p.locality}</dd>
                       </>
                     )}
-                    <dt className="text-subtle">Coordinates</dt>
+                    <dt className="text-subtle">{tr('Coordinates')}</dt>
                     <dd className="tabular-nums">
                       {p.lat.toFixed(4)}, {p.lon.toFixed(4)}
                     </dd>
-                    <dt className="text-subtle">Plant status</dt>
-                    <dd>{ORIGIN_LABEL[p.origin]} (species level)</dd>
-                    <dt className="text-subtle">Establishment</dt>
-                    <dd>{p.establishment ?? 'Not stated in the record'}</dd>
-                    <dt className="text-subtle">Source</dt>
+                    <dt className="text-subtle">{tr('Plant status')}</dt>
+                    <dd>{trn('{0} (species level)', ORIGIN_LABEL[p.origin])}</dd>
+                    <dt className="text-subtle">{tr('Establishment')}</dt>
+                    <dd>{p.establishment ?? tr('Not stated in the record')}</dd>
+                    <dt className="text-subtle">{tr('Source')}</dt>
                     <dd>
-                      {p.institution ?? 'GBIF'}
+                      {p.institution ?? tr('GBIF')}
                       {p.license ? ` · ${p.license}` : ''}
                     </dd>
-                    <dt className="text-subtle">Confidence</dt>
-                    <dd>{p.curated ? 'Curated record, region checked' : 'Live GBIF record, not curated'}</dd>
+                    <dt className="text-subtle">{tr('Confidence')}</dt>
+                    <dd>{p.curated ? tr('Curated record, region checked') : tr('Live GBIF record, not curated')}</dd>
                   </dl>
                   {p.url && (
                     <p className="!mt-2 !mb-0">
                       <a href={p.url} target="_blank" rel="noopener noreferrer" className="font-medium text-botanical">
-                        Open GBIF record ↗
+                        {tr('Open GBIF record ↗')}
                       </a>
                     </p>
                   )}

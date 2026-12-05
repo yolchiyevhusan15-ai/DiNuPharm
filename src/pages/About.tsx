@@ -6,15 +6,16 @@ import { INTEGRATIONS, MATRIX_CHECKED } from '../data/integrations'
 import { useAuth } from '../lib/auth'
 import { EVIDENCE_HELP, ORIGIN_LABEL, VERIFICATION_HELP, formatDate } from '../lib/labels'
 import { EVIDENCE_LEVELS, ORIGIN_STATUSES, VERIFICATION_STATUSES } from '../lib/types'
+import { tr, trn } from '../lib/i18n'
 
-const MODE = { live: { label: 'Live API', tone: 'green' }, curated: { label: 'Curated by hand', tone: 'gold' }, link: { label: 'Link only', tone: 'neutral' } } as const
+const MODE = { live: { label: tr('Live API'), tone: 'green' }, curated: { label: tr('Curated by hand'), tone: 'gold' }, link: { label: tr('Link only'), tone: 'neutral' } } as const
 
 const ORIGIN_HELP: Record<string, string> = {
-  native: 'A taxonomic source states that the species occurs naturally in Uzbekistan.',
-  endemic: 'Native, and found nowhere outside the stated area.',
-  cultivated: 'Grown by people; not known to maintain itself in the wild.',
-  introduced: 'Brought by people and now growing outside cultivation.',
-  uncertain: 'No source confirming the status has been recorded. This is the default for new plants.',
+  native: tr('A taxonomic source states that the species occurs naturally in Uzbekistan.'),
+  endemic: tr('Native, and found nowhere outside the stated area.'),
+  cultivated: tr('Grown by people; not known to maintain itself in the wild.'),
+  introduced: tr('Brought by people and now growing outside cultivation.'),
+  uncertain: tr('No source confirming the status has been recorded. This is the default for new plants.'),
 }
 
 export default function About() {
@@ -26,21 +27,20 @@ export default function About() {
 
   return (
     <div className="space-y-8">
-      <PageHeader eyebrow="About · Methodology · Data sources" title={`How ${BRAND.name} works`} lead={BRAND.description} />
+      <PageHeader eyebrow={tr('About · Methodology · Data sources')} title={tr('How {0} works', BRAND.name)} lead={BRAND.description} />
 
-      <Notice tone="warn" title="What this platform is not">
-        {BRAND.name} is a research reference under construction. It has not been scientifically or clinically validated, it is not medical advice, and it must not
-        be used to choose a treatment. Records can be incomplete or wrong; every one links to its source so you can check it.
+      <Notice tone="warn" title={tr('What this platform is not')}>
+        {trn('{0} is a research reference under construction. It has not been scientifically or clinically validated, it is not medical advice, and it must not be used to choose a treatment. Records can be incomplete or wrong; every one links to its source so you can check it.', BRAND.name)}
       </Notice>
 
       <section id="principles" className="scroll-mt-24">
-        <SectionTitle>Four rules behind every record</SectionTitle>
+        <SectionTitle>{tr('Four rules behind every record')}</SectionTitle>
         <div className="grid gap-4 md:grid-cols-2">
           {[
-            ['Every claim has a source', 'A statement cannot be saved without a reference that has a DOI, PMID or URL. Bibliographic metadata is checked against Crossref or PubMed.'],
-            ['Nothing is invented', 'No plant, location, concentration, clinical outcome or pharmacokinetic value is entered unless it was read in a source. Predicted values are labelled as predictions.'],
-            ['Gaps stay visible', 'Where information is missing the interface says “Not yet established” instead of leaving the field out.'],
-            ['Evidence categories are kept apart', 'Traditional use, in-vitro work, animal studies and human studies are never merged into one statement of effect.'],
+            [tr('Every claim has a source'), tr('A statement cannot be saved without a reference that has a DOI, PMID or URL. Bibliographic metadata is checked against Crossref or PubMed.')],
+            [tr('Nothing is invented'), tr('No plant, location, concentration, clinical outcome or pharmacokinetic value is entered unless it was read in a source. Predicted values are labelled as predictions.')],
+            [tr('Gaps stay visible'), tr('Where information is missing the interface says “Not yet established” instead of leaving the field out.')],
+            [tr('Evidence categories are kept apart'), tr('Traditional use, in-vitro work, animal studies and human studies are never merged into one statement of effect.')],
           ].map(([t, d]) => (
             <Card key={t}>
               <p className="font-display font-semibold text-forest">{t}</p>
@@ -51,7 +51,7 @@ export default function About() {
       </section>
 
       <section id="evidence" className="scroll-mt-24">
-        <SectionTitle hint="Shown as a label on every finding">Evidence categories</SectionTitle>
+        <SectionTitle hint={tr('Shown as a label on every finding')}>{tr('Evidence categories')}</SectionTitle>
         <Card>
           <dl className="divide-y divide-line">
             {EVIDENCE_LEVELS.map((l) => (
@@ -67,7 +67,7 @@ export default function About() {
       </section>
 
       <section id="verification" className="scroll-mt-24">
-        <SectionTitle hint="How far a record has been checked">Verification status</SectionTitle>
+        <SectionTitle hint={tr('How far a record has been checked')}>{tr('Verification status')}</SectionTitle>
         <Card>
           <dl className="divide-y divide-line">
             {VERIFICATION_STATUSES.map((v) => (
@@ -82,18 +82,17 @@ export default function About() {
               <dt>
                 <NotEstablished />
               </dt>
-              <dd className="text-sm text-ink">No sourced value has been entered. It does not mean that no study exists.</dd>
+              <dd className="text-sm text-ink">{tr('No sourced value has been entered. It does not mean that no study exists.')}</dd>
             </div>
           </dl>
           <p className="mt-4 border-t border-line pt-3 text-sm text-subtle">
-            Most findings in the starting dataset are “Citation verified”: the reference was confirmed with Crossref, and the statement is a curator summary that
-            still has to be compared with the full text. No numeric pharmacokinetic value or compound concentration has been entered yet.
+            {tr('Most findings in the starting dataset are “Citation verified”: the reference was confirmed with Crossref, and the statement is a curator summary that still has to be compared with the full text. No numeric pharmacokinetic value or compound concentration has been entered yet.')}
           </p>
         </Card>
       </section>
 
       <section id="origin" className="scroll-mt-24">
-        <SectionTitle hint="Growing in Uzbekistan is not the same as being native to Uzbekistan">Native, cultivated, introduced, uncertain</SectionTitle>
+        <SectionTitle hint={tr('Growing in Uzbekistan is not the same as being native to Uzbekistan')}>{tr('Native, cultivated, introduced, uncertain')}</SectionTitle>
         <Card>
           <dl className="divide-y divide-line">
             {ORIGIN_STATUSES.map((o) => (
@@ -104,28 +103,27 @@ export default function About() {
             ))}
           </dl>
           <p className="mt-4 border-t border-line pt-3 text-sm text-subtle">
-            The status is recorded per species from a taxonomic source (currently Plants of the World Online) and is never inferred from occurrence records. FloraCA
-            and the Flora of Uzbekistan will take priority once permission to use them is in place.
+            {tr('The status is recorded per species from a taxonomic source (currently Plants of the World Online) and is never inferred from occurrence records. FloraCA and the Flora of Uzbekistan will take priority once permission to use them is in place.')}
           </p>
         </Card>
       </section>
 
       <section id="sources" className="scroll-mt-24">
-        <SectionTitle hint={`Access terms as checked on ${formatDate(MATRIX_CHECKED)}. Official APIs or permitted downloads are used; websites are not scraped.`}>
-          Data sources and how they are integrated
+        <SectionTitle hint={tr('Access terms as checked on {0}. Official APIs or permitted downloads are used; websites are not scraped.', formatDate(MATRIX_CHECKED))}>
+          {tr('Data sources and how they are integrated')}
         </SectionTitle>
         <div className="overflow-x-auto rounded-card border border-line bg-white">
           <table className="table-sci min-w-[70rem]">
-            <caption className="sr-only">Source integration matrix</caption>
+            <caption className="sr-only">{tr('Source integration matrix')}</caption>
             <thead>
               <tr>
-                <th scope="col">Source</th>
-                <th scope="col">Used as</th>
-                <th scope="col">Access</th>
-                <th scope="col">Authentication</th>
-                <th scope="col">Licence and attribution</th>
-                <th scope="col">Limits and safeguards</th>
-                <th scope="col">Platform modules</th>
+                <th scope="col">{tr('Source')}</th>
+                <th scope="col">{tr('Used as')}</th>
+                <th scope="col">{tr('Access')}</th>
+                <th scope="col">{tr('Authentication')}</th>
+                <th scope="col">{tr('Licence and attribution')}</th>
+                <th scope="col">{tr('Limits and safeguards')}</th>
+                <th scope="col">{tr('Platform modules')}</th>
               </tr>
             </thead>
             <tbody>
@@ -149,20 +147,19 @@ export default function About() {
           </table>
         </div>
         <p className="mt-3 text-sm text-subtle">
-          Region outlines come from geoBoundaries (ODbL). Base map tiles are © OpenStreetMap contributors. Attribution for every external source is repeated inside
-          each plant and compound profile.
+          {tr('Region outlines come from geoBoundaries (ODbL). Base map tiles are © OpenStreetMap contributors. Attribution for every external source is repeated inside each plant and compound profile.')}
         </p>
       </section>
 
       <section id="workflow" className="scroll-mt-24">
-        <SectionTitle>Curation workflow</SectionTitle>
+        <SectionTitle>{tr('Curation workflow')}</SectionTitle>
         <Card>
           <ol className="grid gap-4 md:grid-cols-4">
             {[
-              ['Draft', 'A curator enters a record with its source. Forms validate identifiers, DOIs, units and required fields.'],
-              ['In review', 'The curator submits it. Editing a published record sends it back to review automatically.'],
-              ['Published', 'An administrator compares it with the source and publishes it. Only published records are public.'],
-              ['Archived', 'Outdated records are archived, never deleted. Every change is kept in the revision history.'],
+              [tr('Draft'), tr('A curator enters a record with its source. Forms validate identifiers, DOIs, units and required fields.')],
+              [tr('In review'), tr('The curator submits it. Editing a published record sends it back to review automatically.')],
+              [tr('Published'), tr('An administrator compares it with the source and publishes it. Only published records are public.')],
+              [tr('Archived'), tr('Outdated records are archived, never deleted. Every change is kept in the revision history.')],
             ].map(([t, d], i) => (
               <li key={t} className="rounded-xl border border-line bg-ivory/50 p-4">
                 <span className="flex size-7 items-center justify-center rounded-full bg-forest text-xs font-bold text-white">{i + 1}</span>
@@ -172,25 +169,22 @@ export default function About() {
             ))}
           </ol>
           <p className="mt-4 text-sm text-subtle">
-            Roles (viewer, curator, administrator) are enforced in the PostgreSQL database with row level security, so the rules hold even outside this interface.
+            {tr('Roles (viewer, curator, administrator) are enforced in the PostgreSQL database with row level security, so the rules hold even outside this interface.')}
           </p>
         </Card>
       </section>
 
       <section id="demo" className="scroll-mt-24">
-        <SectionTitle>Demo mode and live data</SectionTitle>
+        <SectionTitle>{tr('Demo mode and live data')}</SectionTitle>
         <Card>
           <div className="mb-3">
-            <Badge tone={mode === 'demo' ? 'gold' : 'green'}>{mode === 'demo' ? 'This site is running in demo mode' : 'This site is connected to Supabase'}</Badge>
+            <Badge tone={mode === 'demo' ? 'gold' : 'green'}>{mode === 'demo' ? tr('This site is running in demo mode') : tr('This site is connected to Supabase')}</Badge>
           </div>
           <p className="text-sm text-ink">
-            Without a database connection the platform runs on its built-in curated dataset. The plants, references and findings are real and sourced; what is
-            “demo” is the storage: sample accounts replace real sign-in, and edits are kept only in your browser. When Supabase is configured, the same interface
-            reads and writes the PostgreSQL database.
+            {tr('Without a database connection the platform runs on its built-in curated dataset. The plants, references and findings are real and sourced; what is “demo” is the storage: sample accounts replace real sign-in, and edits are kept only in your browser. When Supabase is configured, the same interface reads and writes the PostgreSQL database.')}
           </p>
           <p className="mt-3 text-sm text-ink">
-            Panels marked “Live” call an external scientific API from your browser when you ask for them. If a provider is unreachable the panel says so and the
-            rest of the page keeps working.
+            {tr('Panels marked “Live” call an external scientific API from your browser when you ask for them. If a provider is unreachable the panel says so and the rest of the page keeps working.')}
           </p>
         </Card>
       </section>

@@ -275,4 +275,53 @@ export const plants: Plant[] = [
     powo_id: '453395-1',
     gbif_key: 2926612,
   }),
+
+  /* ---------- added 2026-12-05 ----------
+     POWO taxon pages read on 2026-12-05: Uzbekistan is in the "Native to" list of all three.
+     GBIF taxon keys, parts used and occurrence records are not entered yet: they could not be
+     read from the GBIF API in the session that added these records. */
+  plant({
+    id: 'tribulus-terrestris',
+    latin_name: 'Tribulus terrestris',
+    author: 'L.',
+    family: 'Zygophyllaceae',
+    genus: 'Tribulus',
+    plant_order: 'Zygophyllales',
+    uz_name: 'Temirtikan',
+    ru_name: 'Якорцы стелющиеся',
+    en_name: 'Puncture vine',
+    category: 'Annual herb',
+    life_form: 'Annual or biennial; grows primarily in the temperate biome.',
+    native_range: 'Old World.',
+    powo_id: '873489-1',
+  }),
+  plant({
+    id: 'mentha-longifolia',
+    latin_name: 'Mentha longifolia',
+    author: '(L.) L.',
+    family: 'Lamiaceae',
+    genus: 'Mentha',
+    plant_order: 'Lamiales',
+    ru_name: 'Мята длиннолистная',
+    en_name: 'Horse mint',
+    category: 'Perennial herb',
+    life_form: 'Perennial; grows primarily in the temperate biome.',
+    native_range: 'Macaronesia, Temp. Eurasia to S. Africa.',
+    powo_id: '450735-1',
+  }),
+  plant({
+    id: 'melissa-officinalis',
+    latin_name: 'Melissa officinalis',
+    author: 'L.',
+    family: 'Lamiaceae',
+    genus: 'Melissa',
+    plant_order: 'Lamiales',
+    uz_name: "Limono't",
+    ru_name: 'Мелисса лекарственная',
+    en_name: 'Lemon balm',
+    category: 'Perennial herb',
+    life_form: 'Perennial; grows primarily in the temperate biome.',
+    native_range: 'Medit. to Central Asia.',
+    powo_id: '450084-1',
+  }),
 ]

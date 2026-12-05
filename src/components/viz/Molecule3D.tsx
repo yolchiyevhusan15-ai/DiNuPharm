@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 import * as THREE from 'three'
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
 import type { Molecule } from '../../lib/external/pubchem'
+import { tr } from '../../lib/i18n'
 
 // CPK-style element colours and approximate display radii.
 const ELEMENT: Record<string, { color: number; radius: number }> = {
@@ -137,7 +138,7 @@ export default function Molecule3D({ molecule, label }: { molecule: Molecule; la
     <div
       ref={mount}
       role="img"
-      aria-label={`Interactive 3D ball-and-stick model of ${label}: ${molecule.atoms.length} atoms, ${molecule.bonds.length} bonds. Drag to rotate.`}
+      aria-label={tr('Interactive 3D ball-and-stick model of {0}: {1} atoms, {2} bonds. Drag to rotate.', label, molecule.atoms.length, molecule.bonds.length)}
       className="h-full w-full cursor-grab touch-none text-sm text-subtle active:cursor-grabbing"
     />
   )

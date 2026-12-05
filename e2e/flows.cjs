@@ -51,15 +51,15 @@ const expectText = async (page, text) => page.getByText(text, { exact: false }).
 
   await step('catalog filters narrow the list and can be cleared', async () => {
     await page.goto(BASE + '/plants')
-    await expectText(page, '12 of 12 species')
+    await expectText(page, '15 of 15 species')
     await page.getByLabel('Family').selectOption('Lamiaceae')
-    await expectText(page, 'of 12 species')
+    await expectText(page, 'of 15 species')
     const n = await page.locator('a[href^="/plants/"]').count()
     if (n < 1 || n >= 12) throw new Error('unexpected result count ' + n)
     await page.getByLabel('Search plants by name').fill('zzzz')
     await expectText(page, 'No plant matches these filters')
     await page.getByRole('button', { name: 'Clear filters' }).first().click()
-    await expectText(page, '12 of 12 species')
+    await expectText(page, '15 of 15 species')
   })
 
   await step('compound profile shows gaps and a readable error when PubChem is unreachable', async () => {

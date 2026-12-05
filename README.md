@@ -17,7 +17,7 @@ evidence category. Where nothing has been curated the interface says
 | Medicinal Plants | `/plants`, `/plants/:id` | Search and filter; profile with eight tabs (overview, botany, distribution, phytochemistry, pharmacology, pharmacokinetics, safety, references) |
 | Phytochemistry | `/compounds`, `/compounds/:id` | Compound records, 3D structure from PubChem, plant sources, LOTUS occurrences |
 | Pharmacology | `/pharmacology` | Claims separated into traditional use, in vitro, animal, case report, clinical trial and review |
-| PhytoADME | `/adme` | Pharmacokinetic findings by phase, with species, route, formulation and study design |
+| PhytoADME | `/adme` | Pharmacokinetic findings by phase, with species, route, formulation and study design; filters for compound, stage, species, study design and data type; study comparison charts |
 | Safety & Interactions | `/safety` | Adverse effects, toxicity, drug interactions |
 | GeoPhyto Map | `/map` | Curated GBIF occurrences on a Leaflet map, with live GBIF search |
 | Research Opportunities | `/opportunities` | Gaps computed from the data, plus AI suggestions labelled as hypotheses |
@@ -25,6 +25,21 @@ evidence category. Where nothing has been curated the interface says
 | Compound Comparison | `/compare` | Side-by-side comparison of up to four compounds |
 | Methodology | `/about` | Evidence rules and the source integration matrix |
 | Admin & Curation | `/admin` | Add, edit, review, approve and archive records; revision history; roles |
+
+## Interface languages
+
+The interface is available in English and Uzbek (Latin script). The switch is in the top bar
+(globe button) and at the top of the mobile menu; the choice is kept in the browser. A browser
+set to Uzbek starts in Uzbek, every other browser in English.
+
+- English is the source language. Wrap any new interface string in `tr('…')` (or `trn('…', …)`
+  when it contains React nodes) from `src/lib/i18n.tsx` and add its Uzbek text to
+  `src/locales/uz.ts`. Placeholders are written `{0}`, `{1}`.
+- `npm test` fails if a string used in the code has no Uzbek entry (`src/lib/i18n.test.ts`).
+- Only the interface is translated. Curated scientific records (findings, limitations,
+  reference titles) are shown as curated, in English. Controlled vocabularies (evidence
+  levels, compound classes, finding categories, plant parts) are translated.
+- The curation workspace under `/admin` is still English only.
 
 ## Requirements
 

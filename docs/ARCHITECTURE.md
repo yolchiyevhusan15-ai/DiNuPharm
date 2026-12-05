@@ -77,5 +77,8 @@ A curator can use them to prefill a form in Admin, then review and save.
 - Visualisations: Leaflet map (`UzMap`), Three.js molecule viewer (`Molecule3D`), evidence
   ladder, ADME flow diagram, taxonomy tree. Leaflet and Three.js are loaded only on the
   pages that use them.
+- Languages: `src/lib/i18n.tsx` (`tr`, `trn`) with the Uzbek dictionary in `src/locales/uz.ts`.
+  English strings are the keys; a missing translation falls back to English. Switching the
+  language reloads the page, because navigation and vocabulary labels are module constants.
 - Gap analysis: `src/lib/gaps.ts` derives "what is missing" from the data itself, for
   example a plant with pharmacology claims but no pharmacokinetic record.

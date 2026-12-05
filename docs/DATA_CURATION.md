@@ -29,7 +29,7 @@
 
 ## State of the initial dataset (2026-12-05)
 
-- 12 plant species, 16 compounds, 43 sources, 35 claims, 7 pharmacokinetic findings,
+- 15 plant species, 16 compounds, 48 sources, 43 claims, 7 pharmacokinetic findings,
   72 occurrence records, 7 research questions.
 - Journal references were confirmed through the Crossref API. Most claims are therefore
   `citation_verified`; those compared with an abstract are `source_verified`.
@@ -38,7 +38,7 @@
 - Compound identifiers (PubChem CID, formula, molecular weight) are marked `unverified`.
   The compound page compares the stored values with PubChem live each time it opens and
   shows any mismatch.
-- Origin status follows the POWO taxon pages read on 2026-12-05. Eleven species list
+- Origin status follows the POWO taxon pages read on 2026-12-05. Fourteen species list
   Uzbekistan as native. *Hypericum perforatum* is stored as `uncertain` and has an open
   research question.
 - Occurrence records come from GBIF (iNaturalist research-grade observations and herbarium
@@ -47,6 +47,17 @@
   against geoBoundaries ADM1 polygons (`scripts/build-occurrences.mjs`).
 - Conservation status and habitat are empty for all species: no permitted source for them
   has been curated yet.
+
+- Three species were added later on 2026-12-05: *Tribulus terrestris*, *Mentha longifolia* and
+  *Melissa officinalis*. POWO lists Uzbekistan under "Native to" for all three. Their eight
+  findings were compared with the abstracts of the cited papers; reference metadata was read
+  on PubMed and PubMed Central rather than through the Crossref API, and
+  `metadata_verified_via` says so. One review (Shakeri 2016) is stored as
+  `citation_verified` with no finding taken from it, because its abstract was not read.
+  Still open for these three species: GBIF taxon key (so no photograph and no live GBIF
+  panel yet), curated occurrence records, parts used, compound links for *Tribulus* and
+  *Melissa*, and an Uzbek common name for *Mentha longifolia*. A curator can fill the GBIF
+  key in Admin with the GBIF prefill.
 
 ## Sources that need a decision or permission
 

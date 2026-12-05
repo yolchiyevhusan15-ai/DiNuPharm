@@ -1,6 +1,7 @@
 import type { DataIndex } from './data'
-import { HUMAN_EVIDENCE } from './labels'
+import { HUMAN_EVIDENCE, PHASE_LABEL } from './labels'
 import { ADME_PHASES, type AdmePhase, type Compound, type Dataset, type EvidenceLevel, type GapType, type Plant } from './types'
+import { tr } from './i18n'
 
 /**
  * Gaps are computed from what DiNuPharm currently holds. A gap therefore means
@@ -76,32 +77,32 @@ export function deriveGaps(data: Dataset, index: DataIndex): DerivedGap[] {
       gaps.push({
         id: `adme-none-${compound.id}`,
         type: 'missing_adme',
-        title: `No pharmacokinetic record for ${compound.name}`,
-        detail: 'DiNuPharm holds no absorption, distribution, metabolism or excretion record for this compound.',
+        title: tr('No pharmacokinetic record for {0}', compound.name),
+        detail: tr('DiNuPharm holds no absorption, distribution, metabolism or excretion record for this compound.'),
         compound,
       })
     else if (missing.length > 0)
       gaps.push({
         id: `adme-partial-${compound.id}`,
         type: 'missing_adme',
-        title: `Incomplete ADME coverage for ${compound.name}`,
-        detail: `No record for: ${missing.join(', ')}.`,
+        title: tr('Incomplete ADME coverage for {0}', compound.name),
+        detail: tr('No record for: {0}.', missing.map((p) => PHASE_LABEL[p].toLowerCase()).join(', ')),
         compound,
       })
     if (records.length > 0 && records.every((r) => !r.value))
       gaps.push({
         id: `adme-values-${compound.id}`,
         type: 'missing_adme',
-        title: `No numeric pharmacokinetic parameters for ${compound.name}`,
-        detail: 'Existing records are qualitative. Parameters such as Cmax, Tmax, half-life or AUC have not been extracted from the cited studies.',
+        title: tr('No numeric pharmacokinetic parameters for {0}', compound.name),
+        detail: tr('Existing records are qualitative. Parameters such as Cmax, Tmax, half-life or AUC have not been extracted from the cited studies.'),
         compound,
       })
     if ((index.claimsOfCompound.get(compound.id) ?? []).length === 0)
       gaps.push({
         id: `claims-none-${compound.id}`,
         type: 'compound_investigation',
-        title: `No pharmacology or safety record for ${compound.name}`,
-        detail: 'The compound is linked to a source plant, but no pharmacological or safety claim has been curated for it.',
+        title: tr('No pharmacology or safety record for {0}', compound.name),
+        detail: tr('The compound is linked to a source plant, but no pharmacological or safety claim has been curated for it.'),
         compound,
       })
   }
@@ -111,40 +112,40 @@ export function deriveGaps(data: Dataset, index: DataIndex): DerivedGap[] {
       gaps.push({
         id: `safety-none-${plant.id}`,
         type: 'limited_toxicity',
-        title: `No safety record for ${plant.latin_name}`,
-        detail: 'Neither the plant nor its linked compounds have a curated toxicity, adverse-effect or interaction record.',
+        title: tr('No safety record for {0}', plant.latin_name),
+        detail: tr('Neither the plant nor its linked compounds have a curated toxicity, adverse-effect or interaction record.'),
         plant,
       })
     if (!m.hasHuman)
       gaps.push({
         id: `human-none-${plant.id}`,
         type: 'clinical_evidence',
-        title: `No human evidence recorded for ${plant.latin_name}`,
-        detail: 'Curated claims rest on traditional use, in-vitro or animal data, or secondary reviews only.',
+        title: tr('No human evidence recorded for {0}', plant.latin_name),
+        detail: tr('Curated claims rest on traditional use, in-vitro or animal data, or secondary reviews only.'),
         plant,
       })
     if (m.total <= 2)
       gaps.push({
         id: `understudied-${plant.id}`,
         type: 'understudied_plant',
-        title: `${plant.latin_name} has ${m.total} curated claim${m.total === 1 ? '' : 's'}`,
-        detail: 'Very few findings have been curated for this species and its compounds.',
+        title: tr('{0} has {1} curated claim{2}', plant.latin_name, m.total, m.total === 1 ? '' : 's'),
+        detail: tr('Very few findings have been curated for this species and its compounds.'),
         plant,
       })
     if (plant.origin_status === 'uncertain')
       gaps.push({
         id: `origin-${plant.id}`,
         type: 'distribution',
-        title: `Origin status of ${plant.latin_name} in Uzbekistan is uncertain`,
-        detail: plant.origin_note ?? 'No source confirming native, cultivated or introduced status has been recorded.',
+        title: tr('Origin status of {0} in Uzbekistan is uncertain', plant.latin_name),
+        detail: plant.origin_note ?? tr('No source confirming native, cultivated or introduced status has been recorded.'),
         plant,
       })
     if (!plant.conservation_status)
       gaps.push({
         id: `conservation-${plant.id}`,
         type: 'distribution',
-        title: `Conservation status of ${plant.latin_name} not recorded`,
-        detail: 'No Red Book of Uzbekistan or IUCN assessment has been entered with a source.',
+        title: tr('Conservation status of {0} not recorded', plant.latin_name),
+        detail: tr('No Red Book of Uzbekistan or IUCN assessment has been entered with a source.'),
         plant,
       })
     const links = index.compoundsOfPlant.get(plant.id) ?? []
@@ -152,8 +153,8 @@ export function deriveGaps(data: Dataset, index: DataIndex): DerivedGap[] {
       gaps.push({
         id: `concentration-${plant.id}`,
         type: 'compound_investigation',
-        title: `No measured compound concentrations for ${plant.latin_name}`,
-        detail: 'Compounds are linked to this plant, but no published concentration has been recorded for any of them.',
+        title: tr('No measured compound concentrations for {0}', plant.latin_name),
+        detail: tr('Compounds are linked to this plant, but no published concentration has been recorded for any of them.'),
         plant,
       })
   }

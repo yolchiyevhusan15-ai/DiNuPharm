@@ -7,6 +7,7 @@ import { useData } from '../lib/data'
 import { deriveGaps } from '../lib/gaps'
 import { GAP_LABEL } from '../lib/labels'
 import { GAP_TYPES, type GapType } from '../lib/types'
+import { tr, trn } from '../lib/i18n'
 
 export default function Opportunities() {
   const { data, index, loading, error, reload } = useData()
@@ -38,19 +39,19 @@ export default function Opportunities() {
   return (
     <>
       <PageHeader
-        eyebrow="Research Opportunities"
-        title="Where the evidence runs out"
-        lead="Understudied plants, missing pharmacokinetic data, limited toxicity research and missing clinical evidence, found by analysing the records in this database."
+        eyebrow={tr('Research Opportunities')}
+        title={tr('Where the evidence runs out')}
+        lead={tr('Understudied plants, missing pharmacokinetic data, limited toxicity research and missing clinical evidence, found by analysing the records in this database.')}
       />
       {error ? (
-        <ErrorState title="Research opportunities could not be loaded" message={error} onRetry={() => void reload()} />
+        <ErrorState title={tr('Research opportunities could not be loaded')} message={error} onRetry={() => void reload()} />
       ) : loading ? (
         <SkeletonCards count={4} />
       ) : (
         <>
           <Card className="mb-5">
-            <h2 className="text-base font-semibold">Gaps by type</h2>
-            <p className="mt-0.5 text-sm text-subtle">Computed from published records. Select a row to filter both tabs.</p>
+            <h2 className="text-base font-semibold">{tr('Gaps by type')}</h2>
+            <p className="mt-0.5 text-sm text-subtle">{tr('Computed from published records. Select a row to filter both tabs.')}</p>
             <ul className="mt-4 space-y-1.5">
               {GAP_TYPES.map((t) => (
                 <li key={t}>
@@ -70,28 +71,28 @@ export default function Opportunities() {
               ))}
             </ul>
             <div className="mt-4 max-w-xs">
-              <SelectFilter label="Plant" value={plant} onChange={(v) => set('plant', v)} options={data.plants.map((p) => ({ value: p.id, label: p.latin_name }))} allLabel="All plants" />
+              <SelectFilter label={tr('Plant')} value={plant} onChange={(v) => set('plant', v)} options={data.plants.map((p) => ({ value: p.id, label: p.latin_name }))} allLabel={tr('All plants')} />
             </div>
           </Card>
 
           <Tabs
-            label="Research opportunity views"
+            label={tr('Research opportunity views')}
             active={view}
             onChange={(v) => set('view', v === 'gaps' ? '' : v)}
             tabs={[
-              { id: 'gaps', label: 'Gaps in this database', count: shownGaps.length },
-              { id: 'hypotheses', label: 'Suggested research questions', count: questions.length },
+              { id: 'gaps', label: tr('Gaps in this database'), count: shownGaps.length },
+              { id: 'hypotheses', label: tr('Suggested research questions'), count: questions.length },
             ]}
           />
 
           <TabPanel id="gaps" active={view}>
             <div className="mb-4">
               <Notice>
-                A gap here means “no record in DiNuPharm”. It does not prove that no study exists. Check the literature before designing a study.
+                {tr('A gap here means “no record in DiNuPharm”. It does not prove that no study exists. Check the literature before designing a study.')}
               </Notice>
             </div>
             {shownGaps.length === 0 ? (
-              <EmptyState title="No gap matches these filters" />
+              <EmptyState title={tr('No gap matches these filters')} />
             ) : (
               <ul className="grid gap-3 lg:grid-cols-2">
                 {shownGaps.map((g) => (
@@ -102,12 +103,12 @@ export default function Opportunities() {
                     <p className="mt-3 text-sm">
                       {g.plant && (
                         <Link to={`/plants/${g.plant.id}`} className="font-medium text-botanical hover:text-forest">
-                          Open <i className="latin">{g.plant.latin_name}</i>
+                          {tr('Open')} <i className="latin">{g.plant.latin_name}</i>
                         </Link>
                       )}
                       {g.compound && (
                         <Link to={`/compounds/${g.compound.id}`} className="font-medium text-botanical hover:text-forest">
-                          Open {g.compound.name}
+                          {trn('Open {0}', g.compound.name)}
                         </Link>
                       )}
                     </p>
@@ -119,13 +120,12 @@ export default function Opportunities() {
 
           <TabPanel id="hypotheses" active={view}>
             <div className="mb-4">
-              <Notice tone="warn" title="Hypotheses, not findings">
-                The questions below were drafted with AI assistance from gaps in the curated records. They are proposals for future research. None of them is a
-                confirmed result, and none should be cited as evidence.
+              <Notice tone="warn" title={tr('Hypotheses, not findings')}>
+                {tr('The questions below were drafted with AI assistance from gaps in the curated records. They are proposals for future research. None of them is a confirmed result, and none should be cited as evidence.')}
               </Notice>
             </div>
             {questions.length === 0 ? (
-              <EmptyState title="No research question matches these filters" />
+              <EmptyState title={tr('No research question matches these filters')} />
             ) : (
               <ul className="grid gap-3 lg:grid-cols-2">
                 {questions.map((q) => (
@@ -133,7 +133,7 @@ export default function Opportunities() {
                     <div className="flex flex-wrap gap-2">
                       <Badge tone="warn">
                         <Sparkles aria-hidden className="size-3" />
-                        {q.origin === 'ai_hypothesis' ? 'AI-suggested hypothesis' : 'Curator question'}
+                        {q.origin === 'ai_hypothesis' ? tr('AI-suggested hypothesis') : tr('Curator question')}
                       </Badge>
                       <Badge>{GAP_LABEL[q.gap_type]}</Badge>
                       <VerificationBadge status={q.verification_status} />
@@ -153,8 +153,8 @@ export default function Opportunities() {
                       )}
                     </div>
                     <p className="mt-3 flex flex-wrap items-center gap-2 border-t border-line pt-3 text-xs text-subtle">
-                      Records it builds on
-                      {q.source_ids.length ? q.source_ids.map((s) => <Cite key={s} id={s} />) : <span className="italic">none linked</span>}
+                      {tr('Records it builds on')}
+                      {q.source_ids.length ? q.source_ids.map((s) => <Cite key={s} id={s} />) : <span className="italic">{tr('none linked')}</span>}
                     </p>
                   </Card>
                 ))}

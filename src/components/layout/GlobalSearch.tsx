@@ -5,6 +5,7 @@ import { useData } from '../../lib/data'
 import { useDebounced, useDismiss } from '../../lib/hooks'
 import type { Dataset } from '../../lib/types'
 import { cx } from '../ui'
+import { tr, trn } from '../../lib/i18n'
 
 export interface Suggestion {
   kind: 'plant' | 'compound' | 'reference'
@@ -67,7 +68,7 @@ export function searchAll(data: Dataset, query: string, limit = 8): Suggestion[]
 }
 
 const ICON = { plant: Leaf, compound: FlaskConical, reference: BookOpen }
-const KIND = { plant: 'Plant', compound: 'Compound', reference: 'Reference' }
+const KIND = { plant: tr('Plant'), compound: tr('Compound'), reference: tr('Reference') }
 
 export function GlobalSearch({ size = 'md', autoFocus }: { size?: 'md' | 'lg'; autoFocus?: boolean }) {
   const { data } = useData()
@@ -99,14 +100,14 @@ export function GlobalSearch({ size = 'md', autoFocus }: { size?: 'md' | 'lg'; a
         ref={inputRef}
         type="search"
         role="combobox"
-        aria-label="Search plants, compounds and references"
+        aria-label={tr('Search plants, compounds and references')}
         aria-expanded={showPanel}
         aria-controls={listId}
         aria-autocomplete="list"
         aria-activedescendant={showPanel && results[cursor] ? `${listId}-${cursor}` : undefined}
         autoFocus={autoFocus}
         value={query}
-        placeholder={size === 'lg' ? 'Search by Latin, Uzbek or Russian name, compound, DOI…' : 'Search plants, compounds, DOI…'}
+        placeholder={size === 'lg' ? tr('Search by Latin, Uzbek or Russian name, compound, DOI…') : tr('Search plants, compounds, DOI…')}
         onChange={(e) => {
           setQuery(e.target.value)
           setOpen(true)
@@ -134,10 +135,10 @@ export function GlobalSearch({ size = 'md', autoFocus }: { size?: 'md' | 'lg'; a
         <div className="absolute inset-x-0 top-full z-50 mt-2 animate-fade-in overflow-hidden rounded-xl border border-line bg-white shadow-pop">
           {results.length === 0 ? (
             <p className="px-4 py-4 text-sm text-subtle">
-              No plant, compound or reference matches “{query.trim()}”. Try a Latin name, a compound name or a DOI.
+              {trn('No plant, compound or reference matches “{0}”. Try a Latin name, a compound name or a DOI.', query.trim())}
             </p>
           ) : (
-            <ul id={listId} role="listbox" aria-label="Search suggestions" className="max-h-[60dvh] overflow-y-auto py-1">
+            <ul id={listId} role="listbox" aria-label={tr('Search suggestions')} className="max-h-[60dvh] overflow-y-auto py-1">
               {results.map((s, i) => {
                 const Icon = ICON[s.kind]
                 return (

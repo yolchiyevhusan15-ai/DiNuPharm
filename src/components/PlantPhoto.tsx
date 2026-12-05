@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { findPhoto, type PlantPhoto as Photo } from '../lib/external/gbif'
 import type { Plant } from '../lib/types'
 import { cx } from './ui'
+import { tr } from '../lib/i18n'
 
 const memory = new Map<number, Photo | null>()
 
@@ -57,26 +58,26 @@ export function PlantPhoto({ plant, className, credit = true, eager }: { plant: 
   return (
     <figure className={cx('relative overflow-hidden bg-ivory-deep', className)}>
       {photo === undefined ? (
-        <div className="skeleton h-full w-full rounded-none" role="status" aria-label="Loading photograph" />
+        <div className="skeleton h-full w-full rounded-none" role="status" aria-label={tr('Loading photograph')} />
       ) : usable ? (
         <img
           src={photo.url}
-          alt={`${plant.latin_name}, photograph from a GBIF occurrence record`}
+          alt={tr('{0}, photograph from a GBIF occurrence record', plant.latin_name)}
           loading={eager ? 'eager' : 'lazy'}
           decoding="async"
           onError={() => setBroken(true)}
           className="h-full w-full object-cover"
         />
       ) : (
-        <Placeholder label={!key ? 'Photograph not yet linked' : failed || broken ? 'Photograph could not be loaded from GBIF' : 'No openly licensed photograph available'} />
+        <Placeholder label={!key ? tr('Photograph not yet linked') : failed || broken ? tr('Photograph could not be loaded from GBIF') : tr('No openly licensed photograph available')} />
       )}
       {usable && credit && (
         <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-forest-deep/80 to-transparent px-3 pt-6 pb-2 text-[0.68rem] text-white">
-          Photo:{' '}
+          {tr('Photo:')}{' '}
           <a href={photo.recordUrl} target="_blank" rel="noopener noreferrer" className="font-medium text-white underline decoration-white/40">
             {photo.creator}
           </a>{' '}
-          · {photo.license} · via GBIF
+          · {photo.license} {tr('· via GBIF')}
         </figcaption>
       )}
     </figure>

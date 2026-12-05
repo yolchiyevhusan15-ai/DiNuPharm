@@ -482,6 +482,114 @@ export const claims: Claim[] = [
     limitations: 'Secondary source; concerns the isolated compound rather than Origanum vulgare preparations.',
     source_id: 'sharifi-rad-2018',
   }),
+
+  /* ---------- Tribulus terrestris (added 2026-12-05; statements checked against the abstracts) ---------- */
+  claim({
+    id: 'tribulus-traditional-use',
+    plant: 'tribulus-terrestris',
+    domain: 'traditional_use',
+    category: 'Folk medicine',
+    statement:
+      'Tribulus terrestris has long been used in the Indian and Chinese systems of medicine for the treatment of various diseases.',
+    evidence_level: 'traditional',
+    study_design: 'Review of traditional uses',
+    limitations: 'Documents use, not efficacy. No Uzbekistan-specific ethnobotanical record is in DiNuPharm yet.',
+    source_id: 'chhatre-2014',
+    verification_status: 'source_verified',
+  }),
+  claim({
+    id: 'tribulus-review-activities',
+    plant: 'tribulus-terrestris',
+    domain: 'pharmacology',
+    category: 'Multiple reported activities',
+    statement:
+      'A review reports flavonoids, flavonol glycosides, steroidal saponins and alkaloids in the plant and lists diuretic, aphrodisiac, antiurolithic, immunomodulatory, antidiabetic, hypolipidaemic, cardiotonic, hepatoprotective, anti-inflammatory, analgesic and antibacterial activities described for its extracts.',
+    evidence_level: 'narrative_review',
+    study_design: 'Narrative review',
+    limitations: 'Secondary source that lists reported activities without grading the underlying studies.',
+    source_id: 'chhatre-2014',
+    verification_status: 'source_verified',
+  }),
+  claim({
+    id: 'tribulus-androgens-young-men',
+    plant: 'tribulus-terrestris',
+    domain: 'pharmacology',
+    category: 'Androgen levels',
+    statement:
+      'In a randomised controlled study in healthy young men, Tribulus terrestris extract taken at 10 or 20 mg/kg body weight per day for 4 weeks did not change serum testosterone, androstenedione or luteinising hormone compared with controls.',
+    evidence_level: 'clinical_trial',
+    study_design: 'Randomised controlled trial with two dose groups and a control group',
+    limitations: 'Small groups, four weeks, healthy young men only; hormonal end points, not clinical outcomes.',
+    source_id: 'neychev-2005',
+    verification_status: 'source_verified',
+  }),
+
+  /* ---------- Mentha longifolia (added 2026-12-05; statements checked against the abstract) ---------- */
+  claim({
+    id: 'mentha-traditional-use',
+    plant: 'mentha-longifolia',
+    domain: 'traditional_use',
+    category: 'Folk medicine',
+    statement:
+      'Mentha longifolia (wild mint) is a popular folk remedy; parts of the plant have been used in the traditional medicine of Iran and other countries.',
+    evidence_level: 'traditional',
+    study_design: 'Review of traditional uses',
+    limitations: 'Documents use, not efficacy. No Uzbekistan-specific ethnobotanical record is in DiNuPharm yet.',
+    source_id: 'mikaili-2013',
+    verification_status: 'source_verified',
+  }),
+  claim({
+    id: 'mentha-review-activities',
+    plant: 'mentha-longifolia',
+    domain: 'pharmacology',
+    category: 'Multiple reported activities',
+    statement:
+      'A review attributes antimicrobial, gastrointestinal and nervous-system effects to the plant, its extracts and its major compounds.',
+    evidence_level: 'narrative_review',
+    study_design: 'Narrative review',
+    limitations: 'Secondary source; the underlying studies are not graded in the abstract.',
+    source_id: 'mikaili-2013',
+    verification_status: 'source_verified',
+  }),
+  claim({
+    id: 'mentha-dose-dependent-toxicity',
+    plant: 'mentha-longifolia',
+    domain: 'safety',
+    category: 'Toxicity',
+    statement: 'The same review notes that the plant may exert dose-dependent toxic effects in different systems of the body.',
+    evidence_level: 'narrative_review',
+    study_design: 'Narrative review',
+    limitations: 'Secondary source; species, doses and preparations are not given in the abstract.',
+    source_id: 'mikaili-2013',
+    verification_status: 'source_verified',
+  }),
+
+  /* ---------- Melissa officinalis (added 2026-12-05) ---------- */
+  claim({
+    id: 'melissa-use-calming',
+    plant: 'melissa-officinalis',
+    domain: 'traditional_use',
+    category: 'Folk medicine',
+    statement: 'Melissa officinalis (lemon balm) is used as a mild sedative or calming agent.',
+    evidence_level: 'traditional',
+    study_design: 'Statement of current use in the introduction of a clinical study',
+    limitations: 'Documents use, not efficacy. No Uzbekistan-specific ethnobotanical record is in DiNuPharm yet.',
+    source_id: 'kennedy-2004',
+    verification_status: 'source_verified',
+  }),
+  claim({
+    id: 'melissa-laboratory-stress',
+    plant: 'melissa-officinalis',
+    domain: 'pharmacology',
+    category: 'Mood and stress',
+    statement:
+      'In a double-blind, placebo-controlled, randomised crossover experiment in 18 healthy volunteers, a single 600 mg dose of a standardised Melissa officinalis extract reduced the negative mood effects of a laboratory stressor, with higher self-rated calmness and lower self-rated alertness.',
+    evidence_level: 'clinical_trial',
+    study_design: 'Double-blind, placebo-controlled, randomised, balanced crossover experiment with single doses (300 mg, 600 mg)',
+    limitations: 'Eighteen healthy volunteers, single doses and laboratory-induced stress; not a study in patients. The authors call for further investigation.',
+    source_id: 'kennedy-2004',
+    verification_status: 'source_verified',
+  }),
 ]
 
 /* ---------- pharmacokinetic (ADME) records ---------- */

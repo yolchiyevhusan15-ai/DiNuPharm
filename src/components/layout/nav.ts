@@ -11,6 +11,7 @@ import {
   Waypoints,
   type LucideIcon,
 } from 'lucide-react'
+import { tr } from '../../lib/i18n'
 
 export interface NavItem {
   to: string
@@ -22,16 +23,16 @@ export interface NavItem {
 
 /** The ten primary destinations, in the order specified for the product. */
 export const NAV: NavItem[] = [
-  { to: '/', label: 'Dashboard', short: 'Home', icon: LayoutDashboard, description: 'Overview and search' },
-  { to: '/plants', label: 'Medicinal Plants', short: 'Plants', icon: Leaf, description: 'Catalog of plants recorded in Uzbekistan' },
-  { to: '/compounds', label: 'Phytochemistry', short: 'Compounds', icon: FlaskConical, description: 'Bioactive compounds and their source plants' },
-  { to: '/pharmacology', label: 'Pharmacology', short: 'Pharmacology', icon: Activity, description: 'Findings by evidence category' },
-  { to: '/adme', label: 'PhytoADME', short: 'ADME', icon: Waypoints, description: 'Pharmacokinetic evidence explorer' },
-  { to: '/safety', label: 'Safety & Interactions', short: 'Safety', icon: ShieldAlert, description: 'Toxicity, adverse effects, interactions' },
-  { to: '/map', label: 'GeoPhyto Map', short: 'Map', icon: MapIcon, description: 'Occurrence records across Uzbekistan' },
-  { to: '/opportunities', label: 'Research Opportunities', short: 'Gaps', icon: Lightbulb, description: 'Literature gaps and open questions' },
-  { to: '/library', label: 'Research Library', short: 'Library', icon: BookOpen, description: 'References with citation export' },
-  { to: '/compare', label: 'Compound Comparison', short: 'Compare', icon: GitCompareArrows, description: 'Side-by-side evidence comparison' },
+  { to: '/', label: tr('Dashboard'), short: tr('Home'), icon: LayoutDashboard, description: tr('Overview and search') },
+  { to: '/plants', label: tr('Medicinal Plants'), short: tr('Plants'), icon: Leaf, description: tr('Catalog of plants recorded in Uzbekistan') },
+  { to: '/compounds', label: tr('Phytochemistry'), short: tr('Compounds'), icon: FlaskConical, description: tr('Bioactive compounds and their source plants') },
+  { to: '/pharmacology', label: tr('Pharmacology'), short: tr('Pharmacology'), icon: Activity, description: tr('Findings by evidence category') },
+  { to: '/adme', label: tr('PhytoADME'), short: tr('ADME'), icon: Waypoints, description: tr('Pharmacokinetic evidence explorer') },
+  { to: '/safety', label: tr('Safety & Interactions'), short: tr('Safety'), icon: ShieldAlert, description: tr('Toxicity, adverse effects, interactions') },
+  { to: '/map', label: tr('GeoPhyto Map'), short: tr('Map'), icon: MapIcon, description: tr('Occurrence records across Uzbekistan') },
+  { to: '/opportunities', label: tr('Research Opportunities'), short: tr('Gaps'), icon: Lightbulb, description: tr('Literature gaps and open questions') },
+  { to: '/library', label: tr('Research Library'), short: tr('Library'), icon: BookOpen, description: tr('References with citation export') },
+  { to: '/compare', label: tr('Compound Comparison'), short: tr('Compare'), icon: GitCompareArrows, description: tr('Side-by-side evidence comparison') },
 ]
 
 /** Five destinations shown in the mobile bottom bar; the rest live under "More". */

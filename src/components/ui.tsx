@@ -24,6 +24,7 @@ import {
   formulaParts,
 } from '../lib/labels'
 import type { EvidenceLevel, OriginStatus, RecordStatus, VerificationStatus } from '../lib/types'
+import { tr, trn } from '../lib/i18n'
 
 export const cx = (...parts: (string | false | null | undefined)[]) => parts.filter(Boolean).join(' ')
 
@@ -118,7 +119,7 @@ export function ExternalLink({ href, children, className }: { href: string; chil
     >
       <span>{children}</span>
       <ArrowUpRight aria-hidden className="size-3.5 shrink-0 self-center" />
-      <span className="sr-only"> (opens in a new tab)</span>
+      <span className="sr-only"> {tr('(opens in a new tab)')}</span>
     </a>
   )
 }
@@ -142,7 +143,7 @@ export function Badge({ tone = 'neutral', children, title, className }: { tone?:
       title={title}
       className={cx('inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-xs font-medium whitespace-nowrap', TONE[tone], className)}
     >
-      {children}
+      {typeof children === 'string' ? tr(children) : children}
     </span>
   )
 }
@@ -212,7 +213,7 @@ export function Latin({ children, author }: { children: ReactNode; author?: stri
 export function Formula({ value }: { value: string | null }) {
   if (!value) return <NotEstablished />
   return (
-    <span className="font-mono text-[0.92em] tracking-tight" aria-label={`Molecular formula ${value}`}>
+    <span className="font-mono text-[0.92em] tracking-tight" aria-label={tr('Molecular formula {0}', value)}>
       {formulaParts(value).map((p, i) => (p.sub ? <sub key={i}>{p.text}</sub> : <span key={i}>{p.text}</span>))}
     </span>
   )
@@ -226,7 +227,7 @@ export function Skeleton({ className }: { className?: string }) {
 
 export function SkeletonCards({ count = 6 }: { count?: number }) {
   return (
-    <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3" role="status" aria-label="Loading">
+    <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3" role="status" aria-label={tr('Loading')}>
       {Array.from({ length: count }, (_, i) => (
         <Card key={i}>
           <Skeleton className="mb-4 h-32 w-full" />
@@ -252,7 +253,7 @@ export function EmptyState({ title, children, action }: { title: string; childre
   )
 }
 
-export function ErrorState({ title = 'Something went wrong', message, onRetry }: { title?: string; message: string; onRetry?: () => void }) {
+export function ErrorState({ title = tr('Something went wrong'), message, onRetry }: { title?: string; message: string; onRetry?: () => void }) {
   return (
     <div role="alert" className="rounded-card border border-danger/25 bg-danger-tint px-5 py-4">
       <div className="flex items-start gap-3">
@@ -262,7 +263,7 @@ export function ErrorState({ title = 'Something went wrong', message, onRetry }:
           <p className="mt-0.5 text-sm text-ink">{message}</p>
           {onRetry && (
             <Button className="mt-3" onClick={onRetry}>
-              Try again
+              {tr('Try again')}
             </Button>
           )}
         </div>
@@ -385,7 +386,7 @@ export function SearchInput({
       {value && (
         <button
           type="button"
-          aria-label="Clear search"
+          aria-label={tr('Clear search')}
           onClick={() => onChange('')}
           className="absolute top-1/2 right-1.5 flex size-7 -translate-y-1/2 items-center justify-center rounded-md text-muted hover:bg-ivory-deep hover:text-forest"
         >
@@ -401,7 +402,7 @@ export function SelectFilter({
   value,
   onChange,
   options,
-  allLabel = 'All',
+  allLabel = tr('All'),
 }: {
   label: string
   value: string
@@ -419,7 +420,7 @@ export function SelectFilter({
         <option value="">{allLabel}</option>
         {options.map((o) => (
           <option key={o.value} value={o.value}>
-            {o.label}
+            {tr(o.label)}
           </option>
         ))}
       </select>
@@ -434,10 +435,10 @@ export function FilterBar({ children, activeCount, onReset }: { children: ReactN
       {activeCount > 0 && (
         <div className="flex items-center justify-between border-t border-line px-4 py-2 text-sm">
           <span className="text-subtle">
-            {activeCount} filter{activeCount === 1 ? '' : 's'} active
+            {trn('{0} filter{1} active', activeCount, activeCount === 1 ? '' : 's')}
           </span>
           <Button variant="ghost" className="min-h-8 px-2 py-1" onClick={onReset}>
-            <X aria-hidden className="size-4" /> Clear filters
+            <X aria-hidden className="size-4" /> {tr('Clear filters')}
           </Button>
         </div>
       )}
@@ -528,7 +529,7 @@ export function Modal({ title, onClose, children, wide }: { title: string; onClo
           <h2 id={titleId} className="text-lg font-semibold">
             {title}
           </h2>
-          <button type="button" aria-label="Close" onClick={onClose} className="flex size-9 items-center justify-center rounded-lg text-subtle hover:bg-ivory-deep hover:text-forest">
+          <button type="button" aria-label={tr('Close')} onClick={onClose} className="flex size-9 items-center justify-center rounded-lg text-subtle hover:bg-ivory-deep hover:text-forest">
             <X aria-hidden className="size-5" />
           </button>
         </div>
@@ -563,7 +564,7 @@ export function DefinitionList({ items }: { items: { term: string; value: ReactN
   )
 }
 
-export function Loading({ label = 'Loading' }: { label?: string }) {
+export function Loading({ label = tr('Loading') }: { label?: string }) {
   return (
     <div role="status" className="flex items-center gap-2 py-6 text-sm text-subtle">
       <span className="size-4 animate-spin rounded-full border-2 border-botanical/30 border-t-botanical" />

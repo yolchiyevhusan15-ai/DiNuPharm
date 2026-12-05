@@ -9,6 +9,7 @@ import { Cite } from './Cite'
 import { PlantPhoto } from './PlantPhoto'
 import { Badge, Card, EvidenceBadge, ExternalLink, Formula, Latin, NotEstablished, OriginBadge, Value, VerificationBadge } from './ui'
 import { EvidenceLadder } from './viz/EvidenceLadder'
+import { tr, trn } from '../lib/i18n'
 
 /* ------------------------------------------------------------- cards */
 
@@ -30,10 +31,10 @@ export function PlantCard({ plant, photo = true }: { plant: Plant; photo?: boole
           <OriginBadge status={plant.origin_status} />
         </div>
         <p className="mt-0.5 text-sm text-subtle">
-          {[plant.uz_name, plant.en_name].filter(Boolean).join(' · ') || 'Common name not recorded'}
+          {[plant.uz_name, plant.en_name].filter(Boolean).join(' · ') || tr('Common name not recorded')}
         </p>
         <p className="mt-2 text-xs text-muted">
-          {plant.family} · {compounds} compound{compounds === 1 ? '' : 's'} linked
+          {trn('{0} · {1} compound{2} linked', plant.family, compounds, compounds === 1 ? '' : 's')}
         </p>
         <div className="mt-auto pt-4">
           <EvidenceLadder maturity={m} compact />
@@ -58,21 +59,21 @@ export function CompoundCard({ compound }: { compound: Compound }) {
       </div>
       <p className="mt-1 text-sm text-ink">
         <Formula value={compound.formula} />
-        {compound.molecular_weight != null && <span className="ml-2 text-subtle tabular-nums">{compound.molecular_weight} g/mol</span>}
+        {compound.molecular_weight != null && <span className="ml-2 text-subtle tabular-nums">{trn('{0} g/mol', compound.molecular_weight)}</span>}
       </p>
       <p className="mt-2 line-clamp-2 text-xs text-muted">
         {plants.length ? (
           <>
-            Source plants: <i className="latin">{[...new Set(plants.map((p) => p.latin_name))].join(', ')}</i>
+            {tr('Source plants:')} <i className="latin">{[...new Set(plants.map((p) => p.latin_name))].join(', ')}</i>
           </>
         ) : (
-          'No source plant linked'
+          tr('No source plant linked')
         )}
       </p>
       <div className="mt-auto pt-4">
         <EvidenceLadder maturity={m} compact />
         <p className="mt-1 text-xs text-subtle">
-          ADME coverage: {m.admePhases.length ? m.admePhases.map((p) => PHASE_LABEL[p]).join(', ') : 'not yet established'}
+          {trn('ADME coverage: {0}', m.admePhases.length ? m.admePhases.map((p) => PHASE_LABEL[p]).join(', ') : tr('not yet established'))}
         </p>
       </div>
     </Link>
@@ -119,26 +120,26 @@ export function ClaimCard({ claim, showSubject = true }: { claim: Claim; showSub
       </div>
       <p className="mt-3 text-[0.95rem] leading-relaxed text-ink">{claim.statement}</p>
       <dl className="mt-3 grid gap-x-6 gap-y-2 text-sm sm:grid-cols-[8.5rem_1fr]">
-        <dt className="font-medium text-subtle">Mechanism</dt>
+        <dt className="font-medium text-subtle">{tr('Mechanism')}</dt>
         <dd>
           <Value>{claim.mechanism}</Value>
         </dd>
-        <dt className="font-medium text-subtle">Study design</dt>
+        <dt className="font-medium text-subtle">{tr('Study design')}</dt>
         <dd>
           <Value>{claim.study_design}</Value>
         </dd>
         {claim.limitations && (
           <>
-            <dt className="font-medium text-subtle">Limitations</dt>
+            <dt className="font-medium text-subtle">{tr('Limitations')}</dt>
             <dd>{claim.limitations}</dd>
           </>
         )}
       </dl>
       <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-line pt-3 text-xs text-subtle">
-        <span>Source</span>
+        <span>{tr('Source')}</span>
         <Cite id={claim.source_id} />
         <VerificationBadge status={claim.verification_status} />
-        <span>Reviewed {formatDate(claim.last_reviewed)}</span>
+        <span>{trn('Reviewed {0}', formatDate(claim.last_reviewed))}</span>
       </div>
     </Card>
   )
@@ -176,15 +177,15 @@ export function AdmeTable({ records, showCompound = true }: { records: AdmeRecor
       <table className="table-sci min-w-[56rem]">
         <thead>
           <tr>
-            {showCompound && <th scope="col">Compound</th>}
-            <th scope="col">Stage</th>
-            <th scope="col">Parameter</th>
-            <th scope="col">Value</th>
-            <th scope="col">Finding</th>
-            <th scope="col">Species · route</th>
-            <th scope="col">Dose · formulation</th>
-            <th scope="col">Data type</th>
-            <th scope="col">Source</th>
+            {showCompound && <th scope="col">{tr('Compound')}</th>}
+            <th scope="col">{tr('Stage')}</th>
+            <th scope="col">{tr('Parameter')}</th>
+            <th scope="col">{tr('Value')}</th>
+            <th scope="col">{tr('Finding')}</th>
+            <th scope="col">{tr('Species · route')}</th>
+            <th scope="col">{tr('Dose · formulation')}</th>
+            <th scope="col">{tr('Data type')}</th>
+            <th scope="col">{tr('Source')}</th>
           </tr>
         </thead>
         <tbody>
@@ -209,7 +210,7 @@ export function AdmeTable({ records, showCompound = true }: { records: AdmeRecor
               </td>
               <td>
                 <Badge tone={r.data_type === 'predicted' ? 'warn' : r.data_type === 'experimental' ? 'green' : 'neutral'}>
-                  {r.data_type === 'predicted' ? 'Predicted (in silico)' : r.data_type === 'experimental' ? 'Experimental' : 'Review summary'}
+                  {r.data_type === 'predicted' ? tr('Predicted (in silico)') : r.data_type === 'experimental' ? tr('Experimental') : tr('Review summary')}
                 </Badge>
               </td>
               <td>
@@ -228,7 +229,7 @@ export function AdmeTable({ records, showCompound = true }: { records: AdmeRecor
 
 /* ------------------------------------------------------ source links */
 
-const KIND_LABEL: Record<ReferenceLink['kind'], string> = { live: 'Live API', curated: 'Curated from source', link: 'External link' }
+const KIND_LABEL: Record<ReferenceLink['kind'], string> = { live: tr('Live API'), curated: tr('Curated from source'), link: tr('External link') }
 
 /** Attribution block shown in every plant and compound profile. */
 export function SourceLinks({ links }: { links: ReferenceLink[] }) {

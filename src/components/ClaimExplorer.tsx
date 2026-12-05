@@ -5,6 +5,7 @@ import { EVIDENCE_HELP, EVIDENCE_LABEL, EVIDENCE_ORDER, VERIFICATION_LABEL } fro
 import { EVIDENCE_LEVELS, VERIFICATION_STATUSES, type Claim, type EvidenceLevel } from '../lib/types'
 import { ClaimsByEvidence } from './records'
 import { Button, Card, EmptyState, ErrorState, FilterBar, SearchInput, SelectFilter, SkeletonCards, cx } from './ui'
+import { tr, trn } from '../lib/i18n'
 
 const KEYS = ['q', 'evidence', 'category', 'plant', 'compound', 'verification'] as const
 
@@ -69,13 +70,13 @@ export function ClaimExplorer({ claims, emptyNote }: { claims: Claim[]; emptyNot
   const results = evidence ? base.filter((c) => c.evidence_level === evidence) : base
   const levels: EvidenceLevel[] = [...EVIDENCE_ORDER, 'narrative_review']
 
-  if (error) return <ErrorState title="Findings could not be loaded" message={error} onRetry={() => void reload()} />
+  if (error) return <ErrorState title={tr('Findings could not be loaded')} message={error} onRetry={() => void reload()} />
 
   return (
     <>
       <Card className="mb-5">
-        <h2 className="text-base font-semibold">Evidence behind these records</h2>
-        <p className="mt-0.5 text-sm text-subtle">Number of curated findings in each evidence category. Select a row to filter.</p>
+        <h2 className="text-base font-semibold">{tr('Evidence behind these records')}</h2>
+        <p className="mt-0.5 text-sm text-subtle">{tr('Number of curated findings in each evidence category. Select a row to filter.')}</p>
         <ul className="mt-4 space-y-1.5">
           {levels.map((l) => (
             <li key={l}>
@@ -102,18 +103,18 @@ export function ClaimExplorer({ claims, emptyNote }: { claims: Claim[]; emptyNot
 
       <FilterBar activeCount={KEYS.filter((k) => get(k)).length} onReset={() => setParams({}, { replace: true })}>
         <div className="sm:col-span-2">
-          <span className="mb-1 block text-xs font-semibold text-subtle">Search</span>
-          <SearchInput value={q} onChange={(v) => set('q', v)} label="Search findings" placeholder="Effect, mechanism, plant or compound" />
+          <span className="mb-1 block text-xs font-semibold text-subtle">{tr('Search')}</span>
+          <SearchInput value={q} onChange={(v) => set('q', v)} label={tr('Search findings')} placeholder={tr('Effect, mechanism, plant or compound')} />
         </div>
-        <SelectFilter label="Category" value={category} onChange={(v) => set('category', v)} options={options.categories.map((c) => ({ value: c, label: c }))} allLabel="All categories" />
-        <SelectFilter label="Plant" value={plant} onChange={(v) => set('plant', v)} options={options.plants.map((p) => ({ value: p.id, label: p.latin_name }))} allLabel="Any plant" />
-        <SelectFilter label="Compound" value={compound} onChange={(v) => set('compound', v)} options={options.compounds.map((c) => ({ value: c.id, label: c.name }))} allLabel="Any compound" />
+        <SelectFilter label={tr('Category')} value={category} onChange={(v) => set('category', v)} options={options.categories.map((c) => ({ value: c, label: c }))} allLabel={tr('All categories')} />
+        <SelectFilter label={tr('Plant')} value={plant} onChange={(v) => set('plant', v)} options={options.plants.map((p) => ({ value: p.id, label: p.latin_name }))} allLabel={tr('Any plant')} />
+        <SelectFilter label={tr('Compound')} value={compound} onChange={(v) => set('compound', v)} options={options.compounds.map((c) => ({ value: c.id, label: c.name }))} allLabel={tr('Any compound')} />
         <SelectFilter
-          label="Verification"
+          label={tr('Verification')}
           value={verification}
           onChange={(v) => set('verification', v)}
           options={VERIFICATION_STATUSES.map((v) => ({ value: v, label: VERIFICATION_LABEL[v] }))}
-          allLabel="Any status"
+          allLabel={tr('Any status')}
         />
       </FilterBar>
 
@@ -121,11 +122,11 @@ export function ClaimExplorer({ claims, emptyNote }: { claims: Claim[]; emptyNot
         <SkeletonCards count={4} />
       ) : results.length === 0 ? (
         <EmptyState
-          title={claims.length === 0 ? 'Not yet established' : 'No finding matches these filters'}
+          title={claims.length === 0 ? tr('Not yet established') : tr('No finding matches these filters')}
           action={
             claims.length > 0 ? (
               <Button variant="primary" onClick={() => setParams({}, { replace: true })}>
-                Clear filters
+                {tr('Clear filters')}
               </Button>
             ) : undefined
           }
@@ -135,7 +136,7 @@ export function ClaimExplorer({ claims, emptyNote }: { claims: Claim[]; emptyNot
       ) : (
         <>
           <p className="mb-4 text-sm text-subtle" role="status">
-            {results.length} of {claims.length} findings
+            {trn('{0} of {1} findings', results.length, claims.length)}
           </p>
           <ClaimsByEvidence claims={results} />
         </>

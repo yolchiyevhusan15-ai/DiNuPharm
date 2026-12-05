@@ -8,6 +8,7 @@ import { searchTrials } from '../lib/external/trials'
 import { useAsync } from '../lib/hooks'
 import { formatDate } from '../lib/labels'
 import { Badge, Button, Card, EmptyState, ErrorState, ExternalLink, Skeleton } from './ui'
+import { tr, trn } from '../lib/i18n'
 
 /**
  * Wrapper for data read live from an external scientific API. Nothing is requested until the
@@ -42,28 +43,28 @@ export function LivePanel<T>({
         <div className="min-w-0">
           <h3 className="flex flex-wrap items-center gap-2 text-base font-semibold">
             {title}
-            <Badge tone="green">Live · {source}</Badge>
+            <Badge tone="green">{trn('Live · {0}', source)}</Badge>
           </h3>
           <p className="mt-1 max-w-3xl text-sm text-subtle">{description}</p>
         </div>
         {!requested && (
           <Button onClick={() => setRequested(true)}>
-            <CloudDownload aria-hidden className="size-4" /> Load from {source}
+            <CloudDownload aria-hidden className="size-4" /> {tr('Load from')} {source}
           </Button>
         )}
       </div>
       {requested && (
         <div className="mt-4" aria-live="polite">
           {state.status === 'loading' || state.status === 'idle' ? (
-            <div role="status" aria-label={`Loading from ${source}`} className="space-y-2">
+            <div role="status" aria-label={tr('Loading from {0}', source)} className="space-y-2">
               <Skeleton className="h-5 w-2/3" />
               <Skeleton className="h-5 w-1/2" />
               <Skeleton className="h-5 w-3/5" />
             </div>
           ) : state.status === 'error' ? (
-            <ErrorState title={`${source} could not be reached`} message={state.error} onRetry={state.retry} />
+            <ErrorState title={tr('{0} could not be reached', source)} message={state.error} onRetry={state.retry} />
           ) : isEmpty(state.data) ? (
-            <EmptyState title="No records returned">{emptyText}</EmptyState>
+            <EmptyState title={tr('No records returned')}>{emptyText}</EmptyState>
           ) : (
             children(state.data)
           )}
@@ -79,15 +80,15 @@ export function ArticleRow({ a }: { a: ExternalArticle }) {
       <p className="text-sm font-medium text-ink">{a.title}</p>
       <p className="mt-0.5 text-xs text-subtle">
         {a.authors.slice(0, 4).join(', ')}
-        {a.authors.length > 4 ? ', et al.' : ''}
+        {a.authors.length > 4 ? tr(', et al.') : ''}
         {a.journal ? ` · ${a.journal}` : ''}
         {a.year ? ` · ${a.year}` : ''}
         {a.type ? ` · ${a.type}` : ''}
       </p>
       <div className="mt-1.5 flex flex-wrap gap-x-3 gap-y-1 text-xs">
         <ExternalLink href={a.url}>{a.provider}</ExternalLink>
-        {a.doi && <ExternalLink href={`https://doi.org/${a.doi}`}>DOI {a.doi}</ExternalLink>}
-        {a.pmid && <ExternalLink href={`https://pubmed.ncbi.nlm.nih.gov/${a.pmid}/`}>PMID {a.pmid}</ExternalLink>}
+        {a.doi && <ExternalLink href={`https://doi.org/${a.doi}`}>{trn('DOI {0}', a.doi)}</ExternalLink>}
+        {a.pmid && <ExternalLink href={`https://pubmed.ncbi.nlm.nih.gov/${a.pmid}/`}>{trn('PMID {0}', a.pmid)}</ExternalLink>}
       </div>
     </li>
   )
@@ -96,24 +97,23 @@ export function ArticleRow({ a }: { a: ExternalArticle }) {
 export function LiteraturePanel({ query, subject }: { query: string; subject: string }) {
   return (
     <LivePanel
-      title="Latest indexed publications"
+      title={tr('Latest indexed publications')}
       source="Europe PMC"
       description={
         <>
-          Search results for {subject}, straight from the Europe PMC API. These are <strong>not curated</strong>: appearing here does not mean a paper
-          supports any claim.
+          {tr('Search results for')} {subject}{tr(', straight from the Europe PMC API. These are')} <strong>{tr('not curated')}</strong>{tr(': appearing here does not mean a paper supports any claim.')}
         </>
       }
       loader={() => searchEuropePmc(query, 8)}
       deps={[query]}
       isEmpty={(d) => d.articles.length === 0}
-      emptyText="Europe PMC returned no publications for this query."
+      emptyText={tr('Europe PMC returned no publications for this query.')}
     >
       {(d) => (
         <>
           <p className="mb-3 text-xs text-subtle">
-            {d.total.toLocaleString()} publications indexed; showing the first {d.articles.length}.{' '}
-            <ExternalLink href={`https://europepmc.org/search?query=${encodeURIComponent(query)}`}>See all on Europe PMC</ExternalLink>
+            {d.total.toLocaleString()} {tr('publications indexed; showing the first')} {d.articles.length}.{' '}
+            <ExternalLink href={`https://europepmc.org/search?query=${encodeURIComponent(query)}`}>{tr('See all on Europe PMC')}</ExternalLink>
           </p>
           <ul className="divide-y divide-line">
             {d.articles.map((a) => (
@@ -129,34 +129,33 @@ export function LiteraturePanel({ query, subject }: { query: string; subject: st
 export function TrialsPanel({ term, subject }: { term: string; subject: string }) {
   return (
     <LivePanel
-      title="Registered clinical studies"
+      title={tr('Registered clinical studies')}
       source="ClinicalTrials.gov"
       description={
         <>
-          Studies registered for {subject}. A registration describes a planned or running study. It is <strong>not a result</strong> and is never counted
-          as clinical evidence here.
+          {tr('Studies registered for')} {subject}{tr('. A registration describes a planned or running study. It is')} <strong>{tr('not a result')}</strong> {tr('and is never counted as clinical evidence here.')}
         </>
       }
       loader={() => searchTrials(term, 8)}
       deps={[term]}
       isEmpty={(d) => d.trials.length === 0}
-      emptyText="No registered study mentions this term."
+      emptyText={tr('No registered study mentions this term.')}
     >
       {(d) => (
         <>
           <p className="mb-3 text-xs text-subtle">
-            {d.total.toLocaleString()} registered; showing {d.trials.length}.
+            {trn('{0} registered; showing {1}.', d.total.toLocaleString(), d.trials.length)}
           </p>
           <div className="overflow-x-auto">
             <table className="table-sci min-w-[44rem]">
               <thead>
                 <tr>
-                  <th scope="col">Study</th>
-                  <th scope="col">Status</th>
-                  <th scope="col">Phase</th>
-                  <th scope="col">Participants</th>
-                  <th scope="col">Start</th>
-                  <th scope="col">Results posted</th>
+                  <th scope="col">{tr('Study')}</th>
+                  <th scope="col">{tr('Status')}</th>
+                  <th scope="col">{tr('Phase')}</th>
+                  <th scope="col">{tr('Participants')}</th>
+                  <th scope="col">{tr('Start')}</th>
+                  <th scope="col">{tr('Results posted')}</th>
                 </tr>
               </thead>
               <tbody>
@@ -167,11 +166,11 @@ export function TrialsPanel({ term, subject }: { term: string; subject: string }
                       <p className="text-sm">{t.title}</p>
                       {t.conditions.length > 0 && <p className="text-xs text-subtle">{t.conditions.slice(0, 3).join('; ')}</p>}
                     </td>
-                    <td>{t.status ?? 'Not stated'}</td>
-                    <td>{t.phases.length ? t.phases.join(', ') : 'Not applicable'}</td>
-                    <td className="tabular-nums">{t.enrollment ?? 'Not stated'}</td>
-                    <td>{t.startDate ? formatDate(t.startDate) : 'Not stated'}</td>
-                    <td>{t.hasResults ? 'Yes' : 'No'}</td>
+                    <td>{t.status ?? tr('Not stated')}</td>
+                    <td>{t.phases.length ? t.phases.join(', ') : tr('Not applicable')}</td>
+                    <td className="tabular-nums">{t.enrollment ?? tr('Not stated')}</td>
+                    <td>{t.startDate ? formatDate(t.startDate) : tr('Not stated')}</td>
+                    <td>{t.hasResults ? tr('Yes') : tr('No')}</td>
                   </tr>
                 ))}
               </tbody>
@@ -189,22 +188,21 @@ export function LotusCompoundsPanel({ latinName }: { latinName: string }) {
   const byCid = new Map(data.compounds.filter((c) => c.pubchem_cid).map((c) => [c.pubchem_cid as number, c]))
   return (
     <LivePanel
-      title="Natural products reported for this species"
+      title={tr('Natural products reported for this species')}
       source="LOTUS / Wikidata"
       description={
         <>
-          Structure–organism pairs from the LOTUS initiative (CC0), queried through Wikidata. They are reported occurrences from the literature, not
-          measurements on Uzbekistan material, and are <strong>not curated</strong> by DiNuPharm.
+          {tr('Structure–organism pairs from the LOTUS initiative (CC0), queried through Wikidata. They are reported occurrences from the literature, not measurements on Uzbekistan material, and are')} <strong>{tr('not curated')}</strong> {tr('by DiNuPharm.')}
         </>
       }
       loader={() => compoundsInTaxon(latinName)}
       deps={[latinName]}
       isEmpty={(d) => d.length === 0}
-      emptyText="LOTUS holds no compound linked to this taxon name."
+      emptyText={tr('LOTUS holds no compound linked to this taxon name.')}
     >
       {(rows) => (
         <>
-          <p className="mb-3 text-xs text-subtle">{rows.length} compounds returned (limit 60).</p>
+          <p className="mb-3 text-xs text-subtle">{trn('{0} compounds returned (limit 60).', rows.length)}</p>
           <ul className="grid gap-x-6 gap-y-2 sm:grid-cols-2 xl:grid-cols-3">
             {rows.map((r) => {
               const local = r.pubchemCid ? byCid.get(r.pubchemCid) : undefined
@@ -218,8 +216,8 @@ export function LotusCompoundsPanel({ latinName }: { latinName: string }) {
                     <span className="font-medium text-ink">{r.name}</span>
                   )}
                   <span className="ml-2 inline-flex flex-wrap gap-x-2 text-xs">
-                    {r.pubchemCid && <ExternalLink href={`https://pubchem.ncbi.nlm.nih.gov/compound/${r.pubchemCid}`}>CID {r.pubchemCid}</ExternalLink>}
-                    {r.referenceDoi && <ExternalLink href={`https://doi.org/${r.referenceDoi}`}>reference</ExternalLink>}
+                    {r.pubchemCid && <ExternalLink href={`https://pubchem.ncbi.nlm.nih.gov/compound/${r.pubchemCid}`}>{trn('CID {0}', r.pubchemCid)}</ExternalLink>}
+                    {r.referenceDoi && <ExternalLink href={`https://doi.org/${r.referenceDoi}`}>{tr('reference')}</ExternalLink>}
                   </span>
                 </li>
               )
@@ -236,22 +234,21 @@ export function LotusTaxaPanel({ cid, name }: { cid: number; name: string }) {
   const byName = new Map(data.plants.map((p) => [p.latin_name.toLowerCase(), p]))
   return (
     <LivePanel
-      title="Organisms in which this compound is reported"
+      title={tr('Organisms in which this compound is reported')}
       source="LOTUS / Wikidata"
       description={
         <>
-          Taxa linked to {name} in the LOTUS natural-products resource (CC0). Species already in DiNuPharm are linked. Presence in this list does not
-          show that the species grows in Uzbekistan.
+          {trn('Taxa linked to {0} in the LOTUS natural-products resource (CC0). Species already in DiNuPharm are linked. Presence in this list does not show that the species grows in Uzbekistan.', name)}
         </>
       }
       loader={() => taxaForCompound(cid)}
       deps={[cid]}
       isEmpty={(d) => d.length === 0}
-      emptyText="LOTUS holds no organism linked to this PubChem CID."
+      emptyText={tr('LOTUS holds no organism linked to this PubChem CID.')}
     >
       {(rows) => (
         <>
-          <p className="mb-3 text-xs text-subtle">{rows.length} taxa returned (limit 80).</p>
+          <p className="mb-3 text-xs text-subtle">{trn('{0} taxa returned (limit 80).', rows.length)}</p>
           <ul className="flex flex-wrap gap-2">
             {rows.map((r) => {
               const local = byName.get(r.name.toLowerCase())
@@ -259,7 +256,7 @@ export function LotusTaxaPanel({ cid, name }: { cid: number; name: string }) {
                 <li key={r.wikidataId}>
                   {local ? (
                     <Link to={`/plants/${local.id}`} className="inline-flex rounded-full border border-botanical/30 bg-botanical-tint px-2.5 py-1 text-xs font-semibold text-forest no-underline">
-                      <i className="latin">{r.name}</i>&nbsp;· in DiNuPharm
+                      <i className="latin">{r.name}</i>{tr(' · in DiNuPharm')}
                     </Link>
                   ) : (
                     <span className="inline-flex rounded-full border border-line bg-ivory px-2.5 py-1 text-xs text-ink">
