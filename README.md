@@ -162,6 +162,9 @@ The build output in `dist/` is a static single-page application and can be hoste
 static host (Netlify, Vercel, Cloudflare Pages, GitHub Pages, nginx).
 
 - Build command: `npm run build`. Publish directory: `dist`.
+- Netlify reads these settings from `netlify.toml`: link the repository to a Netlify project
+  (Project configuration → Build & deploy → Link repository) and every push to the
+  production branch is built and published.
 - Set the `VITE_…` variables in the host's build settings.
 - Serve `index.html` for unknown paths. `public/_redirects` does this on Netlify and
   Cloudflare Pages; other hosts need the equivalent rewrite rule.
