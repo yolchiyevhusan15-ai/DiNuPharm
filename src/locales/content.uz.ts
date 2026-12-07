@@ -598,4 +598,206 @@ export const CONTENT_UZ: Record<string, string> = {
     'Boshqaruv qismida DOI tekshiruvi va maʼlumotnomani avtomatik toʻldirish',
   'Listed for the arid regions of Uzbekistan in the cited checklist. Whether the species is native, cultivated or introduced there has not been checked yet.':
     'Keltirilgan roʻyxatda Oʻzbekistonning arid hududlari uchun koʻrsatilgan. Tur u yerda mahalliymi, ekiladimi yoki introduksiya qilinganmi — hali tekshirilmagan.',
+  'Artemisinin (qinghaosu), discovered by Youyou Tu and colleagues, is used for the treatment of malaria; the cited account calls it a medical advance that has saved millions of lives.':
+    'Yuyu Tu va hamkasblari kashf etgan artemizinin (singxaosu) bezgakni davolashda qoʻllaniladi; keltirilgan manbada u millionlab hayotni saqlab qolgan tibbiy yutuq deb atalgan.',
+  'Historical account of the discovery, written for the 2011 Lasker-DeBakey award':
+    'Kashfiyot tarixi bayoni; 2011-yilgi Lasker–DeBakey mukofoti munosabati bilan yozilgan',
+  'Not a clinical study. Trials of artemisinin-based treatments have not been curated yet.':
+    'Klinik tadqiqot emas. Artemizinin asosidagi davolash sinovlari hali kiritilmagan.',
+  'Qinghao (Artemisia annua) was chosen for study after a systematic search of the literature and recipes of traditional Chinese medicine.':
+    'Singxao (Artemisia annua) anʼanaviy xitoy tabobati adabiyoti va retseptlari tizimli koʻrib chiqilgandan keyin oʻrganish uchun tanlangan.',
+  'Historical account of the discovery of artemisinin':
+    'Artemizinin kashfiyoti tarixi bayoni',
+  'Documents use in Chinese medicine, not efficacy. No ethnobotanical record from Uzbekistan is held in DiNuPharm yet.':
+    'Xitoy tabobatida qoʻllanilishini koʻrsatadi, samaradorlikni emas. Oʻzbekistonga oid etnobotanik yozuv hali DiNuPharm’da yoʻq.',
+  'In the work that led to artemisinin, extracting qinghao at a lower temperature gave a much more active extract, and its antimalarial effect was confirmed in infected animals, among them monkeys infected with Plasmodium cynomolgi.':
+    'Artemizininga olib kelgan ishda singxaoni pastroq haroratda ekstraksiya qilish ancha faol ekstrakt bergan; uning bezgakka qarshi taʼsiri kasallantirilgan hayvonlarda, jumladan Plasmodium cynomolgi yuqtirilgan maymunlarda tasdiqlangan.',
+  'First-hand account of the extraction work and of the tests in infected animals':
+    'Ekstraksiya ishlari va kasallantirilgan hayvonlardagi sinovlar haqida muallifning oʻz bayoni',
+  'Entered from excerpts of the paper; doses and numbers of animals are not recorded here.':
+    'Maqoladan olingan parchalar asosida kiritilgan; dozalar va hayvonlar soni bu yerda yozilmagan.',
+  'Antimalarial':
+    'Bezgakka qarshi',
+  'A decoction of the herb and roots of Lagochilus inebrians is used as a styptic and for skin conditions and stomach pain, and as a tranquilliser; in Central Asia infusions of the dried leaves were drunk for their intoxicating and sedative effect.':
+    'Lagochilus inebrians oʻti va ildizining qaynatmasi qon toʻxtatuvchi vosita sifatida, teri kasalliklari va oshqozon ogʻrigʻida hamda tinchlantiruvchi sifatida ishlatiladi; Markaziy Osiyoda quritilgan barglarining damlamasi mast qiluvchi va tinchlantiruvchi taʼsiri uchun ichilgan.',
+  'Review of ethnobotany, phytochemistry and pharmacology of the genus':
+    'Turkumning etnobotanikasi, fitokimyosi va farmakologiyasi sharhi',
+  'The review reports that Lagochilus preparations were tested for hemostatic activity in animal experiments and names the diterpene lagochilin and its derivatives among the promising hemostatic agents.':
+    'Sharhda Lagochilus preparatlarining qon toʻxtatuvchi faolligi hayvonlardagi tajribalarda sinalgani aytilgan va diterpen lagoxilin hamda uning hosilalari istiqbolli qon toʻxtatuvchi vositalar qatorida koʻrsatilgan.',
+  'Secondary source. The species, doses and results of the experiments were not in the part of the review that was read. No human study is recorded.':
+    'Ikkilamchi manba. Tajribalardagi tur, dozalar va natijalar sharhning oʻqilgan qismida yoʻq edi. Odamlardagi tadqiqot qayd etilmagan.',
+  'Hemostatic':
+    'Qon toʻxtatuvchi',
+  'A meta-analysis of randomised double-blind controlled trials concluded that Urtica dioica root extract was more effective than placebo or controls for lower urinary tract symptoms of benign prostatic hyperplasia; for prostate volume the pooled standardised mean difference was -3.63 (95% CI -4.67 to -2.57).':
+    'Randomizatsiyalangan ikki tomonlama koʻr nazoratli sinovlar meta-tahlili xulosasiga koʻra, Urtica dioica ildizi ekstrakti prostata bezining xavfsiz giperplaziyasidagi pastki siydik yoʻllari simptomlarida platsebo yoki nazoratdan samaraliroq boʻlgan; prostata hajmi boʻyicha umumlashtirilgan standartlashtirilgan oʻrtacha farq −3,63 (95% II −4,67 dan −2,57 gacha).',
+  'Systematic review and meta-analysis of randomised double-blind controlled trials':
+    'Randomizatsiyalangan ikki tomonlama koʻr nazoratli sinovlarning tizimli sharhi va meta-tahlili',
+  'Entered from the abstract. The pooled effect on prostate volume is unusually large; the number, size and quality of the trials have not been checked against the full text.':
+    'Annotatsiya asosida kiritilgan. Prostata hajmiga umumlashtirilgan taʼsir gʻayrioddiy katta; sinovlar soni, hajmi va sifati toʻliq matn bilan solishtirilmagan.',
+  'Benign prostatic hyperplasia':
+    'Prostata bezining xavfsiz giperplaziyasi',
+  'A meta-analysis of three randomised placebo-controlled trials (287 patients) found that rosehip powder reduced pain in osteoarthritis, with an effect size of 0.37 (95% CI 0.13 to 0.60; p = 0.002).':
+    'Uchta randomizatsiyalangan platsebo-nazoratli sinovning (287 bemor) meta-tahlilida naʼmatak mevasi kukuni osteoartrozda ogʻriqni kamaytirgani aniqlangan; taʼsir kattaligi 0,37 (95% II 0,13 dan 0,60 gacha; p = 0,002).',
+  'Meta-analysis of randomised placebo-controlled trials':
+    'Randomizatsiyalangan platsebo-nazoratli sinovlar meta-tahlili',
+  'Three short trials of one preparation; the authors call for independent replication in a larger and longer trial.':
+    'Bitta preparatning uchta qisqa sinovi; mualliflar kattaroq va uzoqroq sinovda mustaqil takrorlashni soʻraydi.',
+  'Osteoarthritis pain':
+    'Osteoartroz ogʻrigʻi',
+  'A meta-analysis of eight randomised trials (ten comparisons) found that red clover isoflavone extract reduced hot flushes by 1.73 per day compared with placebo (95% CI -3.28 to -0.18; p = 0.0292).':
+    'Sakkizta randomizatsiyalangan sinovning (oʻnta taqqoslash) meta-tahlilida qizil sebarga izoflavonlari ekstrakti platseboga nisbatan issiq bosishlarni kuniga 1,73 taga kamaytirgani aniqlangan (95% II −3,28 dan −0,18 gacha; p = 0,0292).',
+  'Systematic review and meta-analysis of randomised controlled trials':
+    'Randomizatsiyalangan nazoratli sinovlarning tizimli sharhi va meta-tahlili',
+  'High heterogeneity between trials (I² = 87%); few and small trials. The authors say that further well-designed studies are needed to confirm the finding.':
+    'Sinovlar orasidagi farq katta (I² = 87%); sinovlar kam va kichik. Mualliflar natijani tasdiqlash uchun yaxshi rejalashtirilgan qoʻshimcha tadqiqotlar zarurligini aytadi.',
+  'Menopausal symptoms':
+    'Klimaks simptomlari',
+  'Is there a controlled human study of the hemostatic effect of Lagochilus inebrians or lagochilin?':
+    'Lagochilus inebrians yoki lagoxilinning qon toʻxtatuvchi taʼsiri boʻyicha odamlarda nazoratli tadqiqot bormi?',
+  'The cited review names lagochilin and its derivatives as promising hemostatic agents on the basis of animal experiments, and DiNuPharm holds no human study and no pharmacokinetic record for lagochilin.':
+    'Keltirilgan sharh hayvonlardagi tajribalar asosida lagoxilin va uning hosilalarini istiqbolli qon toʻxtatuvchi vositalar deb ataydi, DiNuPharm’da esa lagoxilin uchun odamdagi tadqiqot ham, farmakokinetik yozuv ham yoʻq.',
+  'The cited review lists the species for Uzbekistan, Kazakhstan, Tajikistan and Turkmenistan and says it is in the Red Book of Uzbekistan. It does not use the word native, and the POWO taxon page has not been read yet.':
+    'Keltirilgan sharh turni Oʻzbekiston, Qozogʻiston, Tojikiston va Turkmaniston uchun koʻrsatadi hamda u Oʻzbekiston Qizil kitobiga kiritilganini aytadi. Sharhda “mahalliy” soʻzi ishlatilmagan, POWO takson sahifasi esa hali oʻqilmagan.',
+  'Listed in the Red Book of Uzbekistan, according to the cited review':
+    'Keltirilgan sharhga koʻra, Oʻzbekiston Qizil kitobiga kiritilgan',
+  'Herb':
+    'Oʻti',
+  'Isolated from qinghao by a low-temperature extraction.':
+    'Singxaodan past haroratli ekstraksiya yoʻli bilan ajratib olingan.',
+  'The review cites 2.3% lagochilin for a sample from Samarkand province. The original measurement has not been read, so no concentration is stored.':
+    'Sharhda Samarqand viloyatidan olingan namuna uchun 2,3% lagoxilin keltirilgan. Asl oʻlchov oʻqilmagan, shuning uchun konsentratsiya saqlanmagan.',
+  'One of the two main isoflavone aglycones of red clover.':
+    'Qizil sebarganing ikki asosiy izoflavon aglikonidan biri.',
+  'Sesquiterpene lactone':
+    'Seskviterpen lakton',
+  'Isoflavone':
+    'Izoflavon',
+  'Glycyrrhetinic acid and 11β-hydroxysteroid dehydrogenase':
+    'Glitsirretin kislotasi va 11β-gidroksisteroid degidrogenaza',
+  '11β-hydroxysteroid dehydrogenase in the kidney':
+    'Buyrakdagi 11β-gidroksisteroid degidrogenaza',
+  'Observed in a clinical study in humans.':
+    'Odamlardagi klinik tadqiqotda kuzatilgan.',
+  'Inhibition':
+    'Ingibitsiya',
+  'Enzyme':
+    'Ferment',
+  'In the kidney the enzyme converts cortisol into an inactive form.':
+    'Buyrakda bu ferment kortizolni nofaol shaklga aylantiradi.',
+  'Glycyrrhetinic acid inhibits 11β-hydroxysteroid dehydrogenase.':
+    'Glitsirretin kislotasi 11β-gidroksisteroid degidrogenazani ingibirlaydi.',
+  'Receptor':
+    'Retseptor',
+  'Cortisol does not act on the mineralocorticoid receptor of the kidney.':
+    'Kortizol buyrakning mineralokortikoid retseptoriga taʼsir qilmaydi.',
+  'Cortisol is free to act on the renal mineralocorticoid receptors.':
+    'Kortizol buyrakdagi mineralokortikoid retseptorlariga bemalol taʼsir qiladi.',
+  'Kidney':
+    'Buyrak',
+  'Sodium and potassium are handled as usual.':
+    'Natriy va kaliy odatdagidek boshqariladi.',
+  'Sodium is retained and potassium is lost.':
+    'Natriy ushlanib qoladi, kaliy esa yoʻqotiladi.',
+  'Whole body':
+    'Butun organizm',
+  'Blood pressure is not changed by this pathway.':
+    'Qon bosimi bu yoʻl orqali oʻzgarmaydi.',
+  'Blood pressure rises: a state of mineralocorticoid excess.':
+    'Qon bosimi koʻtariladi: mineralokortikoidlar ortiqligi holati.',
+  'Harmine, harmaline and monoamine oxidase A':
+    'Garmin, garmalin va monoaminoksidaza A',
+  'Monoamine oxidase A (MAO-A)':
+    'Monoaminoksidaza A (MAO-A)',
+  'Observed in an enzyme assay with human MAO-A; not confirmed in the living body.':
+    'Odam MAO-A fermenti bilan oʻtkazilgan tahlilda kuzatilgan; tirik organizmda tasdiqlanmagan.',
+  'Monoamine oxidase A breaks down monoamine neurotransmitters.':
+    'Monoaminoksidaza A monoamin neyromediatorlarini parchalaydi.',
+  'Harmaline and harmine inhibit MAO-A reversibly.':
+    'Garmalin va garmin MAO-A ni qaytar tarzda ingibirlaydi.',
+  'Enzyme assay':
+    'Ferment tahlili',
+  'The enzyme works at its full rate.':
+    'Ferment toʻliq tezlikda ishlaydi.',
+  'Seed and root extracts of Peganum harmala inhibited human MAO-A in vitro.':
+    'Peganum harmala urugʻi va ildizi ekstraktlari in vitro sharoitda odam MAO-A fermentini ingibirlagan.',
+  'Not applicable.':
+    'Qoʻllanilmaydi.',
+  'What follows in the body is not recorded: no in-vivo or clinical confirmation is held in DiNuPharm.':
+    'Organizmda bundan keyin nima boʻlishi qayd etilmagan: DiNuPharm’da in vivo yoki klinik tasdiq yoʻq.',
+  'Hyperforin, the pregnane X receptor and CYP3A4':
+    'Giperforin, pregnan X retseptori va CYP3A4',
+  'Pregnane X receptor (PXR)':
+    'Pregnan X retseptori (PXR)',
+  'Mechanism shown in receptor assays and human liver cells; the fall in drug levels was measured in people.':
+    'Mexanizm retseptor tahlillarida va odam jigar hujayralarida koʻrsatilgan; dori darajasining pasayishi odamlarda oʻlchangan.',
+  'Activation':
+    'Faollashtirish',
+  'The pregnane X receptor is not activated.':
+    'Pregnan X retseptori faollashmagan.',
+  'Hyperforin binds the pregnane X receptor as a potent ligand.':
+    'Giperforin pregnan X retseptoriga kuchli ligand sifatida bogʻlanadi.',
+  'Gene expression':
+    'Gen ekspressiyasi',
+  'CYP3A4 is produced at its usual level.':
+    'CYP3A4 odatdagi darajada hosil boʻladi.',
+  'The activated receptor increases transcription of CYP3A4 and other drug-metabolising genes.':
+    'Faollashgan retseptor CYP3A4 va dorilarni metabolizmga uchratuvchi boshqa genlar transkripsiyasini oshiradi.',
+  'Drug levels':
+    'Dori darajasi',
+  'Medicines cleared by CYP3A4 keep their expected plasma concentrations.':
+    'CYP3A4 orqali chiqariladigan dorilar plazmada kutilgan konsentratsiyada saqlanadi.',
+  'In healthy volunteers St John\'s wort lowered the plasma concentrations of indinavir.':
+    'Sogʻlom koʻngillilarda dalachoy indinavirning plazmadagi konsentratsiyasini pasaytirgan.',
+  'Patients':
+    'Bemorlar',
+  'Immunosuppression with ciclosporin is maintained.':
+    'Siklosporin bilan immunosupressiya saqlanib turadi.',
+  'Ciclosporin concentrations fell after St John\'s wort was started, and heart transplant rejection was reported.':
+    'Dalachoy qabul qilina boshlagach siklosporin konsentratsiyasi pasaygan va koʻchirib oʻtkazilgan yurakning koʻchib tushishi qayd etilgan.',
+  'Galantamine and acetylcholinesterase':
+    'Galantamin va atsetilxolinesteraza',
+  'Acetylcholinesterase':
+    'Atsetilxolinesteraza',
+  'Enzyme inhibition was measured in humans.':
+    'Ferment ingibitsiyasi odamlarda oʻlchangan.',
+  'Acetylcholinesterase breaks down acetylcholine.':
+    'Atsetilxolinesteraza atsetilxolinni parchalaydi.',
+  'Galantamine inhibits acetylcholinesterase reversibly.':
+    'Galantamin atsetilxolinesterazani qaytar tarzda ingibirlaydi.',
+  'In people':
+    'Odamlarda',
+  'Cholinesterase activity is not reduced.':
+    'Xolinesteraza faolligi pasaymagan.',
+  'Cholinesterase inhibition followed the plasma concentration of galantamine.':
+    'Xolinesteraza ingibitsiyasi galantaminning plazmadagi konsentratsiyasiga mos kelgan.',
+  'Clinical finding':
+    'Klinik topilma',
+  'A Cochrane review found improved global and cognitive symptoms in mild to moderate Alzheimer\'s disease.':
+    'Cochrane sharhida yengil va oʻrta darajadagi Altsgeymer kasalligida umumiy va kognitiv simptomlar yaxshilangani aniqlangan.',
+  'Capparis spinosa and blood glucose':
+    'Capparis spinosa va qondagi glyukoza',
+  'Carbohydrate absorption and hepatic gluconeogenesis':
+    'Uglevodlar soʻrilishi va jigardagi glyukoneogenez',
+  'Suggested in a review; not demonstrated for a single compound or target.':
+    'Sharhda taklif etilgan; alohida modda yoki nishon uchun isbotlanmagan.',
+  'Small intestine':
+    'Ingichka ichak',
+  'Carbohydrates are absorbed from the small intestine.':
+    'Uglevodlar ingichka ichakdan soʻriladi.',
+  'Proposed: less carbohydrate is absorbed from the small intestine.':
+    'Taklif etilgan: ingichka ichakdan kamroq uglevod soʻriladi.',
+  'Liver':
+    'Jigar',
+  'The liver produces glucose by gluconeogenesis.':
+    'Jigar glyukoneogenez orqali glyukoza hosil qiladi.',
+  'Proposed: hepatic gluconeogenesis is inhibited.':
+    'Taklif etilgan: jigardagi glyukoneogenez ingibirlanadi.',
+  'Reported effect':
+    'Hisobot qilingan taʼsir',
+  'Several studies reported antihyperglycaemic and hypolipidaemic activity of the plant.':
+    'Bir necha tadqiqotda oʻsimlikning antigiperglikemik va gipolipidemik faolligi qayd etilgan.',
+  'Nuclear receptor':
+    'Yadro retseptori',
+  'Metabolic process':
+    'Metabolik jarayon',
 }

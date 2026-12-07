@@ -25,6 +25,7 @@ import {
 } from '../components/ui'
 import { AdmeFlow } from '../components/viz/AdmeFlow'
 import { EvidenceLadder } from '../components/viz/EvidenceLadder'
+import { mechanismsOfCompound } from '../data/mechanisms'
 import { useData } from '../lib/data'
 import { compoundLinks } from '../lib/external/links'
 import { compoundByCid, conformer3d, type PubChemCompound } from '../lib/external/pubchem'
@@ -117,6 +118,20 @@ export default function CompoundProfile() {
       </Card>
 
       <DrugOverview drug={view.drug} gaps={view.gaps} />
+
+      {mechanismsOfCompound(compound.id).map((m) => (
+        <Link
+          key={m.id}
+          to={`/mechanisms?m=${m.id}`}
+          className="flex flex-wrap items-center justify-between gap-3 rounded-card border border-line bg-white p-4 no-underline shadow-card transition hover:border-botanical/60"
+        >
+          <span className="min-w-0">
+            <span className="block text-xs font-semibold tracking-wide text-subtle uppercase">{tr('Mechanism of action')}</span>
+            <span className="block font-display font-semibold text-forest">{trd(m.title)}</span>
+          </span>
+          <span className="shrink-0 text-sm font-semibold text-botanical">{tr('Open in the Mechanism Explorer')}</span>
+        </Link>
+      ))}
 
       <div className="grid gap-6 xl:grid-cols-2">
         <Identity compound={compound} />

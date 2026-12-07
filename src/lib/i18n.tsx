@@ -26,6 +26,8 @@ function detect(): Lang {
   } catch {
     /* storage unavailable: fall through to the browser language */
   }
+  // The single-file preview build opens in Uzbek.
+  if (import.meta.env.VITE_PREVIEW) return 'uz'
   if (typeof navigator !== 'undefined' && /^uz\b/i.test(navigator.language ?? '')) return 'uz'
   return 'en'
 }

@@ -21,6 +21,8 @@ evidence category. Where nothing has been curated the interface says
 | Safety & Interactions | `/safety` | Adverse effects, toxicity, drug interactions |
 | GeoPhyto Map | `/map` | Curated GBIF occurrences on a Leaflet map, with live GBIF search |
 | Promising Directions | `/opportunities` | Knowledge map (what is on record and what is missing per compound), gaps computed from the data, AI suggestions labelled as hypotheses |
+| Mechanism Explorer | `/mechanisms` | Step-by-step view of each mechanism that a finding in the database states, with the comparison column labelled as textbook background |
+| Learning Centre | `/learn` | Quiz at four levels, flashcards, matching, sorting by evidence and a scored challenge; every question is generated from a record |
 | Research Library | `/library` | References with DOI, PMID, citation export (BibTeX, RIS), live Europe PMC and PubMed search |
 | Compound Comparison | `/compare` | Side-by-side comparison of up to four compounds |
 | Methodology | `/about` | Evidence rules and the source integration matrix |
@@ -29,11 +31,20 @@ evidence category. Where nothing has been curated the interface says
 
 ### 500+ species
 
-The catalog holds 532 species: 17 curated profiles and 515 species of a published checklist
+The catalog holds 532 species: 22 curated profiles and 510 species of a published checklist
 (Abduraimov et al. 2023, Table S1, CC BY 4.0), matched in the GBIF Backbone Taxonomy by
 `scripts/checklist`. A checklist record states only that the species is counted among the
 medicinal plants of the arid regions of Uzbekistan; uses, compounds and effects are added
 only by curation. See `docs/DATA_CURATION.md`, "The species checklist".
+
+### Importing plants from a file
+
+Curators can upload a CSV or JSON file under **Admin → Import a file**. Every row is checked
+(required fields, a reference for each stated fact, unknown references, duplicates and
+synonyms) and the rows that pass are saved as "in review". Nothing is published by an import
+and no existing record is replaced. Each import is logged and can be rolled back, which
+archives its records that are still waiting for review. The log is the table
+`import_batches` (migration `20261207000004`), or the browser in demo mode.
 
 ## Interface languages
 

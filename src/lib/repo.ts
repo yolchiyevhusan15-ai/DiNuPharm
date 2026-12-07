@@ -1,5 +1,6 @@
 import { seedDataset } from '../data/seed'
 import { isSupabaseConfigured, supabase } from './supabase'
+import type { ImportBatch } from './importer'
 import {
   TABLES,
   TABLE_NAMES,
@@ -33,6 +34,10 @@ export interface Repo {
   revisions(limit?: number): Promise<Revision[]>
   profiles(): Promise<Profile[]>
   setRole(profileId: string, role: Role, actor: Actor): Promise<void>
+  /** File imports, newest first. */
+  importBatches(): Promise<ImportBatch[]>
+  logImport(batch: Pick<ImportBatch, 'file_name' | 'table_name' | 'record_ids'>, actor: Actor): Promise<void>
+  markImportRolledBack(id: string): Promise<void>
 }
 
 const isCurator = (a: Actor) => a.role === 'curator' || a.role === 'admin'
@@ -41,6 +46,7 @@ const isCurator = (a: Actor) => a.role === 'curator' || a.role === 'admin'
 
 const LS_DATA = 'dinupharm.demo.overlay.v1'
 const LS_REV = 'dinupharm.demo.revisions.v1'
+const LS_IMPORTS = 'dinupharm.demo.imports.v1'
 
 type Overlay = Partial<Record<TableName, Record<string, AnyRecord>>>
 
@@ -125,6 +131,19 @@ const demoRepo: Repo = {
   async setRole() {
     throw new Error('Roles are fixed in demo mode. Connect Supabase to manage real accounts.')
   },
+  async importBatches() {
+    return readJson<ImportBatch[]>(LS_IMPORTS, [])
+  },
+  async logImport(batch, actor) {
+    const entry: ImportBatch = { ...batch, id: `import-${Date.now()}`, created_by_email: actor.email, created_at: new Date().toISOString(), rolled_back_at: null }
+    writeJson(LS_IMPORTS, [entry, ...readJson<ImportBatch[]>(LS_IMPORTS, [])].slice(0, 100))
+  },
+  async markImportRolledBack(id) {
+    writeJson(
+      LS_IMPORTS,
+      readJson<ImportBatch[]>(LS_IMPORTS, []).map((b) => (b.id === id ? { ...b, rolled_back_at: new Date().toISOString() } : b)),
+    )
+  },
 }
 
 export const DEMO_PROFILES: Profile[] = [
@@ -158,6 +177,7 @@ function logDemoRevision(
 export function resetDemoData() {
   localStorage.removeItem(LS_DATA)
   localStorage.removeItem(LS_REV)
+  localStorage.removeItem(LS_IMPORTS)
 }
 
 /* -------------------------------------------------------------- supabase */
@@ -214,6 +234,19 @@ const supabaseRepo: Repo = {
   async setRole(profileId, role) {
     const { error } = await supabase!.from('profiles').update({ role }).eq('id', profileId)
     if (error) fail('Could not change the role', error)
+  },
+  async importBatches() {
+    const { data, error } = await supabase!.from('import_batches').select('*').order('created_at', { ascending: false }).limit(100)
+    if (error) fail('Could not load the import history', error)
+    return (data ?? []) as ImportBatch[]
+  },
+  async logImport(batch, actor) {
+    const { error } = await supabase!.from('import_batches').insert({ ...batch, created_by_email: actor.email })
+    if (error) fail('The records were saved, but the import could not be logged', error)
+  },
+  async markImportRolledBack(id) {
+    const { error } = await supabase!.from('import_batches').update({ rolled_back_at: new Date().toISOString() }).eq('id', id)
+    if (error) fail('Could not mark the import as rolled back', error)
   },
 }
 

@@ -2,6 +2,7 @@ import {
   Activity,
   BookOpen,
   GitCompareArrows,
+  GraduationCap,
   Home,
   Leaf,
   Lightbulb,
@@ -9,6 +10,7 @@ import {
   Pill,
   ShieldAlert,
   Waypoints,
+  Workflow,
   type LucideIcon,
 } from 'lucide-react'
 import { tr } from '../../lib/i18n'
@@ -33,6 +35,8 @@ export const NAV: NavItem[] = [
   { to: '/compounds', label: tr('Medicines & Compounds'), short: tr('Medicines'), icon: Pill, description: tr('What each compound is used for'), group: 'main' },
   { to: '/adme', label: tr('Pharmacokinetics'), short: tr('Kinetics'), icon: Waypoints, description: tr('How the body absorbs, distributes and removes each compound'), group: 'main' },
   { to: '/opportunities', label: tr('Promising Directions'), short: tr('Future'), icon: Lightbulb, description: tr('What still has to be studied'), group: 'main' },
+  { to: '/mechanisms', label: tr('Mechanism Explorer'), short: tr('Mechanisms'), icon: Workflow, description: tr('How the compounds act, step by step'), group: 'more' },
+  { to: '/learn', label: tr('Learning Centre'), short: tr('Learn'), icon: GraduationCap, description: tr('Flashcards, quizzes and a knowledge challenge'), group: 'more' },
   { to: '/pharmacology', label: tr('Pharmacology'), short: tr('Pharmacology'), icon: Activity, description: tr('Findings by evidence category'), group: 'more' },
   { to: '/safety', label: tr('Safety & Interactions'), short: tr('Safety'), icon: ShieldAlert, description: tr('Toxicity, adverse effects, interactions'), group: 'more' },
   { to: '/map', label: tr('Map of Records'), short: tr('Map'), icon: MapIcon, description: tr('Where the plants were collected or observed'), group: 'more' },

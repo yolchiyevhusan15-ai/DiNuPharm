@@ -21,6 +21,7 @@ export interface DataIndex {
   plant: Map<string, Plant>
   compound: Map<string, Compound>
   source: Map<string, Source>
+  claim: Map<string, Claim>
   compoundsOfPlant: Map<string, PlantCompound[]>
   plantsOfCompound: Map<string, PlantCompound[]>
   claimsOfPlant: Map<string, Claim[]>
@@ -48,6 +49,7 @@ export function buildIndex(d: Dataset): DataIndex {
     source: new Map(d.sources.map((s) => [s.id, s])),
     compoundsOfPlant: group(d.plant_compounds, (l) => l.plant_id),
     plantsOfCompound: group(d.plant_compounds, (l) => l.compound_id),
+    claim: new Map(d.claims.map((c) => [c.id, c])),
     claimsOfPlant: group(d.claims, (c) => c.plant_id),
     claimsOfCompound: group(d.claims, (c) => c.compound_id),
     admeOfCompound: group(d.adme_records, (a) => a.compound_id),
