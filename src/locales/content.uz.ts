@@ -808,4 +808,168 @@ export const CONTENT_UZ: Record<string, string> = {
     'Roʻyxatda tur Oʻzbekiston uchun keltirilgan, lekin Vaskulyar oʻsimliklar jahon roʻyxati (WCVP, Kyu) Oʻzbekistonni uning areali ichida koʻrsatmaydi. Ikkalasini kurator solishtirishi kerak.',
   'The checklist records the species in Uzbekistan, but the World Checklist of Vascular Plants (Kew) marks it as absent there. A curator has to reconcile the two.':
     'Roʻyxatda tur Oʻzbekiston uchun keltirilgan, lekin Vaskulyar oʻsimliklar jahon roʻyxati (WCVP, Kyu) uni u yerda yoʻq deb belgilaydi. Ikkalasini kurator solishtirishi kerak.',
+  'Achillea nobilis and its subspecies have been used in several traditional medical systems across Eurasia.':
+    'Achillea nobilis va uning kenja turlari Yevrosiyodagi bir qancha anʼanaviy tibbiyot tizimlarida qoʻllanib kelingan.',
+  'Statement in a review':
+    'Sharhdagi bayonot',
+  'A review of 167 publications reports flavonoids, monoterpenes, sesquiterpenes and sesquiterpene lactones in Achillea nobilis, with antioxidant, antimicrobial, anti-inflammatory, antinociceptive, antispasmodic and anticonvulsant activities.':
+    '167 ta nashrni qamragan sharhda Achillea nobilis tarkibida flavonoidlar, monoterpenlar, seskviterpenlar va seskviterpen laktonlar borligi, antioksidant, antimikrob, yalligʻlanishga qarshi, ogʻriq qoldiruvchi, spazmolitik va tutqanoqqa qarshi faolliklari qayd etilgan.',
+  'Narrative review of published studies':
+    'Nashr etilgan tadqiqotlarning bayoniy sharhi',
+  'Entered from the abstract of the review. The review notes that most studies used the aerial parts and water extracts.':
+    'Sharh annotatsiyasidan kiritilgan. Sharhda koʻp tadqiqotlarda yer ustki qismlari va suvli ekstraktlar ishlatilgani qayd etilgan.',
+  'The rhizome (Rhizoma alismatis) is used in traditional Chinese medicine, mainly for disorders of water metabolism; Alisma plantago-aquatica is one of the two Alisma taxa used as this medicine.':
+    'Ildizpoyasi (Rhizoma alismatis) anʼanaviy Xitoy tibbiyotida asosan suv almashinuvi buzilishlarida qoʻllanadi; Alisma plantago-aquatica shu dori sifatida ishlatiladigan ikki Alisma taksonidan biri.',
+  'Documents use in Chinese medicine, not efficacy.':
+    'Xitoy tibbiyotida qoʻllanilishni koʻrsatadi, samaradorlikni emas.',
+  'A review reports diuretic, liver-protective, blood-pressure-lowering, blood-glucose-lowering, anticancer, anti-inflammatory and antioxidant activities for extracts and isolated compounds of the rhizome.':
+    'Sharhda ildizpoya ekstraktlari va undan ajratilgan birikmalar uchun siydik haydovchi, jigarni himoyalovchi, qon bosimini va qondagi glyukozani pasaytiruvchi, oʻsmaga qarshi, yalligʻlanishga qarshi va antioksidant faolliklar qayd etilgan.',
+  'Entered from the abstract of the review.':
+    'Sharh annotatsiyasidan kiritilgan.',
+  'The same review calls the toxicity of the rhizome a long-debated question and reports the general view that no obvious adverse reactions occur within the prescribed dosage range.':
+    'Oʻsha sharh ildizpoyaning zaharliligini uzoq bahsli masala deb ataydi va belgilangan doza oraligʻida yaqqol nojoʻya taʼsirlar kuzatilmaydi degan umumiy fikrni keltiradi.',
+  'A general view reported by a review, not a toxicity study.':
+    'Sharh keltirgan umumiy fikr, zaharlilik tadqiqoti emas.',
+  'In antioxidant tests reported in a review of Central Asian Artemisia species, extracts of Artemisia scoparia showed promising antioxidant potential.':
+    'Markaziy Osiyo Artemisia turlari sharhida keltirilgan antioksidant sinovlarda Artemisia scoparia ekstraktlari istiqbolli antioksidant salohiyat koʻrsatgan.',
+  'Antioxidant assays of plant extracts, reported within a review':
+    'Oʻsimlik ekstraktlarining antioksidant sinovlari, sharh ichida keltirilgan',
+  'Entered from the abstract of the review. The assay, extract and values are not recorded here.':
+    'Sharh annotatsiyasidan kiritilgan. Sinov, ekstrakt va qiymatlar bu yerda yozilmagan.',
+  'Asparagus has been used as a herbal medicine for centuries.':
+    'Sarsabil asrlar davomida dorivor oʻsimlik sifatida ishlatib kelingan.',
+  'Statement in a review of the chemistry of the crop':
+    'Ekin kimyosiga bagʻishlangan sharhdagi bayonot',
+  'A general statement; no specific use is named.':
+    'Umumiy bayonot; aniq qoʻllanish nomlanmagan.',
+  'In traditional Kazakh medicine, Atraphaxis species including Atraphaxis frutescens are used against inflammation and high blood pressure and for gastrointestinal and skin disorders.':
+    'Anʼanaviy qozoq tabobatida Atraphaxis turlari, jumladan Atraphaxis frutescens, yalligʻlanish va yuqori qon bosimiga qarshi, meʼda-ichak va teri kasalliklarida qoʻllanadi.',
+  'The review states the uses for four Atraphaxis species together. Their pharmacological activities are called potential in the abstract, not reported as results, so none is entered.':
+    'Sharh toʻrt Atraphaxis turi uchun qoʻllanishni birga keltiradi. Ularning farmakologik faolliklari annotatsiyada natija sifatida emas, ehtimoliy deb aytilgan, shuning uchun hech biri kiritilmagan.',
+  'In traditional Kazakh medicine, Atraphaxis species including Atraphaxis spinosa are used against inflammation and high blood pressure and for gastrointestinal and skin disorders.':
+    'Anʼanaviy qozoq tabobatida Atraphaxis turlari, jumladan Atraphaxis spinosa, yalligʻlanish va yuqori qon bosimiga qarshi, meʼda-ichak va teri kasalliklarida qoʻllanadi.',
+  'A comparative review reports antioxidant, antimicrobial, hepatoprotective, anti-inflammatory and cytotoxic activities for Cirsium arvense; the species contains phenolic acids, flavonoids, triterpenoids and phytosterols.':
+    'Qiyosiy sharhda Cirsium arvense uchun antioksidant, antimikrob, jigarni himoyalovchi, yalligʻlanishga qarshi va hujayraga zaharli faolliklar qayd etilgan; tur tarkibida fenol kislotalar, flavonoidlar, triterpenoidlar va fitosterollar bor.',
+  'Entered from the abstract of the review. The authors note limited standardisation and little preclinical and clinical validation.':
+    'Sharh annotatsiyasidan kiritilgan. Mualliflar standartlashtirish cheklanganini, klinikagacha va klinik tasdiq kamligini qayd etadi.',
+  'A comparative review reports antioxidant, antimicrobial, hepatoprotective, anti-inflammatory and cytotoxic activities for Cirsium vulgare; the species contains phenolic acids, flavonoids, triterpenoids and phytosterols.':
+    'Qiyosiy sharhda Cirsium vulgare uchun antioksidant, antimikrob, jigarni himoyalovchi, yalligʻlanishga qarshi va hujayraga zaharli faolliklar qayd etilgan; tur tarkibida fenol kislotalar, flavonoidlar, triterpenoidlar va fitosterollar bor.',
+  'Cressa cretica is used in folk medicine for diabetes, ulcers, asthma, worms, constipation, leprosy and urinary discharges and as a stomachic, tonic and aphrodisiac; in Bahrain it is used as an expectorant.':
+    'Cressa cretica xalq tabobatida qandli diabet, yara, astma, gijja, ich qotishi, moxov va siydik ajralishi buzilishlarida, shuningdek meʼdani quvvatlovchi, tetiklashtiruvchi va shahvatni kuchaytiruvchi vosita sifatida qoʻllanadi; Bahraynda balgʻam koʻchiruvchi sifatida ishlatiladi.',
+  'A review reports antibacterial, antifungal, antitussive and anti-inflammatory activities of Cressa cretica, and improved testicular function in rats.':
+    'Sharhda Cressa cretica uchun antibakterial, zamburugʻga qarshi, yoʻtalga qarshi va yalligʻlanishga qarshi faolliklar hamda kalamushlarda moyak faoliyatining yaxshilanishi qayd etilgan.',
+  'The seed of Descurainia sophia is traditionally prescribed for palpitation, varicose veins, varicocele, constipation, haemorrhoids, skin eruptions and impotence.':
+    'Descurainia sophia urugʻi anʼanaviy ravishda yurak urishi, varikoz kengaygan venalar, varikotsele, ich qotishi, bavosil, teri toshmalari va jinsiy zaiflikda buyuriladi.',
+  'A review found few experimental or clinical evaluations of the seed: only anti-inflammatory, analgesic, antipyretic, antioxidant and anthelmintic effects had been confirmed experimentally, and only two human trials (in bowel discomfort and in pregnant women) had been conducted.':
+    'Sharh urugʻning tajriba va klinik baholanishi kam ekanini aniqlagan: tajribada faqat yalligʻlanishga qarshi, ogʻriq qoldiruvchi, isitma tushiruvchi, antioksidant va gijjaga qarshi taʼsirlar tasdiqlangan, odamlarda esa atigi ikki sinov (ichak noqulayligida va homilador ayollarda) oʻtkazilgan.',
+  'Review of experimental and clinical studies':
+    'Tajriba va klinik tadqiqotlar sharhi',
+  'Entered from the abstract of the review. The two trials have not been curated.':
+    'Sharh annotatsiyasidan kiritilgan. Ikki sinov kuratsiya qilinmagan.',
+  'The fruits and flowers of Elaeagnus angustifolia are used traditionally for nausea, cough, asthma, fever, jaundice and diarrhoea.':
+    'Elaeagnus angustifolia mevasi va gullari anʼanaviy ravishda koʻngil aynishi, yoʻtal, astma, isitma, sariqlik va ich ketishida qoʻllanadi.',
+  'A review reports that fruit powder and extract of Elaeagnus angustifolia relieved pain in patients with rheumatoid arthritis and shortened wound-healing time, and summarises antioxidant, anti-inflammatory, antimicrobial and anticancer activities.':
+    'Sharhda Elaeagnus angustifolia mevasi kukuni va ekstrakti revmatoid artritli bemorlarda ogʻriqni kamaytirgani va yara bitish muddatini qisqartirgani keltirilgan, antioksidant, yalligʻlanishga qarshi, antimikrob va oʻsmaga qarshi faolliklar umumlashtirilgan.',
+  'Entered from the abstract of the review. The human studies behind these statements have not been curated; their design and size are not recorded.':
+    'Sharh annotatsiyasidan kiritilgan. Bu bayonotlar asosidagi odamlardagi tadqiqotlar kuratsiya qilinmagan; ularning dizayni va hajmi yozilmagan.',
+  'Galium verum is widely used in traditional medicine, where it is valued for diuretic, anti-inflammatory, antimicrobial and analgesic properties.':
+    'Galium verum anʼanaviy tibbiyotda keng qoʻllanadi, u yerda siydik haydovchi, yalligʻlanishga qarshi, antimikrob va ogʻriq qoldiruvchi xossalari uchun qadrlanadi.',
+  'A review reports antioxidant, antimicrobial, hepatoprotective and neuroprotective activities of Galium verum and cytotoxic effects on cancer cells.':
+    'Sharhda Galium verum uchun antioksidant, antimikrob, jigarni himoyalovchi va neyroprotektiv faolliklar hamda saraton hujayralariga zaharli taʼsir qayd etilgan.',
+  'Entered from the abstract of the review. The authors call for studies of its mechanisms and safety.':
+    'Sharh annotatsiyasidan kiritilgan. Mualliflar uning taʼsir mexanizmlari va xavfsizligini oʻrganishga chaqiradi.',
+  'The flowers of Helichrysum arenarium have a long tradition in European ethnomedicine as a cholagogue, choleretic, hepatoprotective and detoxifying remedy.':
+    'Helichrysum arenarium gullari Yevropa xalq tabobatida oʻt haydovchi, oʻt hosil boʻlishini kuchaytiruvchi, jigarni himoyalovchi va zaharsizlantiruvchi vosita sifatida uzoq anʼanaga ega.',
+  'A review attributes most of the reported activities of Helichrysum arenarium to its flavonoids, among them naringenin, and states that no clinical data exist on its extracts or preparations.':
+    'Sharh Helichrysum arenarium uchun qayd etilgan faolliklarning koʻpini uning flavonoidlari, jumladan naringenin bilan bogʻlaydi va uning ekstraktlari yoki preparatlari boʻyicha klinik maʼlumot yoʻqligini aytadi.',
+  'Entered from the abstract of the review. The review also notes that the species is endangered in several European countries.':
+    'Sharh annotatsiyasidan kiritilgan. Sharhda tur Yevropaning bir qancha mamlakatlarida yoʻqolib ketish xavfida ekani ham qayd etilgan.',
+  'The root of Isatis tinctoria has had a monograph in the European Pharmacopoeia since 2011, and the plant is known as a medicine in traditional Chinese medicine.':
+    'Isatis tinctoria ildizining 2011-yildan beri Yevropa farmakopeyasida monografiyasi bor, oʻsimlik anʼanaviy Xitoy tibbiyotida dori sifatida maʼlum.',
+  'Documents use and official status, not efficacy.':
+    'Qoʻllanilish va rasmiy maqomni koʻrsatadi, samaradorlikni emas.',
+  'Traditional and official use':
+    'Anʼanaviy va rasmiy qoʻllanish',
+  'In vitro and in vivo studies summarised by a review report anti-inflammatory, antitumour, antimicrobial, antiviral, analgesic and antioxidant activities of Isatis tinctoria, which contains alkaloids such as tryptanthrin and indirubin.':
+    'Sharhda umumlashtirilgan in vitro va in vivo tadqiqotlarda Isatis tinctoria uchun yalligʻlanishga qarshi, oʻsmaga qarshi, antimikrob, virusga qarshi, ogʻriq qoldiruvchi va antioksidant faolliklar qayd etilgan; uning tarkibida triptantrin va indirubin kabi alkaloidlar bor.',
+  'The fruits of Lycium ruthenicum are used in traditional Chinese medicine for heart disease, fatigue and inflammation.':
+    'Lycium ruthenicum mevalari anʼanaviy Xitoy tibbiyotida yurak kasalliklari, charchoq va yalligʻlanishda qoʻllanadi.',
+  'A review of the fruit reports antioxidant, anti-inflammatory, anti-radiation, immune-enhancing and antitumour effects, linked with its anthocyanins and polysaccharides.':
+    'Meva haqidagi sharhda uning antotsianlari va polisaxaridlari bilan bogʻliq antioksidant, yalligʻlanishga qarshi, nurlanishga qarshi, immunitetni kuchaytiruvchi va oʻsmaga qarshi taʼsirlar qayd etilgan.',
+  'The herb of Lythrum salicaria has been used against diarrhoea since ancient times.':
+    'Lythrum salicaria oʻti qadimdan ich ketishiga qarshi ishlatib kelingan.',
+  'Statement in the introduction of an experimental study':
+    'Tajriba tadqiqoti kirish qismidagi bayonot',
+  'The herb extract inhibited the growth of enteropathogenic Escherichia coli and its adhesion to intestinal epithelial cells, and its C-glycosylic ellagitannins (castalagin, vescalagin, salicarinins A and B) stimulated monolayer formation of IPEC-J2 cells.':
+    'Oʻt ekstrakti enteropatogen Escherichia coli oʻsishini va uning ichak epiteliy hujayralariga yopishishini toʻxtatgan, C-glikozil ellagitanninlari (kastalagin, veskalagin, salikarinin A va B) esa IPEC-J2 hujayralarida bir qatlam hosil boʻlishini ragʻbatlantirgan.',
+  'In vitro study in IPEC-J2 intestinal cells, with an ex vivo test in piglet colon samples':
+    'IPEC-J2 ichak hujayralarida in vitro tadqiqot, choʻchqa bolalari yoʻgʻon ichagi namunalarida ex vivo sinov bilan',
+  'Entered from the abstract. Cell and tissue models only; no study in people.':
+    'Annotatsiyadan kiritilgan. Faqat hujayra va toʻqima modellari; odamlarda tadqiqot yoʻq.',
+  'Antidiarrhoeal':
+    'Ich ketishiga qarshi',
+  'A review describes antimicrobial, hepatoprotective, anti-inflammatory and antioxidant properties of common mallow.':
+    'Sharhda oddiy gulxayri uchun antimikrob, jigarni himoyalovchi, yalligʻlanishga qarshi va antioksidant xossalar tasvirlangan.',
+  'Entered from the abstract of the review. The abstract does not say which studies or models these rest on.':
+    'Sharh annotatsiyasidan kiritilgan. Annotatsiyada bular qaysi tadqiqot yoki modellarga asoslangani aytilmagan.',
+  'A mini-review of mulberry fruit reports antioxidant, cholesterol-lowering, anti-obesity and hepatoprotective effects associated with its anthocyanins, alkaloids and flavonoids, and notes that human intervention studies are limited.':
+    'Tut mevasi haqidagi qisqa sharhda uning antotsianlari, alkaloidlari va flavonoidlari bilan bogʻliq antioksidant, xolesterinni pasaytiruvchi, semirishga qarshi va jigarni himoyalovchi taʼsirlar qayd etilgan, odamlarda oʻtkazilgan aralashuv tadqiqotlari kamligi aytilgan.',
+  'A review reports antinociceptive, anti-inflammatory, antimicrobial, anti-melanogenic, antidiabetic, anti-obesity, anti-hyperlipidaemic and anticancer activities of extracts, fractions and isolated constituents of Morus nigra.':
+    'Sharhda Morus nigra ekstraktlari, fraksiyalari va ajratilgan tarkibiy qismlari uchun ogʻriq qoldiruvchi, yalligʻlanishga qarshi, antimikrob, melanin hosil boʻlishiga qarshi, diabetga qarshi, semirishga qarshi, giperlipidemiyaga qarshi va oʻsmaga qarshi faolliklar qayd etilgan.',
+  'A review reports antioxidant activity, antihypertensive effects through inhibition of angiotensin-converting enzyme and activation of the nitric oxide pathway, and antimicrobial activity against food-borne pathogens; it names clovin and nitraramine among the constituents.':
+    'Sharhda antioksidant faollik, angiotenzin aylantiruvchi fermentni ingibirlash va azot oksidi yoʻlini faollashtirish orqali qon bosimini pasaytiruvchi taʼsir hamda oziq-ovqat orqali yuqadigan patogenlarga qarshi antimikrob faollik qayd etilgan; tarkibiy qismlar orasida klovin va nitraramin nomlangan.',
+  'Entered from the abstract of the review. Preclinical findings; the authors note that they have not yet been tested in people.':
+    'Sharh annotatsiyasidan kiritilgan. Klinikagacha natijalar; mualliflar ular hali odamlarda sinab koʻrilmaganini qayd etadi.',
+  'Onopordum acanthium is used in traditional medicine as an anti-inflammatory, antitumour and cardiotonic agent.':
+    'Onopordum acanthium anʼanaviy tibbiyotda yalligʻlanishga qarshi, oʻsmaga qarshi va yurakni quvvatlovchi vosita sifatida qoʻllanadi.',
+  'A review states that anti-inflammatory, antiproliferative and cardiotonic properties of Onopordum acanthium have been confirmed in in silico, in vitro and in vivo experiments with extracts and individual compounds.':
+    'Sharhda Onopordum acanthium ning yalligʻlanishga qarshi, hujayra koʻpayishiga qarshi va yurakni quvvatlovchi xossalari ekstraktlar va alohida birikmalar bilan oʻtkazilgan in silico, in vitro va in vivo tajribalarda tasdiqlangani aytilgan.',
+  'A review reports antioxidant, antibacterial, antifungal, anthelmintic, cytotoxic, anti-inflammatory, antinociceptive, oestrogenic, antifertility and neuroprotective activities of extracts of Persicaria hydropiper.':
+    'Sharhda Persicaria hydropiper ekstraktlari uchun antioksidant, antibakterial, zamburugʻga qarshi, gijjaga qarshi, hujayraga zaharli, yalligʻlanishga qarshi, ogʻriq qoldiruvchi, estrogen, homiladorlikka qarshi va neyroprotektiv faolliklar qayd etilgan.',
+  'The same review reports that mutagenicity and acute and subchronic toxicity of Persicaria hydropiper have been described.':
+    'Oʻsha sharhda Persicaria hydropiper ning mutagenligi hamda oʻtkir va subxronik zaharliligi tasvirlangani qayd etilgan.',
+  'Entered from the abstract of the review. Doses and models are not given there.':
+    'Sharh annotatsiyasidan kiritilgan. U yerda dozalar va modellar keltirilmagan.',
+  'Portulaca oleracea is eaten as a potherb and used as a folk medicine in many countries.':
+    'Portulaca oleracea koʻp mamlakatlarda koʻkat sifatida isteʼmol qilinadi va xalq tabobatida qoʻllanadi.',
+  'A review reports neuroprotective, antimicrobial, antidiabetic, antioxidant, anti-inflammatory, antiulcerogenic and anticancer activities of Portulaca oleracea, and notes that few of its molecular mechanisms are known.':
+    'Sharhda Portulaca oleracea uchun neyroprotektiv, antimikrob, diabetga qarshi, antioksidant, yalligʻlanishga qarshi, yaraga qarshi va oʻsmaga qarshi faolliklar qayd etilgan, uning molekulyar mexanizmlari kam maʼlumligi aytilgan.',
+  'In rats, fruit extract of Prosopis farcta given for seven days at 300 to 500 mg/kg protected the stomach against indomethacin-induced ulcers; the authors single out 400 mg/kg.':
+    'Kalamushlarda Prosopis farcta meva ekstrakti yetti kun davomida 300–500 mg/kg dozada berilganda meʼdani indometatsin keltirib chiqargan yaradan himoyalagan; mualliflar 400 mg/kg dozani alohida ajratadi.',
+  'Controlled study in 36 male Wistar rats in six groups, with ranitidine as the reference drug':
+    'Olti guruhdagi 36 ta erkak Wistar kalamushida nazoratli tadqiqot, taqqoslash dori sifatida ranitidin bilan',
+  'Entered from the abstract. Animal study; the p value is cut off in the abstract.':
+    'Annotatsiyadan kiritilgan. Hayvonlardagi tadqiqot; annotatsiyada p qiymati kesilib qolgan.',
+  'Antiulcer':
+    'Yaraga qarshi',
+  'No signs of toxicity were seen in rats given the fruit extract at doses up to 5 g/kg body weight.':
+    'Meva ekstrakti tana vaznining har kilogrammiga 5 g gacha dozada berilgan kalamushlarda zaharlilik belgilari kuzatilmagan.',
+  'Acute toxicity observation in rats':
+    'Kalamushlarda oʻtkir zaharlilikni kuzatish',
+  'Animal data only; an absence of signs at these doses does not establish safety in people.':
+    'Faqat hayvonlardagi maʼlumot; bu dozalarda belgilar yoʻqligi odamlar uchun xavfsizlikni tasdiqlamaydi.',
+  'Rheum turkestanicum is believed in traditional medicine to help in diabetes, hypertension, jaundice and cancer.':
+    'Anʼanaviy tibbiyotda Rheum turkestanicum qandli diabet, gipertoniya, sariqlik va saratonda yordam beradi deb hisoblanadi.',
+  'A review of experimental studies reports antidiabetic, anticancer, nephroprotective, cardioprotective and hepatoprotective properties of Rheum turkestanicum, attributed to flavonoids (epicatechin, quercetin) and anthraquinones (chrysophanol, physcion, emodin).':
+    'Tajriba tadqiqotlari sharhida Rheum turkestanicum uchun diabetga qarshi, oʻsmaga qarshi, buyrakni, yurakni va jigarni himoyalovchi xossalar qayd etilgan va ular flavonoidlar (epikatexin, kversetin) va antraxinonlar (xrizofanol, fistsion, emodin) bilan bogʻlangan.',
+  'Entered from the abstract of the review. The authors state that therapeutic use and safety still need clinical studies.':
+    'Sharh annotatsiyasidan kiritilgan. Mualliflar davolashda qoʻllash va xavfsizlik hali klinik tadqiqotlarni talab qilishini aytadi.',
+  'A review of Rubia species reports that their anthraquinones, especially alizarin and purpurin, have anti-inflammatory, antioxidant, anticancer, hemostatic and antibacterial effects.':
+    'Rubia turlari haqidagi sharhda ularning antraxinonlari, ayniqsa alizarin va purpurin, yalligʻlanishga qarshi, antioksidant, oʻsmaga qarshi, qon toʻxtatuvchi va antibakterial taʼsirga ega ekani aytilgan.',
+  'Entered from the abstract of the review. A statement about the genus; the review is about producing anthraquinones in cell cultures.':
+    'Sharh annotatsiyasidan kiritilgan. Turkum haqidagi bayonot; sharh hujayra kulturalarida antraxinon olishga bagʻishlangan.',
+  'A review reports anti-obesity, antifungal, antibacterial, antioxidant, antiproliferative, anti-inflammatory, analgesic, antidiabetic and anxiolytic activities of Stellaria media.':
+    'Sharhda Stellaria media uchun semirishga qarshi, zamburugʻga qarshi, antibakterial, antioksidant, hujayra koʻpayishiga qarshi, yalligʻlanishga qarshi, ogʻriq qoldiruvchi, diabetga qarshi va xavotirga qarshi faolliklar qayd etilgan.',
+  'Entered from the abstract of the review. The authors state that its constituents and potential are not well appraised and call for toxicity studies.':
+    'Sharh annotatsiyasidan kiritilgan. Mualliflar uning tarkibi va salohiyati yetarli baholanmaganini aytadi va zaharlilik tadqiqotlariga chaqiradi.',
+  'Xanthium strumarium, known in traditional Chinese medicine as Cang-Er-Zi, is used for rhinitis, sinusitis, headache, gastric ulcer, urticaria, rheumatism, infections and arthritis.':
+    'Anʼanaviy Xitoy tibbiyotida Cang-Er-Zi deb ataladigan Xanthium strumarium rinit, sinusit, bosh ogʻrigʻi, meʼda yarasi, eshakemi, revmatizm, infeksiyalar va artritda qoʻllanadi.',
+  'A review reports more than 170 constituents of Xanthium strumarium and anti-allergic-rhinitis, antitumour, anti-inflammatory, analgesic, antiparasitic, antioxidant, antibacterial, antifungal, antidiabetic, antilipidaemic and antiviral effects.':
+    'Sharhda Xanthium strumarium ning 170 dan ortiq tarkibiy qismi hamda allergik rinitga qarshi, oʻsmaga qarshi, yalligʻlanishga qarshi, ogʻriq qoldiruvchi, parazitlarga qarshi, antioksidant, antibakterial, zamburugʻga qarshi, diabetga qarshi, lipidlarni pasaytiruvchi va virusga qarshi taʼsirlari qayd etilgan.',
+  'Entered from the abstract of the review. The review also covers toxicology; that part has not been read.':
+    'Sharh annotatsiyasidan kiritilgan. Sharh toksikologiyani ham qamraydi; bu qismi oʻqilmagan.',
+  'In herbal medicine the fruit of Ziziphus jujuba is used to calm the mind and improve sleep.':
+    'Oʻsimlik tabobatida Ziziphus jujuba mevasi asabni tinchlantirish va uyquni yaxshilash uchun qoʻllanadi.',
+  'A review of the fruit reports neuroprotective activities in experimental studies, linked with flavonoids, cAMP and jujubosides.':
+    'Meva haqidagi sharhda tajriba tadqiqotlarida flavonoidlar, cAMP va jujubozidlar bilan bogʻliq neyroprotektiv faolliklar qayd etilgan.',
 }

@@ -50,7 +50,8 @@ describe('species checklist', () => {
         expect(p.origin_source_id).toBe(WCVP_SOURCE_ID)
       }
       // a common name is filled only from a named database, and never repeats the Latin name
-      for (const l of ['uz', 'ru', 'en'] as const) {
+      expect(p.en_name).toBeNull()
+      for (const l of ['uz', 'ru'] as const) {
         const name = p[`${l}_name`]
         if (name) {
           expect(p.db?.names[l]?.name).toBe(name)

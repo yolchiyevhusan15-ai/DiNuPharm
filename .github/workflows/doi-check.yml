@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     branches: ['claude/checklist-import']
-    paths: ['scripts/checklist/dois.txt', 'scripts/checklist/check_dois.py']
+    paths: ['src/data/seed/sources.ts', 'scripts/checklist/check_dois.py']
 
 permissions:
   contents: write

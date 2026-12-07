@@ -1,11 +1,12 @@
-"""Looks up every DOI in scripts/checklist/dois.txt in the Crossref REST API and writes
+"""Looks up every DOI cited in src/data/seed/sources.ts in the Crossref REST API and writes
 out/doi-check.json with the registered title, journal, year and any update notices
 (corrections, retractions), so that each citation can be compared with its record."""
-import json, os, time, urllib.parse, urllib.request
+import json, os, re, time, urllib.parse, urllib.request
 
 UA = 'DiNuPharm-curation/0.1 (https://github.com/yolchiyevhusan15-ai/DiNuPharm)'
 out = {}
-for doi in [l.strip() for l in open('scripts/checklist/dois.txt', encoding='utf-8') if l.strip()]:
+DOIS = sorted(set(re.findall(r"doi: '([^']+)'", open('src/data/seed/sources.ts', encoding='utf-8').read())))
+for doi in DOIS:
     url = 'https://api.crossref.org/works/' + urllib.parse.quote(doi)
     for attempt in range(4):
         try:

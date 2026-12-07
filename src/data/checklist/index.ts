@@ -161,7 +161,7 @@ export function mergeChecklist(curated: Plant[]): Plant[] {
           : {}),
       uz_name: db?.names.uz?.name ?? null,
       ru_name: db?.names.ru?.name ?? null,
-      en_name: db?.names.en?.name ?? null,
+      // English names are shown only in the database panel: too few were checked to use them as the record's name.
       db,
       author: t.author,
       family: t.family ?? i.family_printed ?? 'Not recorded',
