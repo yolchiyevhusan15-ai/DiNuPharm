@@ -197,7 +197,8 @@ export function checkPlantRows(rows: RawRow[], data: Pick<Dataset, 'plants' | 's
       errors.push(`Its synonym ${clash.latin_name} is already a species in the database.`)
       return fail('duplicate')
     }
-    const viaSynonym = listedSynonym.get(key)
+    // A subspecies printed in the checklist shares its first two words with a species; the species itself is not a synonym.
+    const viaSynonym = listed.has(key) ? undefined : listedSynonym.get(key)
     if (viaSynonym) {
       errors.push(`The checklist records this name as a synonym of ${viaSynonym.latin_name}. Import the accepted name.`)
       return fail('duplicate')
