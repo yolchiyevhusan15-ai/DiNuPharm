@@ -91,9 +91,13 @@ def epmc_count(query):
 
 
 def epmc(name):
+    """Three Europe PMC calls: all papers (with the most-cited one), papers that also name
+    Uzbekistan, and the most-cited open-access review (with its abstract, for curators)."""
     q = f'TITLE_ABS:"{name}"'
-    top = get(f'{EPMC}?{urllib.parse.urlencode({"query": q + " AND PUB_TYPE:review sort_cited:y", "format": "json", "pageSize": 1, "resultType": "lite"})}')
-    oa = get(f'{EPMC}?{urllib.parse.urlencode({"query": q + " AND PUB_TYPE:review AND OPEN_ACCESS:y sort_cited:y", "format": "json", "pageSize": 1, "resultType": "core"})}')
+    search = lambda query, rt: get(f'{EPMC}?{urllib.parse.urlencode({"query": query, "format": "json", "pageSize": 1, "resultType": rt})}')
+    top = search(q + ' sort_cited:y', 'lite')
+    uz = search(f'{q} AND (Uzbekistan OR Uzbek)', 'idlist')
+    oa = search(q + ' AND PUB_TYPE:review AND OPEN_ACCESS:y sort_cited:y', 'core')
     pick = lambda r: r and {
         'pmid': r.get('pmid'),
         'pmcid': r.get('pmcid'),
@@ -103,17 +107,17 @@ def epmc(name):
         'journal': r.get('journalTitle') or (r.get('journalInfo') or {}).get('journal', {}).get('title'),
         'year': r.get('pubYear'),
         'cited': r.get('citedByCount'),
+        'type': r.get('pubType'),
         'license': r.get('license'),
     }
     t = (top.get('resultList', {}).get('result') or [None])[0]
     o = (oa.get('resultList', {}).get('result') or [None])[0]
     return (
         {
-            'total': epmc_count(q),
-            'uzbekistan': epmc_count(f'{q} AND (Uzbekistan OR Uzbek)'),
-            'reviews': top.get('hitCount'),
-            'trials': epmc_count(f'{q} AND (PUB_TYPE:"clinical trial" OR PUB_TYPE:"randomized controlled trial")'),
-            'top_review': pick(t),
+            'total': top.get('hitCount'),
+            'uzbekistan': uz.get('hitCount'),
+            'oa_reviews': oa.get('hitCount'),
+            'most_cited': pick(t),
             'oa_review': pick(o),
         },
         (o or {}).get('abstractText'),
@@ -173,13 +177,16 @@ def wikidata(keys):
 
 
 def main():
+    args = sys.argv[1:]
+    part, parts = 0, 1
+    if args[:1] == ['--part']:
+        part, parts, args = int(args[1]), int(args[3]), args[4:]
     src = 'out/checklist.json' if os.path.exists('out/checklist.json') else 'src/data/checklist/abduraimov-2023.json'
     taxa = json.load(open(src, encoding='utf-8'))['taxa']
-    only = sys.argv[1:] and set(sys.argv[1:])
-    if only:
-        taxa = [t for t in taxa if t['name'] in only]
-    print('species', len(taxa), 'from', src, flush=True)
-    keys = [t['key'] for t in taxa]
+    if args:
+        taxa = [t for t in taxa if t['name'] in set(args)]
+    taxa = [t for i, t in enumerate(taxa) if i % parts == part]
+    print('species', len(taxa), 'part', part, 'of', parts, 'from', src, flush=True)
 
     def one(t):
         e, abstract = epmc(t['name'])
@@ -187,36 +194,54 @@ def main():
 
     entries, abstracts = {}, {}
     done = 0
-    with ThreadPoolExecutor(4) as pool:
+    with ThreadPoolExecutor(3) as pool:
         for key, entry, abstract in pool.map(one, taxa):
             entries[str(key)] = entry
             if abstract:
                 abstracts[str(key)] = abstract
             done += 1
-            if done % 50 == 0:
+            if done % 25 == 0:
                 print('done', done, flush=True)
-    wd = wikidata(keys)
+    wd = wikidata([t['key'] for t in taxa])
     for k, e in entries.items():
         e['wikidata'] = wd.get(k)
 
     os.makedirs('out', exist_ok=True)
-    built = datetime.date.today().isoformat()
-    json.dump({'built': built, 'sources': {
-        'wcvp': 'World Checklist of Vascular Plants, via the GBIF species API (distributions)',
-        'wikidata': 'Wikidata SPARQL endpoint: common names (P1843, labels) and LOTUS occurrences (P703)',
-        'epmc': 'Europe PMC REST API, TITLE_ABS search on the accepted name',
-        'ctgov': 'ClinicalTrials.gov API v2, intervention search on the accepted name',
-    }, 'species': entries}, open('out/enrichment.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
-    json.dump(abstracts, open('out/abstracts.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    json.dump({'built': datetime.date.today().isoformat(), 'species': entries}, open(f'out/enrichment-part-{part}.json', 'w', encoding='utf-8'), ensure_ascii=False)
+    json.dump(abstracts, open(f'out/abstracts-part-{part}.json', 'w', encoding='utf-8'), ensure_ascii=False)
     s = list(entries.values())
     print('wcvp', {x: sum(1 for e in s if (e['wcvp'] or {}).get('status') == x) for x in ('native', 'introduced', 'not_listed', 'absent', None)})
     print('lotus>0', sum(1 for e in s if (e.get('wikidata') or {}).get('lotus_compounds')), 'epmc>0', sum(1 for e in s if (e['epmc'].get('total') or 0) > 0),
           'ctgov>0', sum(1 for e in s if (e['ctgov'] or {}).get('total')), 'oa abstracts', len(abstracts),
-          'errors', sum(1 for e in s if 'error' in (e['wcvp'] or {}) or e['epmc'].get('total') is None or e['ctgov'] is None))
+          'errors', sum(1 for e in s if 'error' in (e['wcvp'] or {}) or e['epmc'].get('total') is None or e['epmc'].get('uzbekistan') is None or e['ctgov'] is None))
     for host, ts in sorted(TIMES.items()):
         print(f'{host}: {len(ts)} calls, mean {sum(ts) / len(ts):.1f}s, max {max(ts):.1f}s')
     return 0
 
 
+def merge():
+    """Joins the parts into out/enrichment.json and out/abstracts.json."""
+    import glob
+    species, abstracts, built = {}, {}, None
+    for f in sorted(glob.glob('parts/**/enrichment-part-*.json', recursive=True)):
+        d = json.load(open(f, encoding='utf-8'))
+        species.update(d['species'])
+        built = d['built']
+    for f in sorted(glob.glob('parts/**/abstracts-part-*.json', recursive=True)):
+        abstracts.update(json.load(open(f, encoding='utf-8')))
+    os.makedirs('out', exist_ok=True)
+    json.dump({'built': built, 'sources': SOURCES, 'species': species}, open('out/enrichment.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+    json.dump(abstracts, open('out/abstracts.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    print('merged', len(species), 'species,', len(abstracts), 'abstracts')
+
+
+SOURCES = {
+    'wcvp': 'World Checklist of Vascular Plants (Royal Botanic Gardens, Kew), distributions read through the GBIF species API',
+    'wikidata': 'Wikidata SPARQL endpoint: common names (P1843 and labels) and LOTUS natural-product occurrences (P703)',
+    'epmc': 'Europe PMC REST API, search of titles and abstracts for the accepted name',
+    'ctgov': 'ClinicalTrials.gov API v2, search of interventions for the accepted name',
+}
+
+
 if __name__ == '__main__':
-    sys.exit(main())
+    sys.exit(merge() if sys.argv[1:] == ['--merge'] else main())

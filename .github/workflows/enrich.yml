@@ -1,0 +1,44 @@
+name: Species enrichment
+
+# Asks public databases what they hold about every species of the checklist.
+# Started by hand, or by a push that changes the enrichment script.
+on:
+  workflow_dispatch:
+  push:
+    branches: ['claude/checklist-import']
+    paths: ['scripts/checklist/enrich.py', '.github/workflows/enrich.yml']
+
+permissions:
+  contents: write
+
+jobs:
+  part:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3, 4, 5]
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/checklist/enrich.py --part ${{ matrix.part }} --parts 6
+      - uses: actions/upload-artifact@v4
+        with:
+          name: enrichment-part-${{ matrix.part }}
+          path: out/
+  merge:
+    needs: part
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: parts
+      - run: python3 scripts/checklist/enrich.py --merge
+      - name: Publish the data on its own branch
+        run: |
+          cd out
+          git init -q && git checkout -q -b claude/enrichment-data
+          git add . && git -c user.name=github-actions -c user.email=github-actions@github.com commit -qm "Species enrichment built from ${GITHUB_SHA}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:claude/enrichment-data
