@@ -1177,7 +1177,7 @@ export const claims: Claim[] = [
     evidence_level: 'traditional',
     study_design: 'Statement in a review',
     limitations: 'Documents use, not efficacy.',
-    source_id: 'robertovna-2019',
+    source_id: 'garsiya-2019',
     last_reviewed: '2026-12-08',
   }),
   claim({
@@ -1190,7 +1190,7 @@ export const claims: Claim[] = [
     evidence_level: 'narrative_review',
     study_design: 'Narrative review of published studies',
     limitations: 'Entered from the abstract of the review.',
-    source_id: 'robertovna-2019',
+    source_id: 'garsiya-2019',
     last_reviewed: '2026-12-08',
   }),
   claim({

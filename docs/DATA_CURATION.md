@@ -105,8 +105,8 @@ reports an open licence, with the author and licence beside the image. Map tiles
 
 The catalog combines two kinds of record, and the interface always says which is which.
 
-- **Curated profiles** (22): written by hand from sources that were read, as described above.
-- **Checklist records** (510): species of Table S1 of Abduraimov et al. 2023
+- **Curated profiles** (51): written by hand from sources that were read, as described above.
+- **Checklist records** (481): species of Table S1 of Abduraimov et al. 2023
   (doi:10.3390/plants12162950, CC BY 4.0), a checklist of medicinal plants of the arid
   regions of Uzbekistan built on field studies in 2012-2022. The table prints 529 names in
   70 families and nothing else: no uses, plant parts or regions per species.
@@ -127,7 +127,11 @@ What a checklist record does and does not claim:
 
 - It claims that the source counts the species among the medicinal plants of the arid regions
   of Uzbekistan. It claims no use, compound, effect or safety property.
-- Its origin status is `uncertain`: the checklist does not say whether a species is native.
+- The checklist does not say whether a species is native. Origin status is taken from the
+  World Checklist of Vascular Plants (Kew), read through the GBIF species API: `native` or
+  `introduced` where WCVP lists Uzbekistan with that status (source `govaerts-2021`), and
+  `uncertain` where WCVP does not list Uzbekistan, marks the species absent, or has no
+  record. The note on each record says which; none of it has been checked by a curator.
 - "Name checked against a taxonomic source" is granted only for an exact match to an accepted
   GBIF species (494 of 515). Fifteen names matched only approximately (misprints in the
   table) and six are listed by GBIF as doubtful; these wait for a curator. No name has been
@@ -162,6 +166,38 @@ Rules that were applied and should be kept:
   saying that it is native.
 - No PubChem CID was entered for the four new compounds; their formulas and masses still have
   to be compared with PubChem.
+
+## What public databases hold for each species (2026-12-07)
+
+`scripts/checklist/enrich.py`, run by the "Species enrichment" workflow in six parallel parts,
+asks for each checklist species: the WCVP distribution (through GBIF), names on Wikidata
+(Uzbek and Russian labels; English from Wikidata only), the number of LOTUS structure-organism
+pairs held on Wikidata with their references, Europe PMC counts (papers naming the species in
+the title or abstract, those also naming Uzbekistan, open-access reviews) and studies in
+ClinicalTrials.gov that name the species as an intervention. `compact_enrichment.py` writes
+`src/data/checklist/enrichment.json`. The profile shows these as the databases' counts, with
+links; a count is not a finding. Phytochemistry is marked as reported only where LOTUS holds
+referenced compounds. Nine species have a Europe PMC count missing because the API timed out.
+Names from Wikidata have not been checked by a curator.
+
+## Profiles added from open-access reviews (2026-12-08)
+
+29 checklist species were given a curated profile with 47 findings. For each species the
+most-cited open-access review in Europe PMC whose title names the genus was read in the
+abstract (for *Lythrum salicaria* and *Prosopis farcta*, an experimental study). Rules:
+
+- Traditional uses are entered as `traditional`; activities summarised by a review as
+  `narrative_review`; the Lythrum cell study as `in_vitro`; the Prosopis rat study as `animal`.
+  No review summary is entered as a clinical result.
+- Every finding is `citation_verified` and its limitations say that only the abstract was read.
+- All 26 DOIs, and those of WCVP and LOTUS, were resolved in the Crossref REST API on
+  2026-12-08: titles and first authors match and none is marked retracted. The Descurainia
+  review has no DOI in Europe PMC or Crossref and is cited by PMID and PMC link.
+- Abstracts that were not about pharmacology or use (Cynanchum acutum, Imperata cylindrica,
+  Lactuca serriola, Phragmites australis, Populus euphratica) gave no finding. A statement
+  about the whole genus (Rubia) says so in its limitations.
+- Origin status follows WCVP as for checklist records; Uzbek and Russian names are Wikidata
+  labels.
 
 ## Mechanisms and learning questions
 

@@ -31,11 +31,14 @@ evidence category. Where nothing has been curated the interface says
 
 ### 500+ species
 
-The catalog holds 532 species: 22 curated profiles and 510 species of a published checklist
+The catalog holds 532 species: 51 curated profiles and 481 species of a published checklist
 (Abduraimov et al. 2023, Table S1, CC BY 4.0), matched in the GBIF Backbone Taxonomy by
 `scripts/checklist`. A checklist record states only that the species is counted among the
 medicinal plants of the arid regions of Uzbekistan; uses, compounds and effects are added
-only by curation. See `docs/DATA_CURATION.md`, "The species checklist".
+only by curation. For every checklist species, what public databases hold (WCVP status in
+Uzbekistan, Wikidata names, LOTUS compound counts, Europe PMC paper counts, registered
+studies in ClinicalTrials.gov) is fetched by the "Species enrichment" workflow and shown as
+the database's own data. See `docs/DATA_CURATION.md`, "The species checklist".
 
 ### Importing plants from a file
 
