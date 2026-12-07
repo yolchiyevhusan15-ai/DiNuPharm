@@ -1,0 +1,24 @@
+name: DOI check
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ['claude/checklist-import']
+    paths: ['scripts/checklist/dois.txt', 'scripts/checklist/check_dois.py']
+
+permissions:
+  contents: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/checklist/check_dois.py
+      - name: Publish the result on its own branch
+        run: |
+          cd out
+          git init -q && git checkout -q -b claude/doi-check
+          git add . && git -c user.name=github-actions -c user.email=github-actions@github.com commit -qm "DOI check from ${GITHUB_SHA}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:claude/doi-check

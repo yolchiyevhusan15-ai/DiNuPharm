@@ -9,16 +9,24 @@ name again, and a Russian name must be written in Cyrillic. The source of each n
 import json, re, sys
 
 CYR = re.compile('[А-Яа-яЁё]')
+# Names seen to be wrong in the source when the file was checked; they are left out.
+WRONG = {('Aeluropus lagopoides', 'en', 'mamoncillo')}
 
 
 def pick(lang, wd, vern, latin, genus):
     names = (wd or {}).get('names', {})
     gbif_lang = {'uz': 'uzb', 'ru': 'rus', 'en': 'eng'}[lang]
-    for source, values in (('Wikidata', names.get(lang)), ('Wikidata', names.get(f'label-{lang}')), ('GBIF', (vern or {}).get(gbif_lang))):
+    # GBIF's English vernacular names mix many regional sources, and the first is often not
+    # the usual name; English names are therefore taken from Wikidata only.
+    gbif = (vern or {}).get(gbif_lang) if lang != 'en' else None
+    for source, values in (('Wikidata', names.get(lang)), ('Wikidata', names.get(f'label-{lang}')), ('GBIF', gbif)):
         for v in values or []:
-            v = v.strip()
+            # Wikidata labels may carry a disambiguation in brackets: "Machin (oʻt)"
+            v = re.sub(r'\s*\([^)]*\)\s*$', '', v).strip()
             low = v.lower()
             if not v or low == latin.lower() or low.startswith(genus.lower() + ' '):
+                continue
+            if (latin, lang, low) in WRONG:
                 continue
             if lang == 'ru' and not CYR.search(v):
                 continue
