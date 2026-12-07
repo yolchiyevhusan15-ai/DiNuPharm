@@ -72,9 +72,9 @@ const expectText = async (page, text) => page.getByText(text, { exact: false }).
     await page.getByRole('button', { name: 'Show more species' }).click()
     await expectText(page, 'Showing 72 of 532')
     await page.getByLabel('Record type').selectOption('curated')
-    await expectText(page, '17 of 532 species')
+    await expectText(page, '22 of 532 species')
     await page.getByLabel('Record type').selectOption('checklist')
-    await expectText(page, '515 of 532 species')
+    await expectText(page, '510 of 532 species')
     await page.getByLabel('Search plants by name').fill('Alhagi')
     await page.getByRole('link', { name: /Alhagi pseudalhagi/ }).click()
     await expectText(page, 'Checklist record, not a curated profile')
@@ -84,13 +84,13 @@ const expectText = async (page, text) => page.getByText(text, { exact: false }).
     await expectText(page, 'Also listed in the checklist')
     await page.goto(BASE + '/plants?verified=clinical')
     await expectText(page, 'of 532 species')
-    if ((await page.locator('a[href^="/plants/"]').count()) > 17) throw new Error('clinical evidence must come from curated findings only')
+    if ((await page.locator('a[href^="/plants/"]').count()) > 22) throw new Error('clinical evidence must come from curated findings only')
   })
 
   await step('a medicine can be followed from its use to its pharmacokinetics and open questions', async () => {
     await page.goto(BASE + '/compounds')
     await page.getByRole('button', { name: /^Medicine in use/ }).click()
-    await expectText(page, '2 of 19 compounds')
+    await expectText(page, '3 of 23 compounds')
     await page.getByRole('link', { name: /Galantamine/ }).first().click()
     await page.waitForURL('**/compounds/galantamine')
     await expectText(page, 'At a glance')
@@ -144,6 +144,40 @@ const expectText = async (page, text) => page.getByText(text, { exact: false }).
     await expectText(page, 'Hypotheses, not findings')
     await page.goto(BASE + '/about')
     await expectText(page, 'Data sources and how they are integrated')
+  })
+
+  await step('mechanism explorer steps through a sourced mechanism', async () => {
+    await page.goto(BASE + '/mechanisms')
+    await expectText(page, 'How the compounds act')
+    await expectText(page, 'Step 1 of 4')
+    await page.getByRole('button', { name: 'Next step' }).click()
+    await expectText(page, 'Step 2 of 4')
+    await expectText(page, 'Cortisol is free to act on the renal mineralocorticoid receptors.')
+    await page.getByRole('button', { name: 'Without it' }).click()
+    await expectText(page, 'Textbook background, not a result of the cited study.')
+    await page.getByRole('button', { name: /Capparis spinosa and blood glucose/ }).click()
+    await expectText(page, 'Proposed, not demonstrated')
+    await page.goto(BASE + '/compounds/hyperforin')
+    await page.getByRole('link', { name: /Open in the Mechanism Explorer/ }).click()
+    await page.waitForURL('**/mechanisms?m=hyperforin-pxr-cyp3a4')
+    await expectText(page, 'Pregnane X receptor (PXR)')
+  })
+
+  await step('learning centre asks a question, explains the answer and keeps the score', async () => {
+    await page.goto(BASE + '/learn')
+    await expectText(page, 'Question 1 of 8')
+    await page.locator('ul button:not([disabled])').first().click()
+    await expectText(page, 'Open the record')
+    await page.getByRole('button', { name: /Next question/ }).click()
+    await expectText(page, 'Question 2 of 8')
+    await page.getByRole('tab', { name: 'Flashcards' }).click()
+    await expectText(page, 'Tap to turn the card')
+    await page.getByRole('tab', { name: 'Sorting' }).click()
+    await expectText(page, 'Sort the findings by the kind of evidence')
+    await page.getByRole('tab', { name: 'Challenge' }).click()
+    await expectText(page, 'How the score is counted')
+    await page.getByRole('tab', { name: 'My progress' }).click()
+    await expectText(page, 'Questions answered')
   })
 
   await step('map lists records and filters by plant', async () => {
@@ -207,6 +241,33 @@ const expectText = async (page, text) => page.getByText(text, { exact: false }).
     await expectText(page, 'curator@demo.local')
     await page.goto(BASE + '/pharmacology?q=E2E')
     await expectText(page, 'A statement entered by the automated end-to-end test.')
+  })
+
+  await step('administrator: import a file, see the checks, and roll the import back', async () => {
+    await page.goto(BASE + '/admin?view=import')
+    const csv = [
+      'latin_name,family,description,uz_name',
+      'Datura stramonium,,,Bangidevona',
+      'Glycyrrhiza glabra,Fabaceae,,',
+      'Novum exemplum,Fabaceae,A tall herb.,',
+    ].join('\n')
+    await page.locator('input[type=file]').setInputFiles({ name: 'plants-test.csv', mimeType: 'text/csv', buffer: Buffer.from(csv) })
+    await expectText(page, '1 ready')
+    await expectText(page, '1 with errors')
+    await expectText(page, '1 duplicates')
+    await expectText(page, 'never replaces an existing record')
+    await expectText(page, 'needs a reference')
+    await page.getByRole('button', { name: /Import 1 record for review/ }).click()
+    await expectText(page, '1 records imported')
+    await page.getByRole('tab', { name: /Review queue/ }).click()
+    await expectText(page, 'Datura stramonium')
+    await page.goto(BASE + '/plants/datura-stramonium')
+    await expectText(page, 'Checklist record, not a curated profile')
+    await page.goto(BASE + '/admin?view=import')
+    await expectText(page, 'plants-test.csv')
+    await page.getByRole('button', { name: /Roll back/ }).click()
+    await expectText(page, '1 of 1 records archived')
+    await expectText(page, 'Rolled back')
   })
 
   await step('reset demo data restores the seed', async () => {

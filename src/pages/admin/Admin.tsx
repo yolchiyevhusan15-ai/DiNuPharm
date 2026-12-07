@@ -22,6 +22,7 @@ import {
   useToast,
 } from '../../components/ui'
 import { canCurate, useAuth } from '../../lib/auth'
+import { ImportPanel } from './ImportPanel'
 import { useData } from '../../lib/data'
 import { useAsync } from '../../lib/hooks'
 import { STATUS_LABEL, formatDate } from '../../lib/labels'
@@ -41,7 +42,7 @@ export default function Admin() {
   const [busy, setBusy] = useState<string | null>(null)
   const isAdmin = user?.role === 'admin'
 
-  const view = ['review', 'records', 'history', 'users'].includes(params.get('view') ?? '') ? (params.get('view') as string) : 'review'
+  const view = ['review', 'records', 'import', 'history', 'users'].includes(params.get('view') ?? '') ? (params.get('view') as string) : 'review'
   const table = (TABLE_ORDER.includes(params.get('table') as TableName) ? params.get('table') : 'plants') as TableName
   const status = params.get('status') ?? ''
   const q = params.get('q') ?? ''
@@ -135,6 +136,7 @@ export default function Admin() {
   const tabs = [
     { id: 'review', label: 'Review queue', count: queue.length },
     { id: 'records', label: 'All records' },
+    { id: 'import', label: 'Import a file' },
     { id: 'history', label: 'Revision history' },
     ...(isAdmin ? [{ id: 'users', label: 'Accounts and roles' }] : []),
   ]
@@ -269,6 +271,10 @@ export default function Admin() {
         <p className="mt-3 text-sm text-subtle">
           {rows.length} of {(all[table] as AnyRecord[]).length} {TABLE_LABEL[table].many.toLowerCase()}. Records are archived, never deleted, so the history stays intact.
         </p>
+      </TabPanel>
+
+      <TabPanel id="import" active={view}>
+        <ImportPanel actor={user} />
       </TabPanel>
 
       <TabPanel id="history" active={view}>
