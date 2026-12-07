@@ -796,4 +796,8 @@ export const CONTENT_UZ: Record<string, string> = {
     'Hisobot qilingan taʼsir',
   'Several studies reported antihyperglycaemic and hypolipidaemic activity of the plant.':
     'Bir necha tadqiqotda oʻsimlikning antigiperglikemik va gipolipidemik faolligi qayd etilgan.',
+  'Nuclear receptor':
+    'Yadro retseptori',
+  'Metabolic process':
+    'Metabolik jarayon',
 }

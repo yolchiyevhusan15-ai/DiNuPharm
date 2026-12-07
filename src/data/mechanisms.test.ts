@@ -28,7 +28,7 @@ describe('mechanisms', () => {
   })
 
   it('have an Uzbek version of every text', () => {
-    const texts = MECHANISMS.flatMap((m) => [m.title, m.target, m.scope, m.action, ...m.stages.flatMap((s) => [s.title, s.normal, s.withCompound])])
+    const texts = MECHANISMS.flatMap((m) => [m.title, m.target, m.target_type, m.scope, m.action, ...m.stages.flatMap((s) => [s.title, s.normal, s.withCompound])])
     expect([...new Set(texts)].filter((t) => !(t in CONTENT_UZ) && !(t in UZ))).toEqual([])
   })
 })

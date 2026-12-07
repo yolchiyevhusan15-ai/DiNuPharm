@@ -66,16 +66,16 @@ export default function Mechanisms() {
       </div>
 
       <div className="grid gap-6 xl:grid-cols-[19rem_1fr]">
-        <nav aria-label={tr('Mechanisms on record')}>
-          <ul className="flex gap-2 overflow-x-auto pb-1 xl:flex-col xl:overflow-visible">
+        <nav aria-label={tr('Mechanisms on record')} className="min-w-0">
+          <ul className="grid gap-2 sm:grid-cols-2 xl:grid-cols-1">
             {available.map((m) => (
-              <li key={m.id} className="shrink-0 xl:shrink">
+              <li key={m.id}>
                 <button
                   type="button"
                   aria-current={m.id === current.id}
                   onClick={() => setParams({ m: m.id }, { replace: true })}
                   className={cx(
-                    'w-64 rounded-card border p-3.5 text-left transition-colors xl:w-full',
+                    'h-full w-full rounded-card border p-3.5 text-left transition-colors',
                     m.id === current.id ? 'border-forest bg-forest text-white shadow-card' : 'border-line bg-white text-forest hover:border-botanical',
                   )}
                 >
@@ -148,7 +148,7 @@ export default function Mechanisms() {
                 const reached = i <= stage
                 const changed = withCompound && reached
                 return (
-                  <li key={s.title} className="flex flex-1 flex-col items-stretch gap-2 lg:flex-row lg:items-center">
+                  <li key={s.title} className="flex flex-1 flex-col items-stretch gap-2 lg:flex-row lg:items-stretch">
                     <button
                       type="button"
                       aria-current={i === stage ? 'step' : undefined}
@@ -174,7 +174,7 @@ export default function Mechanisms() {
                       <span className="mt-1.5 block text-sm text-ink">{trd(withCompound ? s.withCompound : s.normal)}</span>
                     </button>
                     {i < current.stages.length - 1 && (
-                      <span aria-hidden className={cx('flex justify-center transition-colors duration-500', i < stage ? 'text-forest' : 'text-line')}>
+                      <span aria-hidden className={cx('flex items-center justify-center transition-colors duration-500', i < stage ? 'text-forest' : 'text-line')}>
                         <ArrowDown className="size-5 lg:hidden" />
                         <ArrowRight className="hidden size-5 lg:block" />
                       </span>
