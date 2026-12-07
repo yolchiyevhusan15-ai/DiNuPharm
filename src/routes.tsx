@@ -1,5 +1,5 @@
 import { lazy } from 'react'
-import { createBrowserRouter } from 'react-router'
+import { createBrowserRouter, createMemoryRouter } from 'react-router'
 import { AppShell } from './components/layout/AppShell'
 import { ErrorState } from './components/ui'
 import Dashboard from './pages/Dashboard'
@@ -32,33 +32,33 @@ function RouteError() {
   )
 }
 
-export const router = createBrowserRouter(
-  [
-    {
-      element: <AppShell />,
-      errorElement: <RouteError />,
-      children: [
-        { index: true, element: <Dashboard /> },
-        { path: 'plants', element: <Plants /> },
-        { path: 'plants/:id', element: <PlantProfile /> },
-        { path: 'compounds', element: <Compounds /> },
-        { path: 'compounds/:id', element: <CompoundProfile /> },
-        { path: 'pharmacology', element: <Pharmacology /> },
-        { path: 'adme', element: <Adme /> },
-        { path: 'safety', element: <Safety /> },
-        { path: 'map', element: <MapPage /> },
-        { path: 'opportunities', element: <Opportunities /> },
-        { path: 'library', element: <Library /> },
-        { path: 'compare', element: <Compare /> },
-        { path: 'mechanisms', element: <Mechanisms /> },
-        { path: 'learn', element: <Learn /> },
-        { path: 'about', element: <About /> },
-        { path: 'login', element: <Login /> },
-        { path: 'account', element: <Account /> },
-        { path: 'admin', element: <Admin /> },
-        { path: '*', element: <NotFound /> },
-      ],
-    },
-  ],
-  { basename: import.meta.env.BASE_URL },
-)
+const routes = [
+  {
+    element: <AppShell />,
+    errorElement: <RouteError />,
+    children: [
+      { index: true, element: <Dashboard /> },
+      { path: 'plants', element: <Plants /> },
+      { path: 'plants/:id', element: <PlantProfile /> },
+      { path: 'compounds', element: <Compounds /> },
+      { path: 'compounds/:id', element: <CompoundProfile /> },
+      { path: 'pharmacology', element: <Pharmacology /> },
+      { path: 'adme', element: <Adme /> },
+      { path: 'safety', element: <Safety /> },
+      { path: 'map', element: <MapPage /> },
+      { path: 'opportunities', element: <Opportunities /> },
+      { path: 'library', element: <Library /> },
+      { path: 'compare', element: <Compare /> },
+      { path: 'mechanisms', element: <Mechanisms /> },
+      { path: 'learn', element: <Learn /> },
+      { path: 'about', element: <About /> },
+      { path: 'login', element: <Login /> },
+      { path: 'account', element: <Account /> },
+      { path: 'admin', element: <Admin /> },
+      { path: '*', element: <NotFound /> },
+    ],
+  },
+]
+
+// A build made as one self-contained file has no address bar to rely on, so it routes in memory.
+export const router = import.meta.env.VITE_PREVIEW ? createMemoryRouter(routes) : createBrowserRouter(routes, { basename: import.meta.env.BASE_URL })
