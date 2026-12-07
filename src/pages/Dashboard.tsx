@@ -39,7 +39,7 @@ export default function Dashboard() {
   const noHumanPk = knowledge.filter((k) => !k.cells.humanPk).length
   const noContent = knowledge.filter((k) => !k.cells.content).length
   const featured = data.plants.filter((p) => p.featured).slice(0, 4)
-  const shown = featured.length ? featured : data.plants.slice(0, 4)
+  const shown = featured.length ? featured : data.plants.filter((p) => !p.checklist?.only).slice(0, 4)
   const recent = recentPlants()
     .map((id) => index.plant.get(id))
     .filter((p) => p !== undefined)
@@ -236,7 +236,7 @@ export default function Dashboard() {
             <Skeleton className="h-14" />
           ) : (
             <div className="grid grid-cols-2 gap-x-6 gap-y-5 md:grid-cols-3 xl:grid-cols-6">
-              <Stat label={tr('Plant species')} value={data.plants.length} hint={tr('Published profiles')} />
+              <Stat label={tr('Plant species')} value={data.plants.length} hint={tr('{0} with a curated profile', data.plants.filter((p) => !p.checklist?.only).length)} />
               <Stat label={tr('Compounds')} value={data.compounds.length} hint={tr('{0} plant links', data.plant_compounds.length)} />
               <Stat label={tr('Sourced findings')} value={data.claims.length} hint={tr('{0} with human data', human)} />
               <Stat label={tr('ADME records')} value={data.adme_records.length} hint={tr('{0} with numeric values', data.adme_records.filter((a) => a.value).length)} />

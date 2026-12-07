@@ -29,12 +29,14 @@ export function PlantCard({ plant, photo = true }: { plant: Plant; photo?: boole
   const compounds = index.compoundsOfPlant.get(plant.id)?.length ?? 0
   const regionIds = new Set((index.occurrencesOfPlant.get(plant.id) ?? []).map((o) => o.region_id))
   const regions = REGIONS.filter((r) => regionIds.has(r.id)).map((r) => r.name)
+  const listed = plant.checklist?.only ? plant.checklist : null
+  const gbifRegions = listed ? REGIONS.filter((r) => listed.gbif_regions[r.id]).map((r) => r.name) : []
   return (
     <Link
       to={`/plants/${plant.id}`}
       className="group flex h-full flex-col overflow-hidden rounded-card border border-line bg-white no-underline shadow-card transition hover:-translate-y-0.5 hover:border-botanical/50 hover:shadow-pop"
     >
-      {photo && <PlantPhoto plant={plant} credit={false} className="aspect-[16/10] w-full" />}
+      {photo && !listed && <PlantPhoto plant={plant} credit={false} className="aspect-[16/10] w-full" />}
       <div className="flex flex-1 flex-col p-4">
         <div className="flex items-start justify-between gap-2">
           <p className="min-w-0 font-display text-[1.02rem] leading-snug font-semibold text-forest">
@@ -54,11 +56,16 @@ export function PlantCard({ plant, photo = true }: { plant: Plant; photo?: boole
           <span>
             {regions.length
               ? tr('Records in: {0}', regions.slice(0, 2).join(', ') + (regions.length > 2 ? tr(' and {0} more', regions.length - 2) : ''))
-              : tr('No curated occurrence record yet')}
+              : listed
+                ? listed.gbif_records
+                  ? tr('GBIF: {0} records in Uzbekistan', listed.gbif_records) +
+                    (gbifRegions.length ? ` (${gbifRegions.slice(0, 2).join(', ')}${gbifRegions.length > 2 ? tr(' and {0} more', gbifRegions.length - 2) : ''})` : '')
+                  : tr('GBIF: no record for Uzbekistan')
+                : tr('No curated occurrence record yet')}
           </span>
         </p>
         <p className="mt-auto pt-4">
-          <Badge tone={m.hasHuman ? 'green' : m.total > 0 ? 'info' : 'neutral'}>{evidenceSummary(m)}</Badge>
+          {listed ? <Badge tone="gold">{tr('Checklist record')}</Badge> : <Badge tone={m.hasHuman ? 'green' : m.total > 0 ? 'info' : 'neutral'}>{evidenceSummary(m)}</Badge>}
         </p>
         <p className="mt-3 flex items-center gap-1 border-t border-line pt-3 text-sm font-semibold text-botanical group-hover:text-forest">
           {tr('Open profile')}

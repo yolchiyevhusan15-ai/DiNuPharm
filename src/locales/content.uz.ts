@@ -596,4 +596,6 @@ export const CONTENT_UZ: Record<string, string> = {
     'Har bir DOI uchun bitta soʻrov. Kutubxonadagi har bir jurnal maqolasini tekshirish uchun ishlatiladi.',
   'DOI verification and reference autofill in the admin area':
     'Boshqaruv qismida DOI tekshiruvi va maʼlumotnomani avtomatik toʻldirish',
+  'Listed for the arid regions of Uzbekistan in the cited checklist. Whether the species is native, cultivated or introduced there has not been checked yet.':
+    'Keltirilgan roʻyxatda Oʻzbekistonning arid hududlari uchun koʻrsatilgan. Tur u yerda mahalliymi, ekiladimi yoki introduksiya qilinganmi — hali tekshirilmagan.',
 }

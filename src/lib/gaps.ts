@@ -106,7 +106,16 @@ export function deriveGaps(data: Dataset, index: DataIndex): DerivedGap[] {
         compound,
       })
   }
+  const uncurated = data.plants.filter((p) => p.checklist?.only)
+  if (uncurated.length > 0)
+    gaps.push({
+      id: 'checklist-uncurated',
+      type: 'understudied_plant',
+      title: tr('{0} checklist species have no curated profile yet', uncurated.length),
+      detail: tr('They are known here only from a published checklist and the GBIF name match. Uses, compounds and effects have not been curated for any of them.'),
+    })
   for (const plant of data.plants) {
+    if (plant.checklist?.only) continue
     const m = plantMaturity(plant, index)
     if (!m.hasSafety)
       gaps.push({

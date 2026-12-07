@@ -64,7 +64,22 @@ export default function MapPage() {
     [all, plantId, region, basis, origin],
   )
   const bases = useMemo(() => [...new Set(all.map((p) => p.basis))].sort(), [all])
-  const plantsWithRecords = data.plants.filter((p) => index.occurrencesOfPlant.has(p.id)).sort((a, b) => a.latin_name.localeCompare(b.latin_name))
+  const plantsWithRecords = data.plants
+    .filter((p) => index.occurrencesOfPlant.has(p.id) || (p.checklist?.gbif_records ?? 0) > 0)
+    .sort((a, b) => a.latin_name.localeCompare(b.latin_name))
+  /** Species with at least one record in each region: curated records, or GBIF's count for a checklist species. */
+  const byRegion = useMemo(() => {
+    const m = new Map<string, Set<string>>(REGIONS.map((r) => [r.id, new Set<string>()]))
+    for (const o of data.occurrences) if (o.region_id && index.plant.has(o.plant_id)) m.get(o.region_id)?.add(o.plant_id)
+    for (const p of data.plants) for (const r of Object.keys(p.checklist?.gbif_regions ?? {})) m.get(r)?.add(p.id)
+    return m
+  }, [data, index])
+  const regionSpecies = region
+    ? [...(byRegion.get(region) ?? [])]
+        .map((id) => index.plant.get(id)!)
+        .filter(Boolean)
+        .sort((a, b) => a.latin_name.localeCompare(b.latin_name))
+    : []
   const species = new Set(points.map((p) => p.plantId))
   const speciesList = [...species]
     .map((id) => ({ plant: index.plant.get(id)!, n: points.filter((p) => p.plantId === id).length }))
@@ -143,6 +158,45 @@ export default function MapPage() {
                         <Badge tone={p.origin_status === 'native' || p.origin_status === 'endemic' ? 'green' : p.origin_status === 'uncertain' ? 'warn' : 'info'}>{ORIGIN_LABEL[p.origin_status]}</Badge>
                         <span className="w-6 text-right text-subtle tabular-nums">{n}</span>
                       </span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </Card>
+
+            <Card>
+              <SectionTitle hint={tr('Curated records and GBIF occurrence counts; a record documents a collection or observation, not a medicinal effect')}>
+                {region ? tr('Species documented in {0}', regionName(region)) : tr('Species documented by region')}
+              </SectionTitle>
+              {region ? (
+                <>
+                  <p className="mb-2 text-sm text-subtle">
+                    {trn('{0} species', regionSpecies.length)} ·{' '}
+                    <Link to={`/plants?region=${region}`} className="font-semibold text-botanical hover:text-forest">
+                      {tr('Open in the catalog')}
+                    </Link>
+                  </p>
+                  <ul className="max-h-72 space-y-1 overflow-y-auto pr-1 text-sm">
+                    {regionSpecies.map((p) => (
+                      <li key={p.id} className="flex items-center justify-between gap-2">
+                        <Link to={`/plants/${p.id}`} className="min-w-0 truncate text-botanical hover:text-forest">
+                          <i className="latin">{p.latin_name}</i>
+                        </Link>
+                        <span className="shrink-0 text-xs text-subtle">
+                          {index.occurrencesOfPlant.get(p.id)?.some((o) => o.region_id === region) ? tr('curated') : trn('GBIF: {0}', p.checklist?.gbif_regions[region] ?? 0)}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              ) : (
+                <ul className="space-y-1 text-sm">
+                  {REGIONS.map((r) => (
+                    <li key={r.id} className="flex items-center justify-between gap-2">
+                      <button type="button" onClick={() => set('region', r.id)} className="rounded px-1 py-0.5 text-left text-botanical hover:bg-ivory hover:text-forest">
+                        {r.name}
+                      </button>
+                      <span className="text-subtle tabular-nums">{byRegion.get(r.id)?.size ?? 0}</span>
                     </li>
                   ))}
                 </ul>

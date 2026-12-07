@@ -837,4 +837,22 @@ export const sources: Source[] = [
     keywords: ['20-hydroxyecdysone', 'BIO101', 'pharmacokinetics', 'sarcopenia'],
     metadata_verified_via: 'PubMed and DOAJ',
   }),
+  article({
+    id: 'abduraimov-2023',
+    source_type: 'journal_article',
+    title: 'The Main Medicinal Plants in Arid Regions of Uzbekistan and Their Traditional Use in Folk Medicine',
+    authors: ['Abduraimov OS', 'Li W', 'Shomurodov HF', 'Feng Y'],
+    journal: 'Plants',
+    year: 2023,
+    publication_date: '2023-08-15',
+    volume: '12',
+    issue: '16',
+    pages: '2950',
+    doi: '10.3390/plants12162950',
+    pmid: '37631161',
+    keywords: ['medicinal plants', 'checklist', 'arid zones', 'Uzbekistan', 'traditional use'],
+    metadata_verified_via: 'PubMed Central and publisher page (MDPI)',
+    notes:
+      'Open access, CC BY 4.0. Supplementary Table S1 lists 529 names in 70 families, from field studies in 2012-2022; the authors checked names against Plants of the World Online. The table gives names only: no uses, plant parts or regions per species.',
+  }),
 ]

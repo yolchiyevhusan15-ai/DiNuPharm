@@ -3,6 +3,7 @@ import { canCurate, useAuth } from './auth'
 import { repo } from './repo'
 import { emptyDataset, type AdmeRecord, type Claim, type Compound, type Dataset, type Occurrence, type Plant, type PlantCompound, type Source } from './types'
 import { tr } from './i18n'
+import { mergeChecklist } from '../data/checklist'
 
 interface DataState {
   /** Published records: what every visitor sees. */
@@ -84,6 +85,8 @@ export function DataProvider({ children }: { children: ReactNode }) {
     const published = emptyDataset()
     for (const k of Object.keys(all) as (keyof Dataset)[])
       (published[k] as { status: string }[]) = (all[k] as { status: string }[]).filter((r) => r.status === 'published')
+    // The published checklist is added for readers only; `all`, which curators edit, stays as stored.
+    published.plants = mergeChecklist(published.plants)
     return { data: published, all, loading: loading || authLoading, error, reload, index: buildIndex(published) }
   }, [all, loading, authLoading, error, reload])
 

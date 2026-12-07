@@ -93,7 +93,31 @@ def match(name):
     return r
 
 
+def merge_same_name(taxa):
+    """GBIF can hold one species under two author citations (an accepted and a doubtful
+    entry). They are one species: keep the accepted entry and move the printed names to it."""
+    by_name = {}
+    for t in taxa:
+        by_name.setdefault(t['name'], []).append(t)
+    out = []
+    for group in by_name.values():
+        group.sort(key=lambda t: (t['taxon_status'] != 'ACCEPTED', -(t['uz_records'] or 0)))
+        keep = group[0]
+        for other in group[1:]:
+            keep['printed'].extend(other['printed'])
+        out.append(keep)
+    return sorted(out, key=lambda t: t['name'] or '')
+
+
 def main():
+    if len(sys.argv) == 3 and sys.argv[1] == '--remerge':
+        with open(sys.argv[2], encoding='utf-8') as f:
+            data = json.load(f)
+        data['taxa'] = merge_same_name(data['taxa'])
+        with open(sys.argv[2], 'w', encoding='utf-8') as f:
+            json.dump(data, f, ensure_ascii=False, separators=(',', ':'))
+        print('species', len(data['taxa']))
+        return 0
     os.makedirs('out', exist_ok=True)
     rows = parse_rows(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'source', 'table-s1.txt'))
     names = [(n, fam, clean(name)) for n, fam, name in rows]
@@ -142,7 +166,7 @@ def main():
             'regions': regions,
             'printed': g['names'],
         })
-    taxa.sort(key=lambda t: t['name'] or '')
+    taxa = merge_same_name(taxa)
     out = {
         'source': {'id': 'abduraimov-2023', 'doi': '10.3390/plants12162950', 'table': 'Table S1', 'license': 'CC BY 4.0',
                    'file': 'Europe PMC supplementary files, PMC10458710'},
