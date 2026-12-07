@@ -192,6 +192,7 @@ export default function PlantProfile() {
       <TabPanel id="overview" active={tab}>
         <div className="grid gap-6 xl:grid-cols-[3fr_2fr]">
           <div className="space-y-6">
+            <ChecklistNotice plant={plant} />
             <Card>
               <SectionTitle>{tr('Key facts')}</SectionTitle>
               <DefinitionList
@@ -230,7 +231,6 @@ export default function PlantProfile() {
                 ]}
               />
             </Card>
-            <ChecklistNotice plant={plant} />
             <VerificationCard plant={plant} />
             <Card>
               <SectionTitle hint={tr('What it is used for and how the body handles it')}>{tr('Medicines and compounds from this plant')}</SectionTitle>

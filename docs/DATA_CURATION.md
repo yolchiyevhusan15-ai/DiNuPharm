@@ -100,3 +100,42 @@ the external services (GBIF, POWO, PubChem, LOTUS/Wikidata, Europe PMC, PubMed, 
 ClinicalTrials.gov) next to the data they supply. Photographs are shown only when GBIF
 reports an open licence, with the author and licence beside the image. Map tiles are
 © OpenStreetMap contributors.
+
+## The species checklist (500+ species)
+
+The catalog combines two kinds of record, and the interface always says which is which.
+
+- **Curated profiles** (17): written by hand from sources that were read, as described above.
+- **Checklist records** (515): species of Table S1 of Abduraimov et al. 2023
+  (doi:10.3390/plants12162950, CC BY 4.0), a checklist of medicinal plants of the arid
+  regions of Uzbekistan built on field studies in 2012-2022. The table prints 529 names in
+  70 families and nothing else: no uses, plant parts or regions per species.
+
+How the checklist is built (`scripts/checklist`, run by the "Checklist data" workflow):
+
+1. The text of Table S1 is kept in `scripts/checklist/source/table-s1.txt`, unchanged.
+2. Every printed name is sent to the GBIF Backbone Taxonomy (`species/match`). Names are
+   grouped by the accepted species GBIF resolves them to, so a synonym or a subspecies never
+   becomes a second species: 529 printed names give 522 species. Seven of them already had a
+   curated profile, which is kept.
+3. For each species GBIF is asked for its occurrence records in Uzbekistan, by region.
+4. The result is `src/data/checklist/abduraimov-2023.json`. It is merged with the database
+   records in the browser (`src/data/checklist/index.ts`) and is never written to the
+   curated tables.
+
+What a checklist record does and does not claim:
+
+- It claims that the source counts the species among the medicinal plants of the arid regions
+  of Uzbekistan. It claims no use, compound, effect or safety property.
+- Its origin status is `uncertain`: the checklist does not say whether a species is native.
+- "Name checked against a taxonomic source" is granted only for an exact match to an accepted
+  GBIF species (494 of 515). Fifteen names matched only approximately (misprints in the
+  table) and six are listed by GBIF as doubtful; these wait for a curator. No name has been
+  compared with Plants of the World Online by DiNuPharm; the authors of the checklist report
+  having done so.
+- GBIF occurrence counts are shown as GBIF's, with the build date. 63 checklist species have
+  no GBIF record for Uzbekistan; the checklist remains their only evidence of occurrence.
+
+The six verification statements (`src/lib/verification.ts`) and the database statistics are
+computed from the records each time a page is drawn. A statement is never inferred from
+another one.
