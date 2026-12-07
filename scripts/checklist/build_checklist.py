@@ -1,6 +1,6 @@
 """Build the species checklist from Table S1 of Abduraimov et al. 2023 and the GBIF API.
 
-Input:  out/s1-rows.tsv (written by fetch_supplement.py)
+Input:  scripts/checklist/source/table-s1.txt (see the README beside it)
 Output: out/checklist.json
 
 For every printed name the GBIF Backbone Taxonomy is asked for a match (species/match).
@@ -11,7 +11,7 @@ occurrence records it holds for Uzbekistan and in which regions (GADM level 1).
 Nothing is inferred: a name GBIF cannot match confidently stays as printed and is marked
 as not verified. Uses, compounds and effects are not part of this file.
 """
-import datetime, json, re, sys, time, urllib.parse, urllib.request
+import datetime, json, os, re, sys, time, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
 UA = 'DiNuPharm-curation/0.1 (https://github.com/yolchiyevhusan15-ai/DiNuPharm)'
@@ -42,10 +42,7 @@ def parse_rows(path):
     """Returns [(number, family as printed, name as printed)]."""
     out, family, pending = [], None, None
     for raw in open(path, encoding='utf-8'):
-        cells = raw.rstrip('\n').split('\t')
-        if cells[0] != '#PDF':
-            continue
-        s = cells[1].strip().translate(HOMOGLYPHS)
+        s = ' '.join(raw.split()).translate(HOMOGLYPHS)
         if not s or s.startswith('Table S1') or s.startswith('№') or re.fullmatch(r'\d+', s):
             continue
         m = re.match(r'^(\d+)\.\s*(.*)$', s)
@@ -97,7 +94,8 @@ def match(name):
 
 
 def main():
-    rows = parse_rows('out/s1-rows.tsv')
+    os.makedirs('out', exist_ok=True)
+    rows = parse_rows(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'source', 'table-s1.txt'))
     names = [(n, fam, clean(name)) for n, fam, name in rows]
     print('printed names', len(names), 'families', len({f for _, f, _ in names}))
     with ThreadPoolExecutor(4) as pool:
@@ -156,7 +154,7 @@ def main():
         'unmatched': unmatched,
     }
     with open('out/checklist.json', 'w', encoding='utf-8') as f:
-        json.dump(out, f, ensure_ascii=False, indent=1)
+        json.dump(out, f, ensure_ascii=False, separators=(',', ':'))
     exact = sum(1 for t in taxa if t['match'] == 'EXACT')
     print('species', len(taxa), 'exact', exact, 'fuzzy', len(taxa) - exact, 'unmatched', len(unmatched),
           'with UZ records', sum(1 for t in taxa if t['uz_records']), 'errors', sum(1 for t in taxa if t['uz_records'] is None))
