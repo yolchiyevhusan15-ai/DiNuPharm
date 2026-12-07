@@ -95,10 +95,18 @@ def main():
             continue
         log.append({'url': url, 'final': final, 'type': ctype, 'bytes': len(data), 'magic': data[:8].hex()})
         if data[:2] == b'PK' and b'word/document.xml' not in data and b'xl/workbook.xml' not in data:
-            z = zipfile.ZipFile(io.BytesIO(data))
-            for n in z.namelist():
-                if not n.endswith('/'):
-                    files[os.path.basename(n)] = z.read(n)
+            # Europe PMC wraps the publisher's archive in an archive of its own.
+            stack = [zipfile.ZipFile(io.BytesIO(data))]
+            while stack:
+                z = stack.pop()
+                for n in z.namelist():
+                    if n.endswith('/'):
+                        continue
+                    inner = z.read(n)
+                    if n.lower().endswith('.zip'):
+                        stack.append(zipfile.ZipFile(io.BytesIO(inner)))
+                    else:
+                        files[os.path.basename(n)] = inner
         elif data[:2] == b'PK':
             files['table-s1.docx' if b'word/document.xml' in data else 'table-s1.xlsx'] = data
         elif data[:4] == b'%PDF':
@@ -120,22 +128,8 @@ def main():
     with open('out/s1-rows.tsv', 'w', encoding='utf-8') as f:
         for r in out:
             f.write('\t'.join(re.sub(r'\s+', ' ', c).strip() for c in r) + '\n')
-    # Two small probes so the next step knows the exact shape of the GBIF answers.
-    probes = {}
-    for key, url in {
-        'match': 'https://api.gbif.org/v1/species/match?kingdom=Plantae&name=Glycyrrhiza%20glabra',
-        'facet': 'https://api.gbif.org/v1/occurrence/search?country=UZ&taxonKey=2965732&limit=0&facet=gadmLevel1Gid&facetLimit=30',
-        'gadm': 'https://api.gbif.org/v1/geocode/gadm/UZB/subdivisions',
-        'vern': 'https://api.gbif.org/v1/species/2965732/vernacularNames?limit=200',
-    }.items():
-        try:
-            probes[key] = json.loads(get(url)[0])
-        except Exception as e:  # noqa: BLE001
-            probes[key] = {'error': f'{type(e).__name__}: {e}'}
-    if isinstance(probes.get('vern'), dict) and 'results' in probes['vern']:
-        probes['vern']['results'] = [v for v in probes['vern']['results'] if v.get('language') in ('eng', 'rus', 'uzb')][:12]
-    with open('out/probe.json', 'w', encoding='utf-8') as f:
-        json.dump({'log': log, 'probes': probes}, f, ensure_ascii=False, indent=1)
+    with open('out/fetch-log.json', 'w', encoding='utf-8') as f:
+        json.dump(log, f, indent=1)
     print(json.dumps(log, indent=1))
     print('rows', len(out))
     return 0 if files else 1
