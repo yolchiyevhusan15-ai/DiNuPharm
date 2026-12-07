@@ -672,4 +672,128 @@ export const CONTENT_UZ: Record<string, string> = {
     'Seskviterpen lakton',
   'Isoflavone':
     'Izoflavon',
+  'Glycyrrhetinic acid and 11β-hydroxysteroid dehydrogenase':
+    'Glitsirretin kislotasi va 11β-gidroksisteroid degidrogenaza',
+  '11β-hydroxysteroid dehydrogenase in the kidney':
+    'Buyrakdagi 11β-gidroksisteroid degidrogenaza',
+  'Observed in a clinical study in humans.':
+    'Odamlardagi klinik tadqiqotda kuzatilgan.',
+  'Inhibition':
+    'Ingibitsiya',
+  'Enzyme':
+    'Ferment',
+  'In the kidney the enzyme converts cortisol into an inactive form.':
+    'Buyrakda bu ferment kortizolni nofaol shaklga aylantiradi.',
+  'Glycyrrhetinic acid inhibits 11β-hydroxysteroid dehydrogenase.':
+    'Glitsirretin kislotasi 11β-gidroksisteroid degidrogenazani ingibirlaydi.',
+  'Receptor':
+    'Retseptor',
+  'Cortisol does not act on the mineralocorticoid receptor of the kidney.':
+    'Kortizol buyrakning mineralokortikoid retseptoriga taʼsir qilmaydi.',
+  'Cortisol is free to act on the renal mineralocorticoid receptors.':
+    'Kortizol buyrakdagi mineralokortikoid retseptorlariga bemalol taʼsir qiladi.',
+  'Kidney':
+    'Buyrak',
+  'Sodium and potassium are handled as usual.':
+    'Natriy va kaliy odatdagidek boshqariladi.',
+  'Sodium is retained and potassium is lost.':
+    'Natriy ushlanib qoladi, kaliy esa yoʻqotiladi.',
+  'Whole body':
+    'Butun organizm',
+  'Blood pressure is not changed by this pathway.':
+    'Qon bosimi bu yoʻl orqali oʻzgarmaydi.',
+  'Blood pressure rises: a state of mineralocorticoid excess.':
+    'Qon bosimi koʻtariladi: mineralokortikoidlar ortiqligi holati.',
+  'Harmine, harmaline and monoamine oxidase A':
+    'Garmin, garmalin va monoaminoksidaza A',
+  'Monoamine oxidase A (MAO-A)':
+    'Monoaminoksidaza A (MAO-A)',
+  'Observed in an enzyme assay with human MAO-A; not confirmed in the living body.':
+    'Odam MAO-A fermenti bilan oʻtkazilgan tahlilda kuzatilgan; tirik organizmda tasdiqlanmagan.',
+  'Monoamine oxidase A breaks down monoamine neurotransmitters.':
+    'Monoaminoksidaza A monoamin neyromediatorlarini parchalaydi.',
+  'Harmaline and harmine inhibit MAO-A reversibly.':
+    'Garmalin va garmin MAO-A ni qaytar tarzda ingibirlaydi.',
+  'Enzyme assay':
+    'Ferment tahlili',
+  'The enzyme works at its full rate.':
+    'Ferment toʻliq tezlikda ishlaydi.',
+  'Seed and root extracts of Peganum harmala inhibited human MAO-A in vitro.':
+    'Peganum harmala urugʻi va ildizi ekstraktlari in vitro sharoitda odam MAO-A fermentini ingibirlagan.',
+  'Not applicable.':
+    'Qoʻllanilmaydi.',
+  'What follows in the body is not recorded: no in-vivo or clinical confirmation is held in DiNuPharm.':
+    'Organizmda bundan keyin nima boʻlishi qayd etilmagan: DiNuPharm’da in vivo yoki klinik tasdiq yoʻq.',
+  'Hyperforin, the pregnane X receptor and CYP3A4':
+    'Giperforin, pregnan X retseptori va CYP3A4',
+  'Pregnane X receptor (PXR)':
+    'Pregnan X retseptori (PXR)',
+  'Mechanism shown in receptor assays and human liver cells; the fall in drug levels was measured in people.':
+    'Mexanizm retseptor tahlillarida va odam jigar hujayralarida koʻrsatilgan; dori darajasining pasayishi odamlarda oʻlchangan.',
+  'Activation':
+    'Faollashtirish',
+  'The pregnane X receptor is not activated.':
+    'Pregnan X retseptori faollashmagan.',
+  'Hyperforin binds the pregnane X receptor as a potent ligand.':
+    'Giperforin pregnan X retseptoriga kuchli ligand sifatida bogʻlanadi.',
+  'Gene expression':
+    'Gen ekspressiyasi',
+  'CYP3A4 is produced at its usual level.':
+    'CYP3A4 odatdagi darajada hosil boʻladi.',
+  'The activated receptor increases transcription of CYP3A4 and other drug-metabolising genes.':
+    'Faollashgan retseptor CYP3A4 va dorilarni metabolizmga uchratuvchi boshqa genlar transkripsiyasini oshiradi.',
+  'Drug levels':
+    'Dori darajasi',
+  'Medicines cleared by CYP3A4 keep their expected plasma concentrations.':
+    'CYP3A4 orqali chiqariladigan dorilar plazmada kutilgan konsentratsiyada saqlanadi.',
+  'In healthy volunteers St John\'s wort lowered the plasma concentrations of indinavir.':
+    'Sogʻlom koʻngillilarda dalachoy indinavirning plazmadagi konsentratsiyasini pasaytirgan.',
+  'Patients':
+    'Bemorlar',
+  'Immunosuppression with ciclosporin is maintained.':
+    'Siklosporin bilan immunosupressiya saqlanib turadi.',
+  'Ciclosporin concentrations fell after St John\'s wort was started, and heart transplant rejection was reported.':
+    'Dalachoy qabul qilina boshlagach siklosporin konsentratsiyasi pasaygan va koʻchirib oʻtkazilgan yurakning koʻchib tushishi qayd etilgan.',
+  'Galantamine and acetylcholinesterase':
+    'Galantamin va atsetilxolinesteraza',
+  'Acetylcholinesterase':
+    'Atsetilxolinesteraza',
+  'Enzyme inhibition was measured in humans.':
+    'Ferment ingibitsiyasi odamlarda oʻlchangan.',
+  'Acetylcholinesterase breaks down acetylcholine.':
+    'Atsetilxolinesteraza atsetilxolinni parchalaydi.',
+  'Galantamine inhibits acetylcholinesterase reversibly.':
+    'Galantamin atsetilxolinesterazani qaytar tarzda ingibirlaydi.',
+  'In people':
+    'Odamlarda',
+  'Cholinesterase activity is not reduced.':
+    'Xolinesteraza faolligi pasaymagan.',
+  'Cholinesterase inhibition followed the plasma concentration of galantamine.':
+    'Xolinesteraza ingibitsiyasi galantaminning plazmadagi konsentratsiyasiga mos kelgan.',
+  'Clinical finding':
+    'Klinik topilma',
+  'A Cochrane review found improved global and cognitive symptoms in mild to moderate Alzheimer\'s disease.':
+    'Cochrane sharhida yengil va oʻrta darajadagi Altsgeymer kasalligida umumiy va kognitiv simptomlar yaxshilangani aniqlangan.',
+  'Capparis spinosa and blood glucose':
+    'Capparis spinosa va qondagi glyukoza',
+  'Carbohydrate absorption and hepatic gluconeogenesis':
+    'Uglevodlar soʻrilishi va jigardagi glyukoneogenez',
+  'Suggested in a review; not demonstrated for a single compound or target.':
+    'Sharhda taklif etilgan; alohida modda yoki nishon uchun isbotlanmagan.',
+  'Small intestine':
+    'Ingichka ichak',
+  'Carbohydrates are absorbed from the small intestine.':
+    'Uglevodlar ingichka ichakdan soʻriladi.',
+  'Proposed: less carbohydrate is absorbed from the small intestine.':
+    'Taklif etilgan: ingichka ichakdan kamroq uglevod soʻriladi.',
+  'Liver':
+    'Jigar',
+  'The liver produces glucose by gluconeogenesis.':
+    'Jigar glyukoneogenez orqali glyukoza hosil qiladi.',
+  'Proposed: hepatic gluconeogenesis is inhibited.':
+    'Taklif etilgan: jigardagi glyukoneogenez ingibirlanadi.',
+  'Reported effect':
+    'Hisobot qilingan taʼsir',
+  'Several studies reported antihyperglycaemic and hypolipidaemic activity of the plant.':
+    'Bir necha tadqiqotda oʻsimlikning antigiperglikemik va gipolipidemik faolligi qayd etilgan.',
 }

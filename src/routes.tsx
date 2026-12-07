@@ -16,6 +16,8 @@ const MapPage = lazy(() => import('./pages/MapPage'))
 const Opportunities = lazy(() => import('./pages/Opportunities'))
 const Library = lazy(() => import('./pages/Library'))
 const Compare = lazy(() => import('./pages/Compare'))
+const Mechanisms = lazy(() => import('./pages/Mechanisms'))
+const Learn = lazy(() => import('./pages/Learn'))
 const About = lazy(() => import('./pages/About'))
 const Login = lazy(() => import('./pages/Login'))
 const Account = lazy(() => import('./pages/Account'))
@@ -48,6 +50,8 @@ export const router = createBrowserRouter(
         { path: 'opportunities', element: <Opportunities /> },
         { path: 'library', element: <Library /> },
         { path: 'compare', element: <Compare /> },
+        { path: 'mechanisms', element: <Mechanisms /> },
+        { path: 'learn', element: <Learn /> },
         { path: 'about', element: <About /> },
         { path: 'login', element: <Login /> },
         { path: 'account', element: <Account /> },

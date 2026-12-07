@@ -10,7 +10,7 @@ const sources = import.meta.glob('../**/*.{ts,tsx}', { query: '?raw', import: 'd
 const SAME = new Set([
   'DOI', 'PMID {0}', 'DOI {0}', 'CID {0}', 'PubChem CID', 'PubChem CID {0}', 'InChIKey', '(PubChem)', 'PhytoADME', 'ADME', 'ADME · {0}',
   '{0} g/mol', '{0} ({1})', 'GBIF', 'GBIF {0}', 'POWO {0}', 'In vitro', 'Formula', 'BibTeX', 'RIS', 'NCBI E-utilities', 'Europe PMC',
-  'PubMed (NCBI)', 'FloraCA', 'FloraGridMap', 'Medicinal Plant Names Services', 'GBIF: {0}',
+  'PubMed (NCBI)', 'FloraCA', 'FloraGridMap', 'Medicinal Plant Names Services', 'GBIF: {0}', '{0}: {1} {2}.',
 ])
 
 function literalKeys(): Map<string, string> {

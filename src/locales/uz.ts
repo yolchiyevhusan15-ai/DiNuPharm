@@ -2003,4 +2003,246 @@ export const UZ: Record<string, string> = {
     'GBIF Backbone Taxonomy’dagi qabul qilingan turga aniq mos keladi; Plants of the World Online bilan hali solishtirilmagan',
   'GBIF lists this name as doubtful; a curator has to check it':
     'GBIF bu nomni shubhali deb koʻrsatadi; kurator tekshirishi kerak',
+  'Mechanism Explorer':
+    'Mexanizmlar eksploreri',
+  'Mechanisms':
+    'Mexanizmlar',
+  'How the compounds act, step by step':
+    'Moddalar qanday taʼsir qiladi — qadam-baqadam',
+  'Learning Centre':
+    'Oʻquv markazi',
+  'Learn':
+    'Oʻqish',
+  'Flashcards, quizzes and a knowledge challenge':
+    'Kartochkalar, testlar va bilim bellashuvi',
+  'Beginner':
+    'Boshlangʻich',
+  'Intermediate':
+    'Oʻrta',
+  'Advanced':
+    'Yuqori',
+  'Research level':
+    'Tadqiqot darajasi',
+  'Plant names':
+    'Oʻsimlik nomlari',
+  'Plant families':
+    'Oʻsimlik oilalari',
+  'Source plants of compounds':
+    'Moddalarning manba oʻsimliklari',
+  'Chemical classes':
+    'Kimyoviy sinflar',
+  'Pharmacokinetic values':
+    'Farmakokinetik qiymatlar',
+  'Mechanisms of action':
+    'Taʼsir mexanizmlari',
+  'Reading a finding':
+    'Topilmani oʻqish',
+  'Which Latin name belongs to the plant called “{0}” in Uzbek?':
+    'Oʻzbekcha “{0}” deb ataladigan oʻsimlikning lotincha nomi qaysi?',
+  '{0} is {1}, family {2}.':
+    '{0} — bu {1}, oilasi {2}.',
+  'Which family does {0} belong to?':
+    '{0} qaysi oilaga mansub?',
+  '{0} is placed in the family {1}.':
+    '{0} — {1} oilasiga kiritilgan.',
+  'Which of these plants is recorded as a source of {0}?':
+    'Quyidagi oʻsimliklardan qaysi biri {0} manbai sifatida qayd etilgan?',
+  '{0} is linked to {1} in the cited source.':
+    'Keltirilgan manbada {0} {1} bilan bogʻlangan.',
+  'To which chemical class does {0} belong?':
+    '{0} qaysi kimyoviy sinfga mansub?',
+  '{0} is recorded as {1} ({2}).':
+    '{0} — {1} ({2}) sifatida qayd etilgan.',
+  '{0} is recorded as {1}.':
+    '{0} — {1} sifatida qayd etilgan.',
+  'Which evidence category does this finding belong to?':
+    'Bu topilma qaysi dalil toifasiga kiradi?',
+  'Study design: {0}. Category: {1}.':
+    'Tadqiqot dizayni: {0}. Toifa: {1}.',
+  'Category: {0}.':
+    'Toifa: {0}.',
+  'No. This kind of evidence cannot show that by itself.':
+    'Yoʻq. Bunday dalil buni oʻzicha koʻrsata olmaydi.',
+  'It is evidence from people, to be read with its limitations.':
+    'Bu odamlardan olingan dalil; uni cheklovlari bilan birga oʻqish kerak.',
+  'Does this finding, taken alone, establish that the treatment works in patients?':
+    'Shu topilmaning oʻzi davo bemorlarda samara berishini isbotlaydimi?',
+  'Yes. It proves clinical efficacy.':
+    'Ha. U klinik samaradorlikni isbotlaydi.',
+  'Limitations recorded: {0}':
+    'Qayd etilgan cheklovlar: {0}',
+  'For which compound was this value reported: {0} = {1} {2} ({3})?':
+    'Bu qiymat qaysi modda uchun qayd etilgan: {0} = {1} {2} ({3})?',
+  'Which target does this mechanism act on: {0}?':
+    'Bu mexanizm qaysi nishonga taʼsir qiladi: {0}?',
+  'Mechanism of action':
+    'Taʼsir mexanizmi',
+  'Open in the Mechanism Explorer':
+    'Mexanizmlar eksplorerida ochish',
+  'No question can be built yet':
+    'Hozircha savol tuzib boʻlmaydi',
+  'Questions are made from the records in the database.':
+    'Savollar bazadagi yozuvlardan tuziladi.',
+  '{0} of {1} correct':
+    '{1} tadan {0} tasi toʻgʻri',
+  '{0} points':
+    '{0} ball',
+  'Longest run of correct answers: {0}':
+    'Ketma-ket toʻgʻri javoblar: {0}',
+  'Worth another look:':
+    'Yana bir koʻrib chiqish kerak:',
+  'New set of questions':
+    'Yangi savollar toʻplami',
+  'Question {0} of {1}':
+    '{1} tadan {0}-savol',
+  'Correct answer':
+    'Toʻgʻri javob',
+  'Correct.':
+    'Toʻgʻri.',
+  'Not quite. The record says:':
+    'Unchalik emas. Yozuvda shunday:',
+  'Open the record':
+    'Yozuvni ochish',
+  'See the result':
+    'Natijani koʻrish',
+  'Next question':
+    'Keyingi savol',
+  'No card can be built yet':
+    'Hozircha kartochka tuzib boʻlmaydi',
+  'Cards are made from the compounds linked to a plant.':
+    'Kartochkalar oʻsimlikka bogʻlangan moddalardan tuziladi.',
+  'Which plant, and what is it used for?':
+    'Qaysi oʻsimlikdan va nima uchun qoʻllaniladi?',
+  'Tap to turn the card':
+    'Kartochkani aylantirish uchun bosing',
+  'This finding is about the plant preparation, not the pure compound.':
+    'Bu topilma toza moddaga emas, oʻsimlik preparatiga tegishli.',
+  'Previous':
+    'Oldingi',
+  'Card {0} of {1}':
+    '{1} tadan {0}-kartochka',
+  'Next':
+    'Keyingi',
+  'Match each compound with its source plant':
+    'Har bir moddani manba oʻsimligi bilan juftlang',
+  'Choose a compound, then the plant it is recorded for.':
+    'Avval moddani, soʻng u qayd etilgan oʻsimlikni tanlang.',
+  'All matched, with {0} wrong tries.':
+    'Hammasi juftlandi, {0} ta xato urinish bilan.',
+  '{0} of {1} matched · {2} wrong tries':
+    '{1} tadan {0} tasi juftlandi · {2} ta xato urinish',
+  'New set':
+    'Yangi toʻplam',
+  'Laboratory or animal study':
+    'Laboratoriya yoki hayvonlardagi tadqiqot',
+  'Study in people':
+    'Odamlardagi tadqiqot',
+  'Sort the findings by the kind of evidence':
+    'Topilmalarni dalil turi boʻyicha saralang',
+  'For each finding choose where it belongs, then check.':
+    'Har bir topilma uchun toifasini tanlang, soʻng tekshiring.',
+  'Kind of evidence':
+    'Dalil turi',
+  'Check':
+    'Tekshirish',
+  'Learn from the records':
+    'Yozuvlar asosida oʻrganing',
+  'Flashcards, quizzes, matching and sorting exercises for students of medicine and pharmacy. Every question is built from a record in the database, so each answer comes with its source.':
+    'Tibbiyot va farmatsiya talabalari uchun kartochkalar, testlar, juftlash va saralash mashqlari. Har bir savol bazadagi yozuvdan tuzilgan, shuning uchun har bir javob oʻz manbasi bilan beriladi.',
+  'Learning activities':
+    'Oʻquv mashgʻulotlari',
+  'Quiz':
+    'Test',
+  'Flashcards':
+    'Kartochkalar',
+  'Matching':
+    'Juftlash',
+  'Sorting':
+    'Saralash',
+  'Challenge':
+    'Bellashuv',
+  'My progress':
+    'Mening natijalarim',
+  'Difficulty':
+    'Qiyinlik darajasi',
+  'How the score is counted':
+    'Ball qanday hisoblanadi',
+  'Twelve questions from all four levels. A correct answer gives {0}, {1}, {2} or {3} points by level; from {5} correct answers in a row each one adds {4} more. Nothing is taken away for a wrong answer.':
+    'Toʻrtala darajadan oʻn ikkita savol. Toʻgʻri javob darajasiga qarab {0}, {1}, {2} yoki {3} ball beradi; ketma-ket {5} ta toʻgʻri javobdan boshlab har biri yana {4} ball qoʻshadi. Xato javob uchun ball olib tashlanmaydi.',
+  'Your best score: {0}.':
+    'Eng yaxshi natijangiz: {0}.',
+  'Questions answered':
+    'Javob berilgan savollar',
+  'Answered correctly':
+    'Toʻgʻri javoblar ulushi',
+  'Challenges finished':
+    'Tugatilgan bellashuvlar',
+  'Best challenge score':
+    'Bellashuvdagi eng yaxshi ball',
+  'By topic':
+    'Mavzular boʻyicha',
+  'Needs practice':
+    'Mashq kerak',
+  '{0} of {1}':
+    '{1} tadan {0}',
+  'Not tried yet':
+    'Hali urinilmagan',
+  'Progress is kept in this browser only. A topic needs practice when fewer than 60% of at least three answers were correct.':
+    'Natijalar faqat shu brauzerda saqlanadi. Kamida uchta javobning 60 foizidan kami toʻgʻri boʻlsa, mavzu mashq talab qiladi.',
+  'Clear my progress':
+    'Natijalarimni tozalash',
+  'Observed in the cited study':
+    'Keltirilgan tadqiqotda kuzatilgan',
+  'Proposed, not demonstrated':
+    'Taklif etilgan, isbotlanmagan',
+  'How the compounds act':
+    'Moddalar qanday taʼsir qiladi',
+  'No mechanism is on record yet':
+    'Hozircha mexanizm kiritilmagan',
+  'A mechanism appears here once a published finding states it.':
+    'Mexanizm bu yerda nashr etilgan topilmada koʻrsatilgandan keyin paydo boʻladi.',
+  'Step through each mechanism that a finding in the database states: the target, what the compound does to it, and what follows. Nothing is shown that a cited finding does not say.':
+    'Bazadagi topilmada koʻrsatilgan har bir mexanizmni qadam-baqadam koʻring: nishon, modda unga nima qiladi va keyin nima boʻladi. Manbali topilmada aytilmagan narsa koʻrsatilmaydi.',
+  'In every step the left side is general textbook background, shown for comparison. Only the right side comes from the cited finding.':
+    'Har bir qadamda chap tomon — taqqoslash uchun berilgan umumiy darslik maʼlumoti. Faqat oʻng tomon manbali topilmadan olingan.',
+  'Mechanisms on record':
+    'Kiritilgan mexanizmlar',
+  'Show the pathway':
+    'Yoʻlni koʻrsatish',
+  'With the compound':
+    'Modda bilan',
+  'Without it':
+    'Moddasiz',
+  'Biological target':
+    'Biologik nishon',
+  'Compound and source plant':
+    'Modda va manba oʻsimlik',
+  'Steps of the pathway':
+    'Yoʻl bosqichlari',
+  'Pause':
+    'Toʻxtatish',
+  'Play the steps':
+    'Bosqichlarni ijro etish',
+  'Previous step':
+    'Oldingi qadam',
+  'Next step':
+    'Keyingi qadam',
+  'Start again':
+    'Boshidan',
+  'Step {0} of {1}':
+    '{1} tadan {0}-qadam',
+  'Motion is reduced on this device; use the step buttons.':
+    'Bu qurilmada harakat kamaytirilgan; qadam tugmalaridan foydalaning.',
+  'Without the compound · general background':
+    'Moddasiz · umumiy maʼlumot',
+  'Textbook background, not a result of the cited study.':
+    'Darslik maʼlumoti, keltirilgan tadqiqot natijasi emas.',
+  'With the compound · from the cited finding':
+    'Modda bilan · manbali topilmadan',
+  'The finding this mechanism rests on':
+    'Bu mexanizm tayanadigan topilma',
+  'How far the evidence goes':
+    'Dalil qayergacha yetadi',
+  'None recorded':
+    'Qayd etilmagan',
 }
