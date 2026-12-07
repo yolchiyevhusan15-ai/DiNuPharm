@@ -44,10 +44,20 @@ export function plantVerification(plant: Plant, index: DataIndex): Record<Verifi
           ? { ok: false, basis: tr('GBIF matched the printed name only approximately; a curator has to confirm it') }
           : { ok: false, basis: tr('No match in the GBIF Backbone Taxonomy; the name is shown as printed in the source') }
 
+  const wcvp = plant.db?.wcvp
+  const lotus = plant.db?.lotus
   const occurrence: StepResult =
     occurrences > 0
       ? { ok: true, basis: tr('{0} curated occurrence records', occurrences) }
-      : c
+      : wcvp === 'native' || wcvp === 'introduced'
+        ? {
+            ok: true,
+            basis:
+              wcvp === 'native'
+                ? tr('The World Checklist of Vascular Plants lists Uzbekistan in the native range')
+                : tr('The World Checklist of Vascular Plants lists the species as introduced in Uzbekistan'),
+          }
+        : c
         ? {
             ok: true,
             basis:
@@ -68,7 +78,12 @@ export function plantVerification(plant: Plant, index: DataIndex): Record<Verifi
         : c
           ? { ok: true, basis: tr('Counted among the medicinal plants in the checklist; the specific use is not recorded') }
           : { ok: false, basis: tr('No record of traditional use') },
-    phytochemistry: links > 0 ? { ok: true, basis: tr('{0} compounds linked with a source', links) } : { ok: false, basis: tr('No compound linked yet') },
+    phytochemistry:
+      links > 0
+        ? { ok: true, basis: tr('{0} compounds linked with a source', links) }
+        : lotus && lotus.compounds > 0 && lotus.references > 0
+          ? { ok: true, basis: tr('LOTUS (Wikidata) lists {0} compounds with {1} references; not curated', lotus.compounds, lotus.references) }
+          : { ok: false, basis: tr('No compound linked yet') },
     experimental:
       experimental > 0 ? { ok: true, basis: tr('{0} in-vitro or animal findings', experimental) } : { ok: false, basis: tr('No in-vitro or animal finding recorded') },
     clinical:

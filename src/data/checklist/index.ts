@@ -1,5 +1,6 @@
-import type { ChecklistInfo, Plant } from '../../lib/types'
+import type { ChecklistInfo, DbInfo, Plant, WcvpStatus } from '../../lib/types'
 import raw from './abduraimov-2023.json'
+import enrichment from './enrichment.json'
 
 /**
  * The checklist of medicinal plants of the arid regions of Uzbekistan (Abduraimov et al.
@@ -44,6 +45,24 @@ const FILE = raw as unknown as ChecklistFile
 export const CHECKLIST_SOURCE_ID = FILE.source.id
 export const CHECKLIST_BUILT = FILE.built
 export const CHECKLIST_PRINTED_NAMES = FILE.printed_names
+
+const DB = enrichment as unknown as { built: string; species: Record<string, Omit<DbInfo, 'built'>> }
+export const ENRICHMENT_BUILT = DB.built
+export const WCVP_SOURCE_ID = 'govaerts-2021'
+const dbOf = (key: number | null | undefined): DbInfo | undefined => {
+  const e = key ? DB.species[String(key)] : undefined
+  return e ? { ...e, built: DB.built } : undefined
+}
+
+/** Origin notes written from the WCVP status; fixed texts so they can be translated. */
+export const WCVP_NOTE: Record<WcvpStatus, string> = {
+  native: 'The World Checklist of Vascular Plants (Kew) lists Uzbekistan in the native range of this species. Read through the GBIF species API; not yet checked by a curator.',
+  introduced: 'The World Checklist of Vascular Plants (Kew) lists the species as introduced in Uzbekistan. Read through the GBIF species API; not yet checked by a curator.',
+  not_listed:
+    'The checklist records the species in Uzbekistan, but the World Checklist of Vascular Plants (Kew) does not list Uzbekistan in its range. A curator has to reconcile the two.',
+  absent:
+    'The checklist records the species in Uzbekistan, but the World Checklist of Vascular Plants (Kew) marks it as absent there. A curator has to reconcile the two.',
+}
 
 export const CHECKLIST_ORIGIN_NOTE =
   'Listed for the arid regions of Uzbekistan in the cited checklist. Whether the species is native, cultivated or introduced there has not been checked yet.'
@@ -129,8 +148,21 @@ export function mergeChecklist(curated: Plant[]): Plant[] {
     if (ids.has(id)) id = `${id}-${t.key}`
     ids.add(id)
     const i = info(t.printed, t)
+    const db = dbOf(t.key)
+    const wcvp = db?.wcvp
     added.push({
       ...blank(id, t.name, i),
+      // Status from WCVP when it gives one: native or introduced is stated by that source;
+      // when WCVP and the checklist disagree the status stays uncertain.
+      ...(wcvp === 'native' || wcvp === 'introduced'
+        ? { origin_status: wcvp, origin_note: WCVP_NOTE[wcvp], origin_source_id: WCVP_SOURCE_ID }
+        : wcvp
+          ? { origin_note: WCVP_NOTE[wcvp] }
+          : {}),
+      uz_name: db?.names.uz?.name ?? null,
+      ru_name: db?.names.ru?.name ?? null,
+      en_name: db?.names.en?.name ?? null,
+      db,
       author: t.author,
       family: t.family ?? i.family_printed ?? 'Not recorded',
       genus: t.genus ?? t.name.split(' ')[0],
@@ -154,5 +186,13 @@ export function mergeChecklist(curated: Plant[]): Plant[] {
     added.push({ ...blank(id, latin, info([u])), author: u.printed.slice(latin.length).trim() || null })
   }
   // A curated record without a GBIF key takes the key of its checklist match, which turns on the live GBIF panels.
-  return [...curated.map((p) => (enriched.has(p.id) ? { ...p, gbif_key: p.gbif_key ?? enriched.get(p.id)!.gbif_key, checklist: enriched.get(p.id) } : p)), ...added]
+  return [
+    ...curated.map((p) => {
+      const c = enriched.get(p.id)
+      const key = p.gbif_key ?? c?.gbif_key ?? null
+      const db = dbOf(key)
+      return c || db ? { ...p, gbif_key: key, ...(c ? { checklist: c } : {}), ...(db ? { db } : {}) } : p
+    }),
+    ...added,
+  ]
 }

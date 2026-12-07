@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { CONTENT_UZ } from '../../locales/content.uz'
 import { seedDataset } from '../seed'
-import { CHECKLIST_ORIGIN_NOTE, CHECKLIST_PRINTED_NAMES, CHECKLIST_SOURCE_ID, mergeChecklist } from './index'
+import { CHECKLIST_ORIGIN_NOTE, CHECKLIST_PRINTED_NAMES, CHECKLIST_SOURCE_ID, mergeChecklist, WCVP_NOTE, WCVP_SOURCE_ID } from './index'
 
 const curated = seedDataset.plants
 const merged = mergeChecklist(curated)
@@ -14,6 +14,7 @@ describe('species checklist', () => {
       const copy = { ...merged.find((m) => m.id === p.id)! }
       const key = copy.checklist?.gbif_key ?? null
       delete copy.checklist
+      delete copy.db
       // the only field a curated record may gain is a GBIF key it did not have
       expect(copy).toEqual({ ...p, gbif_key: p.gbif_key ?? key })
     }
@@ -38,12 +39,27 @@ describe('species checklist', () => {
 
   it('attaches nothing the checklist does not say', () => {
     expect(seedDataset.sources.some((s) => s.id === CHECKLIST_SOURCE_ID)).toBe(true)
-    expect(CHECKLIST_ORIGIN_NOTE in CONTENT_UZ).toBe(true)
+    expect(seedDataset.sources.some((s) => s.id === WCVP_SOURCE_ID)).toBe(true)
+    for (const note of [CHECKLIST_ORIGIN_NOTE, ...Object.values(WCVP_NOTE)]) expect(note in CONTENT_UZ, note).toBe(true)
     for (const p of added) {
-      expect(p.origin_status).toBe('uncertain')
-      expect(p.origin_source_id).toBe(CHECKLIST_SOURCE_ID)
+      // native or introduced only where WCVP says so; otherwise uncertain
+      if (p.origin_status === 'uncertain') expect(p.origin_source_id).toBe(CHECKLIST_SOURCE_ID)
+      else {
+        expect(['native', 'introduced']).toContain(p.origin_status)
+        expect(p.db?.wcvp).toBe(p.origin_status)
+        expect(p.origin_source_id).toBe(WCVP_SOURCE_ID)
+      }
+      // a common name is filled only from a named database, and never repeats the Latin name
+      for (const l of ['uz', 'ru', 'en'] as const) {
+        const name = p[`${l}_name`]
+        if (name) {
+          expect(p.db?.names[l]?.name).toBe(name)
+          expect(name.toLowerCase()).not.toBe(p.latin_name.toLowerCase())
+        }
+      }
+      if (p.ru_name) expect(p.ru_name).toMatch(/[А-Яа-яЁё]/)
       expect(p.verification_status).toBe('unverified')
-      expect([p.uz_name, p.ru_name, p.en_name, p.description, p.habitat, p.life_form, p.native_range, p.conservation_status, p.powo_id]).toEqual(Array(9).fill(null))
+      expect([p.description, p.habitat, p.life_form, p.native_range, p.conservation_status, p.powo_id]).toEqual(Array(6).fill(null))
       expect(p.parts_used).toEqual([])
       expect(p.latin_name).toMatch(/^[A-Z][a-z-]+ [a-z×-]+$/)
       if (p.checklist!.match === 'NONE') expect(p.gbif_key).toBeNull()

@@ -800,4 +800,12 @@ export const CONTENT_UZ: Record<string, string> = {
     'Yadro retseptori',
   'Metabolic process':
     'Metabolik jarayon',
+  'The World Checklist of Vascular Plants (Kew) lists Uzbekistan in the native range of this species. Read through the GBIF species API; not yet checked by a curator.':
+    'Vaskulyar oʻsimliklar jahon roʻyxati (WCVP, Kyu) Oʻzbekistonni bu turning tabiiy areali ichida koʻrsatadi. GBIF API orqali oʻqilgan; kurator hali tekshirmagan.',
+  'The World Checklist of Vascular Plants (Kew) lists the species as introduced in Uzbekistan. Read through the GBIF species API; not yet checked by a curator.':
+    'Vaskulyar oʻsimliklar jahon roʻyxati (WCVP, Kyu) turni Oʻzbekistonga introduksiya qilingan deb koʻrsatadi. GBIF API orqali oʻqilgan; kurator hali tekshirmagan.',
+  'The checklist records the species in Uzbekistan, but the World Checklist of Vascular Plants (Kew) does not list Uzbekistan in its range. A curator has to reconcile the two.':
+    'Roʻyxatda tur Oʻzbekiston uchun keltirilgan, lekin Vaskulyar oʻsimliklar jahon roʻyxati (WCVP, Kyu) Oʻzbekistonni uning areali ichida koʻrsatmaydi. Ikkalasini kurator solishtirishi kerak.',
+  'The checklist records the species in Uzbekistan, but the World Checklist of Vascular Plants (Kew) marks it as absent there. A curator has to reconcile the two.':
+    'Roʻyxatda tur Oʻzbekiston uchun keltirilgan, lekin Vaskulyar oʻsimliklar jahon roʻyxati (WCVP, Kyu) uni u yerda yoʻq deb belgilaydi. Ikkalasini kurator solishtirishi kerak.',
 }

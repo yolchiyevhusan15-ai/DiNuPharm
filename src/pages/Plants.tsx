@@ -23,6 +23,7 @@ const EVIDENCE_OPTIONS = [
   { value: 'preclinical', label: tr('Preclinical evidence only') },
   { value: 'safety', label: tr('Has a safety record') },
   { value: 'adme', label: tr('Has pharmacokinetic data') },
+  { value: 'trials', label: tr('Has registered clinical studies') },
   { value: 'none', label: tr('No curated findings yet') },
 ]
 const KEYS = ['q', 'region', 'family', 'category', 'compound', 'evidence', 'conservation', 'origin', 'verified', 'record', 'part', 'activity', 'sort'] as const
@@ -31,6 +32,7 @@ const SORTS = [
   { value: 'za', label: tr('Name, Z to A') },
   { value: 'findings', label: tr('Most findings first') },
   { value: 'records', label: tr('Most GBIF records in Uzbekistan first') },
+  { value: 'papers', label: tr('Most papers first (Europe PMC)') },
 ]
 const VERIFIED_OPTIONS = [
   ...VERIFICATION_STEPS.map((s) => ({ value: s, label: STEP_LABEL[s] })),
@@ -103,7 +105,9 @@ export default function Plants() {
       if (activity && !(index.claimsOfPlant.get(p.id) ?? []).some((c) => c.domain === 'pharmacology' && c.category === activity)) return false
       if (verified === 'awaiting' ? p.verification_status !== 'unverified' : verified && !plantVerification(p, index)[verified as VerificationStep]?.ok) return false
       if (compound && !(index.compoundsOfPlant.get(p.id) ?? []).some((l) => l.compound_id === compound)) return false
-      if (evidence) {
+      if (evidence === 'trials') {
+        if (!p.db?.trials?.total) return false
+      } else if (evidence) {
         const m = plantMaturity(p, index)
         if (evidence === 'human' && !m.hasHuman) return false
         if (evidence === 'preclinical' && (m.hasHuman || m.total === 0)) return false
@@ -119,6 +123,10 @@ export default function Plants() {
     if (sort === 'findings') {
       const n = new Map(list.map((p) => [p.id, plantMaturity(p, index).total]))
       return list.sort((a, b) => n.get(b.id)! - n.get(a.id)! || byName(a, b))
+    }
+    if (sort === 'papers') {
+      const n = (p: Plant) => p.db?.papers?.total ?? -1
+      return list.sort((a, b) => n(b) - n(a) || byName(a, b))
     }
     if (sort === 'records') {
       const n = (p: Plant) => Math.max(index.occurrencesOfPlant.get(p.id)?.length ?? 0, p.checklist?.gbif_records ?? 0)
