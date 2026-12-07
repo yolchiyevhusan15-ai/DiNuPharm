@@ -267,7 +267,31 @@ export const researchQuestionSchema = z.object({
 })
 
 export type Source = z.output<typeof sourceSchema>
-export type Plant = z.output<typeof plantSchema>
+/**
+ * What a published species checklist and the GBIF API say about a plant. It is attached in
+ * the browser to the plants read from the database (see `data/checklist`); it is never
+ * stored with a curated record and no curator has reviewed it.
+ */
+export interface ChecklistInfo {
+  source_id: string
+  /** True when the species has no curated profile and is known from the checklist alone. */
+  only: boolean
+  /** The names as printed in the source, synonyms and subspecies included. */
+  printed_names: string[]
+  family_printed: string | null
+  /** How GBIF matched the printed name: EXACT, FUZZY, or NONE when it found no species. */
+  match: 'EXACT' | 'FUZZY' | 'NONE'
+  confidence: number | null
+  /** Key of the species in the GBIF Backbone Taxonomy; null without a match. */
+  gbif_key: number | null
+  /** Status of the species in the GBIF Backbone: ACCEPTED or DOUBTFUL; null without a match. */
+  taxon_status: string | null
+  /** GBIF occurrence records for Uzbekistan, in total and by region (ISO 3166-2). */
+  gbif_records: number | null
+  gbif_regions: Record<string, number>
+  built: string
+}
+export type Plant = z.output<typeof plantSchema> & { checklist?: ChecklistInfo }
 export type Compound = z.output<typeof compoundSchema>
 export type PlantCompound = z.output<typeof plantCompoundSchema>
 export type Claim = z.output<typeof claimSchema>

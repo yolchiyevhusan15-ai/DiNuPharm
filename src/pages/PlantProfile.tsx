@@ -2,6 +2,7 @@ import { ChevronLeft, Download } from 'lucide-react'
 import { lazy, Suspense, useEffect, useMemo, useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router'
 import { Cite, ReferenceItem } from '../components/Cite'
+import { ChecklistNotice, VerificationCard } from '../components/verification'
 import { DrugRow } from '../components/drugs'
 import { LiteraturePanel, LotusCompoundsPanel, TrialsPanel } from '../components/live'
 import { PlantPhoto } from '../components/PlantPhoto'
@@ -191,6 +192,7 @@ export default function PlantProfile() {
       <TabPanel id="overview" active={tab}>
         <div className="grid gap-6 xl:grid-cols-[3fr_2fr]">
           <div className="space-y-6">
+            <ChecklistNotice plant={plant} />
             <Card>
               <SectionTitle>{tr('Key facts')}</SectionTitle>
               <DefinitionList
@@ -229,6 +231,7 @@ export default function PlantProfile() {
                 ]}
               />
             </Card>
+            <VerificationCard plant={plant} />
             <Card>
               <SectionTitle hint={tr('What it is used for and how the body handles it')}>{tr('Medicines and compounds from this plant')}</SectionTitle>
               {view.drugs.length === 0 ? (

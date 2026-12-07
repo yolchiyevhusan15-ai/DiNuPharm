@@ -26,6 +26,15 @@ evidence category. Where nothing has been curated the interface says
 | Methodology | `/about` | Evidence rules and the source integration matrix |
 | Admin & Curation | `/admin` | Add, edit, review, approve and archive records; revision history; roles |
 
+
+### 500+ species
+
+The catalog holds 532 species: 17 curated profiles and 515 species of a published checklist
+(Abduraimov et al. 2023, Table S1, CC BY 4.0), matched in the GBIF Backbone Taxonomy by
+`scripts/checklist`. A checklist record states only that the species is counted among the
+medicinal plants of the arid regions of Uzbekistan; uses, compounds and effects are added
+only by curation. See `docs/DATA_CURATION.md`, "The species checklist".
+
 ## Interface languages
 
 The interface is available in English and Uzbek (Latin script). The switch is in the top bar

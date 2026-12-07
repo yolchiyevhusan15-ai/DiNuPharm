@@ -1,0 +1,27 @@
+name: Checklist data
+
+# Builds the species checklist data from its published source and the GBIF API.
+# Runs only when the import scripts change or when started by hand.
+on:
+  workflow_dispatch:
+  push:
+    branches: ['claude/checklist-import']
+    paths: ['scripts/checklist/**', '.github/workflows/checklist.yml']
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/checklist/build_checklist.py
+      - name: Publish the data on its own branch
+        if: always()
+        run: |
+          cd out
+          git init -q && git checkout -q -b claude/checklist-data
+          git add . && git -c user.name=github-actions -c user.email=github-actions@github.com commit -qm "Checklist data built from ${GITHUB_SHA}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:claude/checklist-data

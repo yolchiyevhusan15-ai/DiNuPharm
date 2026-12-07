@@ -40,7 +40,7 @@ export const UZ: Record<string, string> = {
   'Any compound':
     'Istalgan birikma',
   'Verification':
-    'Tekshiruv',
+    'Tasdiqlanganlik',
   'Any status':
     'Istalgan holat',
   'Not yet established':
@@ -1000,11 +1000,9 @@ export const UZ: Record<string, string> = {
   'The database could not be loaded':
     'Maʼlumotlar bazasini yuklab boʻlmadi',
   'Database statistics':
-    'Maʼlumotlar bazasi statistikasi',
+    'Baza statistikasi',
   'Plant species':
     'Oʻsimlik turlari',
-  'Published profiles':
-    'Eʼlon qilingan profillar',
   '{0} plant links':
     '{0} ta oʻsimlik bilan bogʻlanish',
   'Sourced findings':
@@ -1473,8 +1471,6 @@ export const UZ: Record<string, string> = {
     'Dorivor oʻsimliklar bazasi',
   'Medicinal plants recorded in Uzbekistan':
     'Oʻzbekistonda qayd etilgan dorivor oʻsimliklar',
-  'Uzbek, Latin, Russian and English names, taxonomy, origin status, occurrence records and the evidence curated for each species.':
-    'Oʻzbekcha, lotincha, ruscha va inglizcha nomlar, taksonomiya, kelib chiqish maqomi, tarqalish yozuvlari va har bir tur uchun kiritilgan dalillar.',
   'Search plants by name':
     'Oʻsimliklarni nomi boʻyicha qidirish',
   'Latin, Uzbek, Russian or English name':
@@ -1885,4 +1881,126 @@ export const UZ: Record<string, string> = {
     'Filtrlarni yashirish',
   'More filters':
     'Boshqa filtrlar',
+  'GBIF: {0} records in Uzbekistan':
+    'GBIF: Oʻzbekistonda {0} ta yozuv',
+  'GBIF: no record for Uzbekistan':
+    'GBIF: Oʻzbekiston boʻyicha yozuv yoʻq',
+  'Checklist record':
+    'Roʻyxat yozuvi',
+  'Each line is true only when a record supports it; none is assumed from another':
+    'Har bir satr faqat yozuv bilan tasdiqlangandagina belgilanadi; biri ikkinchisidan taxmin qilinmaydi',
+  'Verification: {0} of {1}':
+    'Tasdiqlanganlik: {1} tadan {0} tasi',
+  'Checklist record, not a curated profile':
+    'Bu roʻyxat yozuvi, kurator tayyorlagan profil emas',
+  'Also listed in the checklist of arid-region medicinal plants':
+    'Arid hududlar dorivor oʻsimliklari roʻyxatida ham bor',
+  'This species is included because a published checklist counts it among the medicinal plants of the arid regions of Uzbekistan. No curator has built its profile yet, so uses, compounds, effects and safety are not documented here.':
+    'Bu tur nashr etilgan roʻyxatda Oʻzbekiston arid hududlarining dorivor oʻsimliklari qatorida keltirilgani uchun kiritilgan. Kurator uning profilini hali tayyorlamagan, shuning uchun qoʻllanilishi, moddalari, taʼsirlari va xavfsizligi bu yerda hujjatlashtirilmagan.',
+  'The same species appears in the published checklist of medicinal plants of the arid regions of Uzbekistan.':
+    'Shu tur Oʻzbekiston arid hududlari dorivor oʻsimliklarining nashr etilgan roʻyxatida ham keltirilgan.',
+  'Name in the source: {0}':
+    'Manbadagi nomi: {0}',
+  'Counted from the records in the database each time this page opens':
+    'Sahifa har ochilganda bazadagi yozuvlardan qayta hisoblanadi',
+  'Registered species':
+    'Roʻyxatga olingan turlar',
+  '{0} curated profiles, {1} from the checklist only':
+    '{0} ta kuratorlik profili, {1} tasi faqat roʻyxatdan',
+  '{0} of them at checklist level only':
+    'shundan {0} tasi faqat roʻyxat darajasida',
+  'Awaiting curator review':
+    'Kurator tekshiruvini kutmoqda',
+  'The checklist prints {0} names. Synonyms and subspecies of one species are counted once, so the number of species is lower.':
+    'Roʻyxatda {0} ta nom bosilgan. Bir turning sinonimlari va kenja turlari bir marta sanaladi, shuning uchun turlar soni kamroq.',
+  '{0} checklist species have no curated profile yet':
+    'Roʻyxatdagi {0} ta turning kuratorlik profili hali yoʻq',
+  'They are known here only from a published checklist and the GBIF name match. Uses, compounds and effects have not been curated for any of them.':
+    'Ular bu yerda faqat nashr etilgan roʻyxat va GBIF nom mosligi orqali maʼlum. Hech biri uchun qoʻllanilishi, moddalari va taʼsirlari kiritilmagan.',
+  'Name checked against a taxonomic source':
+    'Nomi taksonomik manba bilan tekshirilgan',
+  'Occurrence in Uzbekistan documented':
+    'Oʻzbekistonda uchrashi hujjatlashtirilgan',
+  'Traditional medicinal use documented':
+    'Anʼanaviy tibbiy qoʻllanilishi hujjatlashtirilgan',
+  'Chemical composition investigated':
+    'Kimyoviy tarkibi oʻrganilgan',
+  'Pharmacological activity studied experimentally':
+    'Farmakologik faolligi tajribada oʻrganilgan',
+  'Clinical evidence available':
+    'Klinik dalil mavjud',
+  'Accepted name read on the Plants of the World Online taxon page':
+    'Qabul qilingan nom Plants of the World Online takson sahifasidan oʻqilgan',
+  'GBIF matched the printed name only approximately; a curator has to confirm it':
+    'GBIF bosilgan nomni faqat taxminan moslashtirdi; kurator tasdiqlashi kerak',
+  'No match in the GBIF Backbone Taxonomy; the name is shown as printed in the source':
+    'GBIF Backbone Taxonomy’da mos nom topilmadi; nom manbada bosilganidek koʻrsatilgan',
+  '{0} curated occurrence records':
+    '{0} ta kuratorlik tarqalish yozuvi',
+  'Listed for the arid regions of Uzbekistan in the checklist':
+    'Roʻyxatda Oʻzbekistonning arid hududlari uchun keltirilgan',
+  'Listed for the arid regions of Uzbekistan in the checklist; GBIF holds {0} occurrence records for Uzbekistan':
+    'Roʻyxatda Oʻzbekistonning arid hududlari uchun keltirilgan; GBIF’da Oʻzbekiston boʻyicha {0} ta tarqalish yozuvi bor',
+  'Stated by the source cited for its origin status':
+    'Kelib chiqish maqomi uchun keltirilgan manbada aytilgan',
+  'No source confirming that the species grows in Uzbekistan has been read':
+    'Tur Oʻzbekistonda oʻsishini tasdiqlovchi manba oʻqilmagan',
+  '{0} sourced records of traditional use':
+    'Anʼanaviy qoʻllanilish boʻyicha {0} ta manbali yozuv',
+  'Counted among the medicinal plants in the checklist; the specific use is not recorded':
+    'Roʻyxatda dorivor oʻsimliklar qatorida sanalgan; aniq qoʻllanilishi yozilmagan',
+  'No record of traditional use':
+    'Anʼanaviy qoʻllanilish yozuvi yoʻq',
+  '{0} compounds linked with a source':
+    'Manba bilan bogʻlangan {0} ta modda',
+  '{0} in-vitro or animal findings':
+    '{0} ta in vitro yoki hayvonlardagi topilma',
+  'No in-vitro or animal finding recorded':
+    'In vitro yoki hayvonlardagi topilma kiritilmagan',
+  '{0} clinical trials or systematic reviews':
+    '{0} ta klinik sinov yoki tizimli sharh',
+  'No clinical trial or systematic review recorded':
+    'Klinik sinov yoki tizimli sharh kiritilmagan',
+  '{0} with a curated profile':
+    '{0} tasida kuratorlik profili bor',
+  'Curated records and GBIF occurrence counts; a record documents a collection or observation, not a medicinal effect':
+    'Kuratorlik yozuvlari va GBIF tarqalish yozuvlari soni; yozuv yigʻilgan yoki kuzatilganini bildiradi, dorivor taʼsirni emas',
+  'Species documented in {0}':
+    '{0} hududida qayd etilgan turlar',
+  'Species documented by region':
+    'Hududlar boʻyicha qayd etilgan turlar',
+  'Open in the catalog':
+    'Katalogda ochish',
+  'curated':
+    'kuratorlik yozuvi',
+  'Name, Z to A':
+    'Nomi, Z dan A gacha',
+  'Most findings first':
+    'Avval topilmasi koʻplari',
+  'Most GBIF records in Uzbekistan first':
+    'Avval Oʻzbekistondagi GBIF yozuvi koʻplari',
+  'Curated profile':
+    'Kuratorlik profili',
+  'Curated profiles and the species of a published checklist, each with its taxonomy, origin status, occurrence records and the evidence on record. A checklist record says only that the species is counted among the medicinal plants; it is not evidence of an effect.':
+    'Kuratorlik profillari va nashr etilgan roʻyxatdagi turlar: har biri taksonomiyasi, kelib chiqish maqomi, tarqalish yozuvlari va kiritilgan dalillari bilan. Roʻyxat yozuvi tur dorivor oʻsimliklar qatorida sanalganini bildiradi, xolos; bu taʼsirining isboti emas.',
+  'All records':
+    'Barcha yozuvlar',
+  'Plant part used':
+    'Ishlatiladigan qismi',
+  'Any part':
+    'Istalgan qism',
+  'Any activity':
+    'Istalgan faollik',
+  'Sort':
+    'Saralash',
+  'Name, A to Z':
+    'Nomi, A dan Z gacha',
+  'Showing {0} of {1}':
+    '{1} tadan {0} tasi koʻrsatilmoqda',
+  'Show more species':
+    'Yana turlarni koʻrsatish',
+  'Exact match to an accepted species of the GBIF Backbone Taxonomy; not yet compared with Plants of the World Online':
+    'GBIF Backbone Taxonomy’dagi qabul qilingan turga aniq mos keladi; Plants of the World Online bilan hali solishtirilmagan',
+  'GBIF lists this name as doubtful; a curator has to check it':
+    'GBIF bu nomni shubhali deb koʻrsatadi; kurator tekshirishi kerak',
 }
