@@ -1,0 +1,832 @@
+{
+ "10.1001/jama.289.12.1537": {
+  "title": "Efficacy and Safety of Ephedra and Ephedrine for Weight Loss and Athletic Performance",
+  "journal": "JAMA",
+  "year": 2003,
+  "volume": "289",
+  "issue": "12",
+  "page": "1537",
+  "first_author": "Shekelle",
+  "updated_by": []
+ },
+ "10.1002/14651858.CD000448.pub3": {
+  "title": "St John's wort for major depression",
+  "journal": "Cochrane Database of Systematic Reviews",
+  "year": 2008,
+  "volume": null,
+  "issue": null,
+  "page": null,
+  "first_author": "Linde",
+  "updated_by": []
+ },
+ "10.1002/14651858.CD001747.pub3": {
+  "title": "Galantamine for Alzheimer's disease and mild cognitive impairment",
+  "journal": "Cochrane Database of Systematic Reviews",
+  "year": 2006,
+  "volume": "2009",
+  "issue": "1",
+  "page": null,
+  "first_author": "Loy",
+  "updated_by": [
+   {
+    "type": "new_version",
+    "doi": "10.1002/14651858.cd001747.pub4"
+   }
+  ]
+ },
+ "10.1002/j.1552-4604.1997.tb04769.x": {
+  "title": "Pharmacokinetics and Cardiovascular Effects of Ma‐Huang (<i>Ephedra sinica</i>) in Normotensive Adults",
+  "journal": "The Journal of Clinical Pharmacology",
+  "year": 1997,
+  "volume": "37",
+  "issue": "2",
+  "page": "116-122",
+  "first_author": "White",
+  "updated_by": []
+ },
+ "10.1002/jcsm.13195": {
+  "title": "A Phase 1 study for safety and pharmacokinetics of BIO101 (20‐hydroxyecdysone) in healthy young and older adults",
+  "journal": "Journal of Cachexia, Sarcopenia and Muscle",
+  "year": 2023,
+  "volume": "14",
+  "issue": "3",
+  "page": "1259-1273",
+  "first_author": "Dioh",
+  "updated_by": []
+ },
+ "10.1002/ptr.1337": {
+  "title": "Ephedra in perspective – a current review",
+  "journal": "Phytotherapy Research",
+  "year": 2003,
+  "volume": "17",
+  "issue": "7",
+  "page": "703-712",
+  "first_author": "Abourashed",
+  "updated_by": []
+ },
+ "10.1002/ptr.5684": {
+  "title": "Pharmacological Effects of <i>Capparis spinosa</i> L.",
+  "journal": "Phytotherapy Research",
+  "year": 2016,
+  "volume": "30",
+  "issue": "11",
+  "page": "1733-1744",
+  "first_author": "Nabavi",
+  "updated_by": []
+ },
+ "10.1002/ptr.5840": {
+  "title": "Pharmacognosy, Phytochemistry and Pharmacological Properties of\n                    <i>Achillea millefolium</i>\n                    L.: A Review",
+  "journal": "Phytotherapy Research",
+  "year": 2017,
+  "volume": "31",
+  "issue": "8",
+  "page": "1140-1161",
+  "first_author": "Ali",
+  "updated_by": []
+ },
+ "10.1002/ptr.6103": {
+  "title": "Carvacrol and human health: A comprehensive review",
+  "journal": "Phytotherapy Research",
+  "year": 2018,
+  "volume": "32",
+  "issue": "9",
+  "page": "1675-1687",
+  "first_author": "Sharifi‐Rad",
+  "updated_by": []
+ },
+ "10.1002/ptr.6178": {
+  "title": "Liquorice (\n                    <scp>\n                      <i>Glycyrrhiza glabra</i>\n                    </scp>\n                    ): A phytochemical and pharmacological review",
+  "journal": "Phytotherapy Research",
+  "year": 2018,
+  "volume": "32",
+  "issue": "12",
+  "page": "2323-2339",
+  "first_author": "Pastorino",
+  "updated_by": []
+ },
+ "10.1007/BF00597579": {
+  "title": "Method of obtaining allapinine from the epigeal part of Aconitum leucostomum",
+  "journal": "Chemistry of Natural Compounds",
+  "year": 1988,
+  "volume": "24",
+  "issue": "1",
+  "page": "79-81",
+  "first_author": "Sadikov",
+  "updated_by": []
+ },
+ "10.1007/s12231-011-9154-3": {
+  "title": "Yarrow (Achillea millefolium L.): A Neglected Panacea? A Review of Ethnobotany, Bioactivity, and Biomedical Research1",
+  "journal": "Economic Botany",
+  "year": 2011,
+  "volume": "65",
+  "issue": "2",
+  "page": "209-225",
+  "first_author": "Applequist",
+  "updated_by": []
+ },
+ "10.1016/S0140-6736(99)05467-7": {
+  "title": "Acute heart transplant rejection due to Saint John's wort",
+  "journal": "The Lancet",
+  "year": 2000,
+  "volume": "355",
+  "issue": "9203",
+  "page": "548-549",
+  "first_author": "Ruschitzka",
+  "updated_by": []
+ },
+ "10.1016/S0140-6736(99)05712-8": {
+  "title": "Indinavir concentrations and St John's wort",
+  "journal": "The Lancet",
+  "year": 2000,
+  "volume": "355",
+  "issue": "9203",
+  "page": "547-548",
+  "first_author": "Piscitelli",
+  "updated_by": [
+   {
+    "type": "erratum",
+    "doi": "10.1016/s0140-6736(05)71787-6"
+   }
+  ]
+ },
+ "10.1016/S0378-8741(00)00212-9": {
+  "title": "The traditional uses, chemical constituents and biological activities of Plantago major L. A review",
+  "journal": "Journal of Ethnopharmacology",
+  "year": 2000,
+  "volume": "71",
+  "issue": "1-2",
+  "page": "1-21",
+  "first_author": "Samuelsen",
+  "updated_by": []
+ },
+ "10.1016/j.biopha.2017.05.082": {
+  "title": "Antidiabetic properties of Capparis spinosa L. and its components",
+  "journal": "Biomedicine &amp; Pharmacotherapy",
+  "year": 2017,
+  "volume": "92",
+  "issue": null,
+  "page": "293-302",
+  "first_author": "Vahid",
+  "updated_by": []
+ },
+ "10.1016/j.biopha.2023.115638": {
+  "title": "Effect of caper fruit (Capparis spinosa L.) consumption on liver enzymes, lipid profile, fasting plasma glucose, and weight loss. A systematic review and a preliminary meta-analysis of randomized controlled trials",
+  "journal": "Biomedicine &amp; Pharmacotherapy",
+  "year": 2023,
+  "volume": "168",
+  "issue": null,
+  "page": "115638",
+  "first_author": "Perna",
+  "updated_by": []
+ },
+ "10.1016/j.ctim.2013.07.003": {
+  "title": "Capparis spinosa L. (Caper) fruit extract in treatment of type 2 diabetic patients: A randomized double-blind placebo-controlled clinical trial",
+  "journal": "Complementary Therapies in Medicine",
+  "year": 2013,
+  "volume": "21",
+  "issue": "5",
+  "page": "447-452",
+  "first_author": "Fallah Huseini",
+  "updated_by": []
+ },
+ "10.1016/j.fct.2009.12.019": {
+  "title": "β-Carboline alkaloids in Peganum harmala and inhibition of human monoamine oxidase (MAO)",
+  "journal": "Food and Chemical Toxicology",
+  "year": 2010,
+  "volume": "48",
+  "issue": "3",
+  "page": "839-845",
+  "first_author": "Herraiz",
+  "updated_by": []
+ },
+ "10.1016/j.fct.2016.09.008": {
+  "title": "Sea buckthorn as a source of important bioactive compounds in cardiovascular diseases",
+  "journal": "Food and Chemical Toxicology",
+  "year": 2016,
+  "volume": "97",
+  "issue": null,
+  "page": "199-204",
+  "first_author": "Olas",
+  "updated_by": []
+ },
+ "10.1016/j.foodcont.2006.01.002": {
+  "title": "Antibacterial activity and chemical constitutions of Ziziphora clinopodioides",
+  "journal": "Food Control",
+  "year": 2007,
+  "volume": "18",
+  "issue": "5",
+  "page": "535-540",
+  "first_author": "Ozturk",
+  "updated_by": []
+ },
+ "10.1016/j.forsciint.2008.05.003": {
+  "title": "A case of β-carboline alkaloid intoxication following ingestion of Peganum harmala seed extract",
+  "journal": "Forensic Science International",
+  "year": 2008,
+  "volume": "179",
+  "issue": "2-3",
+  "page": "e37-e43",
+  "first_author": "Frison",
+  "updated_by": []
+ },
+ "10.1016/j.heliyon.2019.e01986": {
+  "title": "Pharmacological properties of Rheum turkestanicum Janisch",
+  "journal": "Heliyon",
+  "year": 2019,
+  "volume": "5",
+  "issue": "6",
+  "page": "e01986",
+  "first_author": "Ghorbani",
+  "updated_by": []
+ },
+ "10.1016/j.heliyon.2020.e04150": {
+  "title": "Stellaria media (L.) Vill.- A plant with immense therapeutic potentials: phytochemistry and pharmacology",
+  "journal": "Heliyon",
+  "year": 2020,
+  "volume": "6",
+  "issue": "6",
+  "page": "e04150",
+  "first_author": "Oladeji",
+  "updated_by": []
+ },
+ "10.1016/j.jep.2004.02.012": {
+  "title": "Galanthamine from snowdrop—the development of a modern drug against Alzheimer’s disease from local Caucasian knowledge",
+  "journal": "Journal of Ethnopharmacology",
+  "year": 2004,
+  "volume": "92",
+  "issue": "2-3",
+  "page": "147-162",
+  "first_author": "Heinrich",
+  "updated_by": []
+ },
+ "10.1016/j.jep.2005.05.017": {
+  "title": "The aphrodisiac herb Tribulus terrestris does not influence the androgen production in young men",
+  "journal": "Journal of Ethnopharmacology",
+  "year": 2005,
+  "volume": "101",
+  "issue": "1-3",
+  "page": "319-323",
+  "first_author": "Neychev",
+  "updated_by": []
+ },
+ "10.1016/j.jep.2010.08.028": {
+  "title": "Mechanisms of vasorelaxation induced by Ziziphora clinopodioides Lam. (Lamiaceae) extract in rat thoracic aorta",
+  "journal": "Journal of Ethnopharmacology",
+  "year": 2010,
+  "volume": "132",
+  "issue": "1",
+  "page": "268-273",
+  "first_author": "Senejoux",
+  "updated_by": []
+ },
+ "10.1016/j.jep.2011.09.024": {
+  "title": "Medicinal and therapeutic potential of Sea buckthorn (Hippophae rhamnoides L.)",
+  "journal": "Journal of Ethnopharmacology",
+  "year": 2011,
+  "volume": "138",
+  "issue": "2",
+  "page": "268-278",
+  "first_author": "Suryakumar",
+  "updated_by": []
+ },
+ "10.1016/j.jep.2016.05.010": {
+  "title": "Melissa officinalis L. – A review of its traditional uses, phytochemistry and pharmacology",
+  "journal": "Journal of Ethnopharmacology",
+  "year": 2016,
+  "volume": "188",
+  "issue": null,
+  "page": "204-228",
+  "first_author": "Shakeri",
+  "updated_by": []
+ },
+ "10.1016/j.joca.2008.03.001": {
+  "title": "Does the hip powder of Rosa canina (rosehip) reduce pain in osteoarthritis patients? – a meta-analysis of randomized controlled trials",
+  "journal": "Osteoarthritis and Cartilage",
+  "year": 2008,
+  "volume": "16",
+  "issue": "9",
+  "page": "965-972",
+  "first_author": "Christensen",
+  "updated_by": []
+ },
+ "10.1016/j.jtcme.2015.09.004": {
+  "title": "Russian olive (Elaeagnus angustifolia L.): From a variety of traditional medicinal applications to its novel roles as active antioxidant, anti-inflammatory, anti-mutagenic and analgesic agent",
+  "journal": "Journal of Traditional and Complementary Medicine",
+  "year": 2017,
+  "volume": "7",
+  "issue": "1",
+  "page": "24-29",
+  "first_author": "Hamidpour",
+  "updated_by": []
+ },
+ "10.1016/j.yrtph.2006.06.002": {
+  "title": "Risk and safety assessment on the consumption of Licorice root (Glycyrrhiza sp.), its extract and powder as a food ingredient, with emphasis on the pharmacology and toxicology of glycyrrhizin",
+  "journal": "Regulatory Toxicology and Pharmacology",
+  "year": 2006,
+  "volume": "46",
+  "issue": "3",
+  "page": "167-192",
+  "first_author": "Isbrucker",
+  "updated_by": []
+ },
+ "10.1021/acs.jnatprod.0c00776": {
+  "title": "<i>Lythrum salicaria</i>\n                    Ellagitannins Stimulate\nIPEC-J2 Cells Monolayer Formation and Inhibit Enteropathogenic\n                    <i>Escherichia coli</i>\n                    Growth and Adhesion",
+  "journal": "Journal of Natural Products",
+  "year": 2020,
+  "volume": "83",
+  "issue": "12",
+  "page": "3614-3622",
+  "first_author": "Granica",
+  "updated_by": []
+ },
+ "10.1038/clpt.1991.159": {
+  "title": "Pharmacokinetics of galanthamine in humans and corresponding cholinesterase inhibition",
+  "journal": "Clinical Pharmacology and Therapeutics",
+  "year": 1991,
+  "volume": "50",
+  "issue": "4",
+  "page": "420-428",
+  "first_author": "Bickel",
+  "updated_by": []
+ },
+ "10.1038/nm.2471": {
+  "title": "The discovery of artemisinin (qinghaosu) and gifts from Chinese medicine",
+  "journal": "Nature Medicine",
+  "year": 2011,
+  "volume": "17",
+  "issue": "10",
+  "page": "1217-1220",
+  "first_author": "Tu",
+  "updated_by": []
+ },
+ "10.1038/s41597-021-00997-6": {
+  "title": "The World Checklist of Vascular Plants, a continuously updated resource for exploring global plant diversity",
+  "journal": "Scientific Data",
+  "year": 2021,
+  "volume": "8",
+  "issue": "1",
+  "page": "215",
+  "first_author": "Govaerts",
+  "updated_by": []
+ },
+ "10.1038/sj.ejcn.1602831": {
+  "title": "Effects of sea buckthorn berries on infections and inflammation: a double-blind, randomized, placebo-controlled trial",
+  "journal": "European Journal of Clinical Nutrition",
+  "year": 2007,
+  "volume": "62",
+  "issue": "9",
+  "page": "1123-1130",
+  "first_author": "Larmo",
+  "updated_by": []
+ },
+ "10.1055/s-2007-979344": {
+  "title": "Oral Bioavailability of Hyperforin from Hypericum Extracts in Rats and Human Volunteers",
+  "journal": "Pharmacopsychiatry",
+  "year": 1998,
+  "volume": "31",
+  "issue": "S 1",
+  "page": "36-43",
+  "first_author": "Biber",
+  "updated_by": []
+ },
+ "10.1056/NEJM199110243251706": {
+  "title": "Licorice-Induced Hypermineralocorticoidism",
+  "journal": "New England Journal of Medicine",
+  "year": 1991,
+  "volume": "325",
+  "issue": "17",
+  "page": "1223-1227",
+  "first_author": "Farese",
+  "updated_by": []
+ },
+ "10.1056/NEJM200012213432502": {
+  "title": "Adverse Cardiovascular and Central Nervous System Events Associated with Dietary Supplements Containing Ephedra Alkaloids",
+  "journal": "New England Journal of Medicine",
+  "year": 2000,
+  "volume": "343",
+  "issue": "25",
+  "page": "1833-1838",
+  "first_author": "Haller",
+  "updated_by": []
+ },
+ "10.1073/pnas.130155097": {
+  "title": "St. John's wort induces hepatic drug metabolism through activation of the pregnane X receptor",
+  "journal": "Proceedings of the National Academy of Sciences",
+  "year": 2000,
+  "volume": "97",
+  "issue": "13",
+  "page": "7500-7502",
+  "first_author": "Moore",
+  "updated_by": []
+ },
+ "10.1080/13102818.2009.10817633": {
+  "title": "Plant Sources of Galanthamine: Phytochemical and Biotechnological Aspects",
+  "journal": "Biotechnology &amp; Biotechnological Equipment",
+  "year": 2009,
+  "volume": "23",
+  "issue": "2",
+  "page": "1170-1176",
+  "first_author": "Berkov",
+  "updated_by": []
+ },
+ "10.1081/DMR-100104400": {
+  "title": "THE PHARMACOKINETICS OF GLYCYRRHIZIC ACID EVALUATED BY PHYSIOLOGICALLY BASED PHARMACOKINETIC MODELING<sup>†</sup>",
+  "journal": "Drug Metabolism Reviews",
+  "year": 2001,
+  "volume": "33",
+  "issue": "2",
+  "page": "125-147",
+  "first_author": "Ploeger",
+  "updated_by": []
+ },
+ "10.1097/01.psy.0000132877.72833.71": {
+  "title": "Attenuation of Laboratory-Induced Stress in Humans After Acute Administration of Melissa officinalis (Lemon Balm)",
+  "journal": "Psychosomatic Medicine",
+  "year": 2004,
+  "volume": "66",
+  "issue": "4",
+  "page": "607-613",
+  "first_author": "Kennedy",
+  "updated_by": []
+ },
+ "10.1155/2013/579319": {
+  "title": "<i>Cichorium intybus</i>\n                    : Traditional Uses, Phytochemistry, Pharmacology, and Toxicology",
+  "journal": "Evidence-Based Complementary and Alternative Medicine",
+  "year": 2013,
+  "volume": "2013",
+  "issue": null,
+  "page": "1-13",
+  "first_author": "Street",
+  "updated_by": []
+ },
+ "10.1155/2014/782830": {
+  "title": "Ethnobotanical, Phytochemical, Pharmacological, and Toxicological Aspects of<i>Persicaria hydropiper</i>(L.) Delarbre",
+  "journal": "Evidence-Based Complementary and Alternative Medicine",
+  "year": 2014,
+  "volume": "2014",
+  "issue": "1",
+  "page": "782830",
+  "first_author": "Huq",
+  "updated_by": []
+ },
+ "10.1155/2015/925631": {
+  "title": "<i>Portulaca oleracea</i>\n                    L.: A Review of Phytochemistry and Pharmacological Effects",
+  "journal": "BioMed Research International",
+  "year": 2015,
+  "volume": "2015",
+  "issue": null,
+  "page": "1-11",
+  "first_author": "Zhou",
+  "updated_by": []
+ },
+ "10.1155/2017/3019568": {
+  "title": "A Review of Dietary <i>Ziziphus jujuba</i> Fruit (Jujube): Developing Health Food Supplements for Brain Protection",
+  "journal": "Evidence-Based Complementary and Alternative Medicine",
+  "year": 2017,
+  "volume": "2017",
+  "issue": "1",
+  "page": "3019568",
+  "first_author": "Chen",
+  "updated_by": []
+ },
+ "10.1155/2021/5548404": {
+  "title": "A Review on Health Benefits of Malva sylvestris L. Nutritional Compounds for Metabolites, Antioxidants, and Anti-Inflammatory, Anticancer, and Antimicrobial Applications",
+  "journal": "Evidence-Based Complementary and Alternative Medicine",
+  "year": 2021,
+  "volume": "2021",
+  "issue": null,
+  "page": "1-13",
+  "first_author": "Mousavi",
+  "updated_by": []
+ },
+ "10.1177/00912700122010366": {
+  "title": "Pharmacokinetics and Bioavailability of Quercetin Glycosides in Humans",
+  "journal": "The Journal of Clinical Pharmacology",
+  "year": 2001,
+  "volume": "41",
+  "issue": "5",
+  "page": "492-499",
+  "first_author": "Graefe",
+  "updated_by": []
+ },
+ "10.1289/ehp.94102s965": {
+  "title": "Interaction of licorice on glycyrrhizin pharmacokinetics.",
+  "journal": "Environmental Health Perspectives",
+  "year": 1994,
+  "volume": "102",
+  "issue": "suppl 9",
+  "page": "65-68",
+  "first_author": "Cantelli-Forti",
+  "updated_by": []
+ },
+ "10.1507/endocrj1954.38.167": {
+  "title": "Effect of Oral Administration of Glycyrrhizin on the Pharmacokinetics of Prednisolone.",
+  "journal": "Endocrinologia Japonica",
+  "year": 1991,
+  "volume": "38",
+  "issue": "2",
+  "page": "167-174",
+  "first_author": "CHEN",
+  "updated_by": []
+ },
+ "10.3389/fphar.2022.878749": {
+  "title": "Caper (Capparis spinosa L.): An Updated Review on Its Phytochemistry, Nutritional Value, Traditional Uses, and Therapeutic Potential",
+  "journal": "Frontiers in Pharmacology",
+  "year": 2022,
+  "volume": "13",
+  "issue": null,
+  "page": "878749",
+  "first_author": "Annaz",
+  "updated_by": []
+ },
+ "10.3389/fphar.2025.1722483": {
+  "title": "Botany, traditional uses, phytochemistry, pharmacology, toxicology and processing of Rhizoma alismatis: a review",
+  "journal": "Frontiers in Pharmacology",
+  "year": 2025,
+  "volume": "16",
+  "issue": null,
+  "page": "1722483",
+  "first_author": "Pan",
+  "updated_by": []
+ },
+ "10.3389/fpls.2018.01123": {
+  "title": "Sandy Everlasting (Helichrysum arenarium (L.) Moench): Botanical, Chemical and Biological Properties",
+  "journal": "Frontiers in Plant Science",
+  "year": 2018,
+  "volume": "9",
+  "issue": null,
+  "page": "1123",
+  "first_author": "Pljevljakušić",
+  "updated_by": []
+ },
+ "10.3390/antiox7050069": {
+  "title": "Effects of Mulberry Fruit (Morus alba L.) Consumption on Health Outcomes: A Mini-Review",
+  "journal": "Antioxidants",
+  "year": 2018,
+  "volume": "7",
+  "issue": "5",
+  "page": "69",
+  "first_author": "Zhang",
+  "updated_by": []
+ },
+ "10.3390/foods14091646": {
+  "title": "Nitraria sibirica Pall.: A Halophytic Resource for Antioxidant-Rich Functional Foods and Ecological Resilience",
+  "journal": "Foods",
+  "year": 2025,
+  "volume": "14",
+  "issue": "9",
+  "page": "1646",
+  "first_author": "Lu",
+  "updated_by": []
+ },
+ "10.3390/metabo10010017": {
+  "title": "Green and White Asparagus (Asparagus officinalis): A Source of Developmental, Chemical and Urinary Intrigue",
+  "journal": "Metabolites",
+  "year": 2019,
+  "volume": "10",
+  "issue": "1",
+  "page": "17",
+  "first_author": "Pegiou",
+  "updated_by": []
+ },
+ "10.3390/metabo13010039": {
+  "title": "Anthraquinone Production from Cell and Organ Cultures of Rubia Species: An Overview",
+  "journal": "Metabolites",
+  "year": 2022,
+  "volume": "13",
+  "issue": "1",
+  "page": "39",
+  "first_author": "Murthy",
+  "updated_by": []
+ },
+ "10.3390/molecules21070826": {
+  "title": "Kazakh Ziziphora Species as Sources of Bioactive Substances",
+  "journal": "Molecules",
+  "year": 2016,
+  "volume": "21",
+  "issue": "7",
+  "page": "826",
+  "first_author": "Šmejkal",
+  "updated_by": []
+ },
+ "10.3390/molecules24020359": {
+  "title": "Traditional Uses, Botany, Phytochemistry, Pharmacology, Pharmacokinetics and Toxicology of Xanthium strumarium L.: A Review",
+  "journal": "Molecules",
+  "year": 2019,
+  "volume": "24",
+  "issue": "2",
+  "page": "359",
+  "first_author": "Fan",
+  "updated_by": []
+ },
+ "10.3390/molecules27165128": {
+  "title": "Traditional Use, Phytochemical Profiles and Pharmacological Properties of Artemisia Genus from Central Asia",
+  "journal": "Molecules",
+  "year": 2022,
+  "volume": "27",
+  "issue": "16",
+  "page": "5128",
+  "first_author": "Nurlybekova",
+  "updated_by": []
+ },
+ "10.3390/molecules29040910": {
+  "title": "Exploring Four Atraphaxis Species: Traditional Medicinal Uses, Phytochemistry, and Pharmacological Activities",
+  "journal": "Molecules",
+  "year": 2024,
+  "volume": "29",
+  "issue": "4",
+  "page": "910",
+  "first_author": "Abilkassymova",
+  "updated_by": []
+ },
+ "10.3390/molecules30081856": {
+  "title": "A Review of Phytochemical and Pharmacological Studies on Galium verum L., Rubiaceae",
+  "journal": "Molecules",
+  "year": 2025,
+  "volume": "30",
+  "issue": "8",
+  "page": "1856",
+  "first_author": "Petkova",
+  "updated_by": []
+ },
+ "10.3390/molecules30112460": {
+  "title": "Phytochemistry, Pharmacological Potential, and Ethnomedicinal Relevance of Achillea nobilis and Its Subspecies: A Comprehensive Review",
+  "journal": "Molecules",
+  "year": 2025,
+  "volume": "30",
+  "issue": "11",
+  "page": "2460",
+  "first_author": "Shevchenko",
+  "updated_by": []
+ },
+ "10.3390/molecules31071211": {
+  "title": "Cirsium arvense and Cirsium vulgare: Comparative Ethnopharmacology, Phytochemistry and Pharmacological Review",
+  "journal": "Molecules",
+  "year": 2026,
+  "volume": "31",
+  "issue": "7",
+  "page": "1211",
+  "first_author": "Kartbayeva",
+  "updated_by": []
+ },
+ "10.3390/nu10020116": {
+  "title": "Phytochemical and Pharmacological Properties of Capparis spinosa as a Medicinal Plant",
+  "journal": "Nutrients",
+  "year": 2018,
+  "volume": "10",
+  "issue": "2",
+  "page": "116",
+  "first_author": "Zhang",
+  "updated_by": []
+ },
+ "10.3390/nu11020437": {
+  "title": "Pharmacological Properties of Morus nigra L. (Black Mulberry) as A Promising Nutraceutical Resource",
+  "journal": "Nutrients",
+  "year": 2019,
+  "volume": "11",
+  "issue": "2",
+  "page": "437",
+  "first_author": "Lim",
+  "updated_by": []
+ },
+ "10.3390/nu13041258": {
+  "title": "Evaluation of Clinical Meaningfulness of Red Clover (Trifolium pratense L.) Extract to Relieve Hot Flushes and Menopausal Symptoms in Peri- and Post-Menopausal Women: A Systematic Review and Meta-Analysis of Randomized Controlled Trials",
+  "journal": "Nutrients",
+  "year": 2021,
+  "volume": "13",
+  "issue": "4",
+  "page": "1258",
+  "first_author": "Kanadys",
+  "updated_by": []
+ },
+ "10.3390/nu15194181": {
+  "title": "Black Goji Berry (Lycium ruthenicum Murray): A Review of Its Pharmacological Activity",
+  "journal": "Nutrients",
+  "year": 2023,
+  "volume": "15",
+  "issue": "19",
+  "page": "4181",
+  "first_author": "Lee",
+  "updated_by": []
+ },
+ "10.3390/plants10010132": {
+  "title": "The Genus Lagochilus (Lamiaceae): A Review of Its Diversity, Ethnobotany, Phytochemistry, and Pharmacology",
+  "journal": "Plants",
+  "year": 2021,
+  "volume": "10",
+  "issue": "1",
+  "page": "132",
+  "first_author": "Mamadalieva",
+  "updated_by": []
+ },
+ "10.3390/plants12162950": {
+  "title": "The Main Medicinal Plants in Arid Regions of Uzbekistan and Their Traditional Use in Folk Medicine",
+  "journal": "Plants",
+  "year": 2023,
+  "volume": "12",
+  "issue": "16",
+  "page": "2950",
+  "first_author": "Abduraimov",
+  "updated_by": []
+ },
+ "10.3390/plants8020040": {
+  "title": "Traditional Medicine Plant, Onopordum acanthium L. (Asteraceae): Chemical Composition and Pharmacological Research",
+  "journal": "Plants",
+  "year": 2019,
+  "volume": "8",
+  "issue": "2",
+  "page": "40",
+  "first_author": "Garsiya",
+  "updated_by": []
+ },
+ "10.3390/plants9030298": {
+  "title": "Isatis tinctoria L. (Woad): A Review of Its Botany, Ethnobotanical Uses, Phytochemistry, Biological Activities, and Biotechnological Studies",
+  "journal": "Plants",
+  "year": 2020,
+  "volume": "9",
+  "issue": "3",
+  "page": "298",
+  "first_author": "Speranza",
+  "updated_by": []
+ },
+ "10.37489/2587-7836-2023-4-95-109": {
+  "title": "Determination of the composition of pharmaceutical substances used in drugs with antiarrhythmic activity",
+  "journal": "Pharmacokinetics and Pharmacodynamics",
+  "year": 2024,
+  "volume": null,
+  "issue": "4",
+  "page": "95-109",
+  "first_author": "Rogov",
+  "updated_by": []
+ },
+ "10.4103/0257-7941.139059": {
+  "title": "Pharmacological and therapeutic effects of Mentha Longifolia L. and its main constituent, menthol",
+  "journal": "Ancient Science of Life",
+  "year": 2013,
+  "volume": "33",
+  "issue": "2",
+  "page": "131",
+  "first_author": "Moloudizargari",
+  "updated_by": []
+ },
+ "10.4103/0973-7847.120524": {
+  "title": "Pharmacological and therapeutic effects of Peganum harmala and its main alkaloids",
+  "journal": "Pharmacognosy Reviews",
+  "year": 2013,
+  "volume": "7",
+  "issue": "14",
+  "page": "199",
+  "first_author": "Moloudizargari",
+  "updated_by": []
+ },
+ "10.4103/0973-7847.125530": {
+  "title": "Phytopharmacological overview of Tribulus terrestris",
+  "journal": "Pharmacognosy Reviews",
+  "year": 2014,
+  "volume": "8",
+  "issue": "15",
+  "page": "45",
+  "first_author": "Chhatre",
+  "updated_by": []
+ },
+ "10.4103/0973-7847.70910": {
+  "title": "A review on Cressa cretica Linn.: A halophytic plant",
+  "journal": "Pharmacognosy Reviews",
+  "year": 2010,
+  "volume": "4",
+  "issue": "8",
+  "page": "161",
+  "first_author": "Priyashree",
+  "updated_by": []
+ },
+ "10.4314/ajtcam.v13i2.17": {
+  "title": "The efficacy and safety of &lt;i&gt;Urtica dioica&lt;/i&gt; in treating benign prostatic hyperplasia: a systematic review and meta-analysis",
+  "journal": "African Journal of Traditional, Complementary and Alternative Medicines",
+  "year": 2016,
+  "volume": "13",
+  "issue": "2",
+  "page": "143",
+  "first_author": "Men",
+  "updated_by": []
+ },
+ "10.5455/ovj.2025.v15.i6.11": {
+  "title": "&lt;b&gt;Antiulcer activity of &lt;i&gt;Prosopis farcta&lt;/i&gt; L. fruits extract in rats&lt;/b&gt;",
+  "journal": "Open Veterinary Journal",
+  "year": 2025,
+  "volume": "15",
+  "issue": "6",
+  "page": "2386",
+  "first_author": "Chyad",
+  "updated_by": []
+ },
+ "10.7554/eLife.70780": {
+  "title": "The LOTUS initiative for open knowledge management in natural products research",
+  "journal": "eLife",
+  "year": 2022,
+  "volume": "11",
+  "issue": null,
+  "page": "e70780",
+  "first_author": "Rutz",
+  "updated_by": []
+ }
+}
