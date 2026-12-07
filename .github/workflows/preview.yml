@@ -1,0 +1,29 @@
+name: Preview HTML
+
+on:
+  push:
+    branches: ['claude/preview-html']
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx vite build --config vite.preview.config.ts
+      - run: node scripts/inline-preview.mjs dist-preview DiNuPharm-preview.html
+      - name: Publish the file on its own branch
+        run: |
+          npm run build
+          mkdir out && cp DiNuPharm-preview.html out/ && cp -r dist out/dist && cd out
+          git init -q && git checkout -q -b claude/preview-html-output
+          git add . && git -c user.name=github-actions -c user.email=github-actions@github.com commit -qm "Preview build of ${GITHUB_SHA}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:claude/preview-html-output
