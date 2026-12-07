@@ -654,6 +654,115 @@ export const claims: Claim[] = [
     source_id: 'guibout-2015',
     verification_status: 'source_verified',
   }),
+  /* ---------- checklist species given a curated profile (added 2026-12-07) ----------
+     Entered from the abstract or from the parts of the full text named in each record. */
+  claim({
+    id: 'artemisinin-medical-use',
+    compound: 'artemisinin',
+    domain: 'pharmacology',
+    category: 'Medical use',
+    statement:
+      'Artemisinin (qinghaosu), discovered by Youyou Tu and colleagues, is used for the treatment of malaria; the cited account calls it a medical advance that has saved millions of lives.',
+    evidence_level: 'narrative_review',
+    study_design: 'Historical account of the discovery, written for the 2011 Lasker-DeBakey award',
+    limitations: 'Not a clinical study. Trials of artemisinin-based treatments have not been curated yet.',
+    source_id: 'miller-2011',
+    verification_status: 'citation_verified',
+  }),
+  claim({
+    id: 'artemisia-annua-traditional-source',
+    plant: 'artemisia-annua',
+    domain: 'traditional_use',
+    category: 'Folk medicine',
+    statement:
+      'Qinghao (Artemisia annua) was chosen for study after a systematic search of the literature and recipes of traditional Chinese medicine.',
+    evidence_level: 'traditional',
+    study_design: 'Historical account of the discovery of artemisinin',
+    limitations: 'Documents use in Chinese medicine, not efficacy. No ethnobotanical record from Uzbekistan is held in DiNuPharm yet.',
+    source_id: 'miller-2011',
+    verification_status: 'citation_verified',
+  }),
+  claim({
+    id: 'artemisia-annua-extract-animals',
+    plant: 'artemisia-annua',
+    domain: 'pharmacology',
+    category: 'Antimalarial',
+    statement:
+      'In the work that led to artemisinin, extracting qinghao at a lower temperature gave a much more active extract, and its antimalarial effect was confirmed in infected animals, among them monkeys infected with Plasmodium cynomolgi.',
+    evidence_level: 'animal',
+    study_design: 'First-hand account of the extraction work and of the tests in infected animals',
+    limitations: 'Entered from excerpts of the paper; doses and numbers of animals are not recorded here.',
+    source_id: 'tu-2011',
+    verification_status: 'citation_verified',
+  }),
+  claim({
+    id: 'lagochilus-inebrians-traditional-use',
+    plant: 'lagochilus-inebrians',
+    domain: 'traditional_use',
+    category: 'Folk medicine',
+    statement:
+      'A decoction of the herb and roots of Lagochilus inebrians is used as a styptic and for skin conditions and stomach pain, and as a tranquilliser; in Central Asia infusions of the dried leaves were drunk for their intoxicating and sedative effect.',
+    evidence_level: 'traditional',
+    study_design: 'Review of ethnobotany, phytochemistry and pharmacology of the genus',
+    limitations: 'Documents use, not efficacy.',
+    source_id: 'mamadalieva-2021',
+    verification_status: 'source_verified',
+  }),
+  claim({
+    id: 'lagochilin-hemostatic',
+    compound: 'lagochilin',
+    domain: 'pharmacology',
+    category: 'Hemostatic',
+    statement:
+      'The review reports that Lagochilus preparations were tested for hemostatic activity in animal experiments and names the diterpene lagochilin and its derivatives among the promising hemostatic agents.',
+    evidence_level: 'narrative_review',
+    study_design: 'Review of ethnobotany, phytochemistry and pharmacology of the genus',
+    limitations:
+      'Secondary source. The species, doses and results of the experiments were not in the part of the review that was read. No human study is recorded.',
+    source_id: 'mamadalieva-2021',
+    verification_status: 'citation_verified',
+  }),
+  claim({
+    id: 'urtica-dioica-bph-meta-analysis',
+    plant: 'urtica-dioica',
+    domain: 'pharmacology',
+    category: 'Benign prostatic hyperplasia',
+    statement:
+      'A meta-analysis of randomised double-blind controlled trials concluded that Urtica dioica root extract was more effective than placebo or controls for lower urinary tract symptoms of benign prostatic hyperplasia; for prostate volume the pooled standardised mean difference was -3.63 (95% CI -4.67 to -2.57).',
+    evidence_level: 'systematic_review',
+    study_design: 'Systematic review and meta-analysis of randomised double-blind controlled trials',
+    limitations:
+      'Entered from the abstract. The pooled effect on prostate volume is unusually large; the number, size and quality of the trials have not been checked against the full text.',
+    source_id: 'men-2016',
+    verification_status: 'citation_verified',
+  }),
+  claim({
+    id: 'rosa-canina-osteoarthritis-meta-analysis',
+    plant: 'rosa-canina',
+    domain: 'pharmacology',
+    category: 'Osteoarthritis pain',
+    statement:
+      'A meta-analysis of three randomised placebo-controlled trials (287 patients) found that rosehip powder reduced pain in osteoarthritis, with an effect size of 0.37 (95% CI 0.13 to 0.60; p = 0.002).',
+    evidence_level: 'systematic_review',
+    study_design: 'Meta-analysis of randomised placebo-controlled trials',
+    limitations: 'Three short trials of one preparation; the authors call for independent replication in a larger and longer trial.',
+    source_id: 'christensen-2008',
+    verification_status: 'citation_verified',
+  }),
+  claim({
+    id: 'trifolium-pratense-hot-flushes-meta-analysis',
+    plant: 'trifolium-pratense',
+    domain: 'pharmacology',
+    category: 'Menopausal symptoms',
+    statement:
+      'A meta-analysis of eight randomised trials (ten comparisons) found that red clover isoflavone extract reduced hot flushes by 1.73 per day compared with placebo (95% CI -3.28 to -0.18; p = 0.0292).',
+    evidence_level: 'systematic_review',
+    study_design: 'Systematic review and meta-analysis of randomised controlled trials',
+    limitations:
+      'High heterogeneity between trials (I² = 87%); few and small trials. The authors say that further well-designed studies are needed to confirm the finding.',
+    source_id: 'kanadys-2021',
+    verification_status: 'source_verified',
+  }),
 ]
 
 /* ---------- pharmacokinetic (ADME) records ---------- */
@@ -1058,5 +1167,15 @@ export const researchQuestions: ResearchQuestion[] = [
     gap_type: 'distribution',
     plant_id: 'aconitum-leucostomum',
     source_ids: ['sadikov-1988'],
+  }),
+  question({
+    id: 'q-lagochilin-human-evidence',
+    title: 'Is there a controlled human study of the hemostatic effect of Lagochilus inebrians or lagochilin?',
+    rationale:
+      'The cited review names lagochilin and its derivatives as promising hemostatic agents on the basis of animal experiments, and DiNuPharm holds no human study and no pharmacokinetic record for lagochilin.',
+    gap_type: 'clinical_evidence',
+    plant_id: 'lagochilus-inebrians',
+    compound_id: 'lagochilin',
+    source_ids: ['mamadalieva-2021'],
   }),
 ]

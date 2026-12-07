@@ -65,7 +65,7 @@ describe('interface translation', () => {
 
   it('has an Uzbek version of every record text in the starting dataset', () => {
     /** Terms written the same way in Uzbek. */
-    const same = new Set(['Cmax', 'Tmax', 'Saponin', 'Terpenoid', 'Alkaloid', 'Flavonoid', 'Flavonol'])
+    const same = new Set(['Cmax', 'Tmax', 'Saponin', 'Terpenoid', 'Alkaloid', 'Flavonoid', 'Flavonol', 'Diterpenoid'])
     const d = seedDataset
     const texts: (string | null | undefined)[] = [
       ...d.claims.flatMap((c) => [c.statement, c.mechanism, c.study_design, c.limitations, c.category]),

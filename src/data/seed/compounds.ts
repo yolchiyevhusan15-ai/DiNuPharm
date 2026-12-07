@@ -42,6 +42,10 @@ export const compounds: Compound[] = [
   compound({ id: 'lappaconitine', name: 'Lappaconitine', compound_class: 'Alkaloid', subclass: 'Diterpenoid alkaloid', formula: 'C32H44N2O8', molecular_weight: 584.7, synonyms: ['Allapinin (hydrobromide)', 'Allapinine'] }),
   compound({ id: 'ecdysterone', name: '20-Hydroxyecdysone', compound_class: 'Terpenoid', subclass: 'Ecdysteroid', formula: 'C27H44O7', molecular_weight: 480.6, pubchem_cid: 5459840, synonyms: ['Ecdysterone', 'BIO101', 'β-Ecdysone'] }),
   compound({ id: 'turkesterone', name: 'Turkesterone', compound_class: 'Terpenoid', subclass: 'Ecdysteroid', formula: 'C27H44O8', molecular_weight: 496.6 }),
+  compound({ id: 'artemisinin', name: 'Artemisinin', compound_class: 'Terpenoid', subclass: 'Sesquiterpene lactone', formula: 'C15H22O5', molecular_weight: 282.33, synonyms: ['Qinghaosu'] }),
+  compound({ id: 'lagochilin', name: 'Lagochilin', compound_class: 'Terpenoid', subclass: 'Diterpenoid', formula: 'C20H36O5', molecular_weight: 356.5, synonyms: ['Lagochiline'] }),
+  compound({ id: 'formononetin', name: 'Formononetin', compound_class: 'Flavonoid', subclass: 'Isoflavone', formula: 'C16H12O4', molecular_weight: 268.26 }),
+  compound({ id: 'biochanin-a', name: 'Biochanin A', compound_class: 'Flavonoid', subclass: 'Isoflavone', formula: 'C16H12O5', molecular_weight: 284.26 }),
 ]
 
 type LinkSeed = Pick<PlantCompound, 'plant_id' | 'compound_id' | 'source_id'> & Partial<PlantCompound>
@@ -86,4 +90,15 @@ export const plantCompounds: PlantCompound[] = [
   link({ plant_id: 'aconitum-leucostomum', compound_id: 'lappaconitine', source_id: 'sadikov-1988', plant_part: 'Aerial parts', note: 'The paper describes the industrial process for obtaining lappaconitine hydrobromide (allapinine) from this plant.', verification_status: 'source_verified' }),
   link({ plant_id: 'ajuga-turkestanica', compound_id: 'turkesterone', source_id: 'guibout-2015', note: 'Turkesterone was the main ecdysteroid of the plant fraction studied.', verification_status: 'source_verified' }),
   link({ plant_id: 'ajuga-turkestanica', compound_id: 'ecdysterone', source_id: 'guibout-2015', verification_status: 'source_verified' }),
+  link({ plant_id: 'artemisia-annua', compound_id: 'artemisinin', source_id: 'tu-2011', note: 'Isolated from qinghao by a low-temperature extraction.', verification_status: 'citation_verified' }),
+  link({
+    plant_id: 'lagochilus-inebrians',
+    compound_id: 'lagochilin',
+    source_id: 'mamadalieva-2021',
+    // The value is kept in the note, not as a concentration: only a measurement that was read may be stored as a number.
+    note: 'The review cites 2.3% lagochilin for a sample from Samarkand province. The original measurement has not been read, so no concentration is stored.',
+    verification_status: 'citation_verified',
+  }),
+  link({ plant_id: 'trifolium-pratense', compound_id: 'formononetin', source_id: 'kanadys-2021', note: 'One of the two main isoflavone aglycones of red clover.', verification_status: 'source_verified' }),
+  link({ plant_id: 'trifolium-pratense', compound_id: 'biochanin-a', source_id: 'kanadys-2021', note: 'One of the two main isoflavone aglycones of red clover.', verification_status: 'source_verified' }),
 ]
