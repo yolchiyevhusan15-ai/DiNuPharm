@@ -1,0 +1,1 @@
+import{Gt as e,Tt as t,an as n,vt as r}from"./index-Dn9gihge.js";var i=e();function a(){return(0,i.jsx)(r,{title:n(`Page not found`),action:(0,i.jsx)(t,{to:`/`,variant:`primary`,children:n(`Go to the dashboard`)}),children:n(`The address does not match any page of the platform.`)})}export{a as default};
