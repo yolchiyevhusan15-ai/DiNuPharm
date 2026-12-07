@@ -291,7 +291,36 @@ export interface ChecklistInfo {
   gbif_regions: Record<string, number>
   built: string
 }
-export type Plant = z.output<typeof plantSchema> & { checklist?: ChecklistInfo }
+export type WcvpStatus = 'native' | 'introduced' | 'not_listed' | 'absent'
+export interface DbPaper {
+  title?: string
+  doi?: string
+  pmid?: string
+  pmcid?: string
+  year?: string
+  journal?: string
+  cited?: number
+  license?: string
+}
+/**
+ * What public databases returned for a species on the build date of the enrichment file
+ * (see `scripts/checklist/enrich.py`). These are records found automatically: they are shown
+ * with their source and are never treated as a curated finding or as evidence of an effect.
+ */
+export interface DbInfo {
+  built: string
+  /** Status of Uzbekistan in the range of the species in WCVP (Kew); null when unknown. */
+  wcvp: WcvpStatus | null
+  names: Partial<Record<'uz' | 'ru' | 'en', { name: string; source: string }>>
+  wikidata: string | null
+  /** LOTUS structure-organism pairs held in Wikidata. */
+  lotus: { compounds: number; references: number } | null
+  /** Europe PMC: papers naming the species in the title or abstract. */
+  papers: { total: number; uzbekistan: number | null; oa_reviews: number | null; most_cited: DbPaper | null; oa_review: DbPaper | null } | null
+  /** ClinicalTrials.gov: registered studies naming the species as an intervention. */
+  trials: { total: number; studies: { nct: string; title?: string; phase?: string; status?: string }[] } | null
+}
+export type Plant = z.output<typeof plantSchema> & { checklist?: ChecklistInfo; db?: DbInfo }
 export type Compound = z.output<typeof compoundSchema>
 export type PlantCompound = z.output<typeof plantCompoundSchema>
 export type Claim = z.output<typeof claimSchema>

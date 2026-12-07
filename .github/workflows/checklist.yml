@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches: ['claude/checklist-import']
-    paths: ['scripts/checklist/**', '.github/workflows/checklist.yml']
+    paths: ['scripts/checklist/build_checklist.py', 'scripts/checklist/source/**', '.github/workflows/checklist.yml']
 
 permissions:
   contents: write
@@ -14,7 +14,7 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
       - run: python3 scripts/checklist/build_checklist.py

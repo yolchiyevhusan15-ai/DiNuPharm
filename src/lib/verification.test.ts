@@ -21,7 +21,9 @@ describe('verification statements', () => {
   it('never gives a checklist species more than the checklist says', () => {
     for (const p of data.plants.filter((x) => x.checklist?.only)) {
       const s = plantVerification(p, index)
-      expect(s.phytochemistry.ok || s.experimental.ok || s.clinical.ok).toBe(false)
+      expect(s.experimental.ok || s.clinical.ok).toBe(false)
+      // chemistry only from LOTUS records that carry references
+      expect(s.phytochemistry.ok).toBe((p.db?.lotus?.compounds ?? 0) > 0 && (p.db?.lotus?.references ?? 0) > 0)
       expect(s.occurrence.ok && s.traditional.ok).toBe(true)
       expect(s.taxonomy.ok).toBe(p.checklist!.match === 'EXACT' && p.checklist!.taxon_status === 'ACCEPTED')
     }

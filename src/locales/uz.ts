@@ -2245,4 +2245,108 @@ export const UZ: Record<string, string> = {
     'Dalil qayergacha yetadi',
   'None recorded':
     'Qayd etilmagan',
+  'Native in Uzbekistan':
+    'Oʻzbekistonda mahalliy',
+  'Introduced in Uzbekistan':
+    'Oʻzbekistonga introduksiya qilingan',
+  'Uzbekistan not listed':
+    'Oʻzbekiston koʻrsatilmagan',
+  'Marked absent in Uzbekistan':
+    'Oʻzbekistonda yoʻq deb belgilangan',
+  'Untitled':
+    'Nomsiz',
+  'Found automatically on {0}; not curated':
+    '{0} kuni avtomatik topilgan; kurator tekshirmagan',
+  'What public databases hold':
+    'Ochiq bazalarda nima bor',
+  'A count of papers or registered studies shows how much the species has been studied. It is not evidence that it works.':
+    'Maqolalar yoki roʻyxatga olingan tadqiqotlar soni tur qanchalik oʻrganilganini koʻrsatadi. Bu uning samara berishiga dalil emas.',
+  'Range in Uzbekistan':
+    'Oʻzbekistondagi areali',
+  'World Checklist of Vascular Plants (Kew)':
+    'Vaskulyar oʻsimliklar jahon roʻyxati (Kyu)',
+  'Common names':
+    'Xalq nomlari',
+  'Wikidata and GBIF; not checked by a curator':
+    'Wikidata va GBIF; kurator tekshirmagan',
+  'Reported compounds':
+    'Qayd etilgan moddalar',
+  'LOTUS natural products, held in Wikidata':
+    'LOTUS tabiiy birikmalar bazasi (Wikidata’da)',
+  '{0} compounds, with {1} references':
+    '{0} ta modda, {1} ta manba bilan',
+  'Open in Wikidata':
+    'Wikidata’da ochish',
+  'No compound reported':
+    'Modda qayd etilmagan',
+  'Scientific papers':
+    'Ilmiy maqolalar',
+  'Europe PMC, name in title or abstract':
+    'Europe PMC, nomi sarlavha yoki annotatsiyada',
+  '{0} papers':
+    '{0} ta maqola',
+  '{0} also name Uzbekistan':
+    '{0} tasida Oʻzbekiston ham tilga olingan',
+  'Most cited:':
+    'Eng koʻp iqtibos qilingani:',
+  'Most cited open-access review:':
+    'Eng koʻp iqtibos qilingan ochiq sharh:',
+  'ClinicalTrials.gov, species named as an intervention':
+    'ClinicalTrials.gov, tur aralashuv sifatida koʻrsatilgan',
+  'None registered':
+    'Roʻyxatga olinmagan',
+  '{0} studies':
+    '{0} ta tadqiqot',
+  'Search ClinicalTrials.gov':
+    'ClinicalTrials.gov’da qidirish',
+  'A registered study is not a result: the record may be planned, stopped or unpublished, and some test homeopathic preparations.':
+    'Roʻyxatga olingan tadqiqot natija emas: u rejalashtirilgan, toʻxtatilgan yoki nashr etilmagan boʻlishi mumkin, ayrimlari esa gomeopatik preparatlarni sinaydi.',
+  'Searches use the accepted name only; papers that use a synonym are not counted.':
+    'Qidiruv faqat qabul qilingan nom boʻyicha; sinonim ishlatilgan maqolalar sanalmagan.',
+  'How these data are gathered':
+    'Bu maʼlumotlar qanday yigʻilgan',
+  'Native and common in Uzbekistan, but rarely studied':
+    'Oʻzbekistonda mahalliy va keng tarqalgan, lekin kam oʻrganilgan',
+  'WCVP lists the species as native, GBIF holds at least 20 records from Uzbekistan, and Europe PMC finds fewer than 10 papers naming it.':
+    'WCVP turni mahalliy deb koʻrsatadi, GBIF’da Oʻzbekistondan kamida 20 ta yozuv bor, Europe PMC esa uni tilga olgan 10 tadan kam maqola topadi.',
+  '{0} GBIF records · {1} papers':
+    '{0} ta GBIF yozuvi · {1} ta maqola',
+  'Well studied elsewhere, hardly at all in Uzbekistan':
+    'Boshqa joylarda yaxshi oʻrganilgan, Oʻzbekistonda deyarli oʻrganilmagan',
+  'At least 100 papers name the species, and none of them also names Uzbekistan.':
+    'Turni kamida 100 ta maqola tilga oladi, lekin ularning hech birida Oʻzbekiston tilga olinmagan.',
+  '{0} papers, none naming Uzbekistan':
+    '{0} ta maqola, hech birida Oʻzbekiston yoʻq',
+  'Many reported compounds, no curated pharmacology':
+    'Moddalari koʻp qayd etilgan, farmakologiyasi kiritilmagan',
+  'LOTUS lists at least 20 compounds for the species, and DiNuPharm holds no curated finding for it or its compounds.':
+    'LOTUS tur uchun kamida 20 ta moddani koʻrsatadi, DiNuPharm’da esa u yoki uning moddalari uchun kuratorlik topilmasi yoʻq.',
+  '{0} compounds in LOTUS':
+    'LOTUS’da {0} ta modda',
+  'Registered clinical studies not yet curated':
+    'Roʻyxatga olingan, hali kiritilmagan klinik tadqiqotlar',
+  'ClinicalTrials.gov names the species as an intervention, and DiNuPharm holds no curated finding for it.':
+    'ClinicalTrials.gov turni aralashuv sifatida koʻrsatadi, DiNuPharm’da esa u uchun kuratorlik topilmasi yoʻq.',
+  '{0} registered studies':
+    '{0} ta roʻyxatga olingan tadqiqot',
+  'The World Checklist of Vascular Plants lists Uzbekistan in the native range':
+    'Vaskulyar oʻsimliklar jahon roʻyxati Oʻzbekistonni tabiiy areal ichida koʻrsatadi',
+  'The World Checklist of Vascular Plants lists the species as introduced in Uzbekistan':
+    'Vaskulyar oʻsimliklar jahon roʻyxati turni Oʻzbekistonga introduksiya qilingan deb koʻrsatadi',
+  'LOTUS (Wikidata) lists {0} compounds with {1} references; not curated':
+    'LOTUS (Wikidata) {0} ta moddani {1} ta manba bilan koʻrsatadi; kurator tekshirmagan',
+  'Priorities across 500+ species':
+    '500+ tur boʻyicha ustuvor yoʻnalishlar',
+  'Computed from database counts (WCVP, GBIF, Europe PMC, LOTUS, ClinicalTrials.gov) for every species of the catalog. Each list is a starting point for a literature check, not a conclusion about the plants.':
+    'Katalogdagi har bir tur uchun bazalardagi sonlar (WCVP, GBIF, Europe PMC, LOTUS, ClinicalTrials.gov) asosida hisoblangan. Har bir roʻyxat — adabiyotni tekshirish uchun boshlangʻich nuqta, oʻsimliklar haqida xulosa emas.',
+  'No species meets this rule.':
+    'Bu shartga mos tur yoʻq.',
+  'And {0} more.':
+    'Yana {0} ta.',
+  'Has registered clinical studies':
+    'Roʻyxatga olingan klinik tadqiqotlari bor',
+  'Most papers first (Europe PMC)':
+    'Avval maqolasi koʻplari (Europe PMC)',
+  'Search Europe PMC':
+    'Europe PMC’da qidirish',
 }

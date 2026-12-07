@@ -6,6 +6,7 @@ import { Badge, Card, EmptyState, ErrorState, Notice, PageHeader, SelectFilter, 
 import { StageBadge } from '../components/drugs'
 import { useData } from '../lib/data'
 import { KNOWLEDGE_KEYS, knowledgeMap, type KnowledgeKey } from '../lib/drugs'
+import { researchPriorities } from '../lib/priorities'
 import { deriveGaps } from '../lib/gaps'
 import { GAP_LABEL } from '../lib/labels'
 import { GAP_TYPES, type GapType } from '../lib/types'
@@ -23,7 +24,7 @@ const KNOWLEDGE_LABEL: Record<KnowledgeKey, string> = {
 export default function Opportunities() {
   const { data, index, loading, error, reload } = useData()
   const [params, setParams] = useSearchParams()
-  const view = params.get('view') === 'hypotheses' ? 'hypotheses' : params.get('view') === 'gaps' ? 'gaps' : 'map'
+  const view = (['hypotheses', 'gaps', 'priorities'] as const).find((v) => v === params.get('view')) ?? 'map'
   const type = (params.get('type') ?? '') as GapType | ''
   const plant = params.get('plant') ?? ''
   const set = (k: string, v: string) => {
@@ -35,6 +36,7 @@ export default function Opportunities() {
 
   const gaps = useMemo(() => deriveGaps(data, index), [data, index])
   const knowledge = useMemo(() => knowledgeMap(data, index), [data, index])
+  const priorities = useMemo(() => researchPriorities(data.plants, index), [data.plants, index])
   const shownKnowledge = knowledge.filter((k) => !plant || k.drug.plants.some((p) => p.id === plant))
   const counts = useMemo(() => {
     const m = Object.fromEntries(GAP_TYPES.map((t) => [t, 0])) as Record<GapType, number>
@@ -62,7 +64,7 @@ export default function Opportunities() {
         <SkeletonCards count={4} />
       ) : (
         <>
-          <Card className={cx('mb-5', view === 'map' && 'hidden')}>
+          <Card className={cx('mb-5', (view === 'map' || view === 'priorities') && 'hidden')}>
             <h2 className="text-base font-semibold">{tr('Gaps by type')}</h2>
             <p className="mt-0.5 text-sm text-subtle">{tr('Computed from published records. Select a row to filter both tabs.')}</p>
             <ul className="mt-4 space-y-1.5">
@@ -94,6 +96,7 @@ export default function Opportunities() {
             onChange={(v) => set('view', v === 'map' ? '' : v)}
             tabs={[
               { id: 'map', label: tr('Knowledge map'), count: shownKnowledge.length },
+              { id: 'priorities', label: tr('Priorities across 500+ species') },
               { id: 'gaps', label: tr('Gaps in this database'), count: shownGaps.length },
               { id: 'hypotheses', label: tr('Suggested research questions'), count: questions.length },
             ]}
@@ -176,6 +179,40 @@ export default function Opportunities() {
             </p>
             <div className="mt-4 max-w-xs">
               <SelectFilter label={tr('Plant')} value={plant} onChange={(v) => set('plant', v)} options={data.plants.map((p) => ({ value: p.id, label: p.latin_name }))} allLabel={tr('All plants')} />
+            </div>
+          </TabPanel>
+
+          <TabPanel id="priorities" active={view}>
+            <div className="mb-4">
+              <Notice>
+                {tr('Computed from database counts (WCVP, GBIF, Europe PMC, LOTUS, ClinicalTrials.gov) for every species of the catalog. Each list is a starting point for a literature check, not a conclusion about the plants.')}
+              </Notice>
+            </div>
+            <div className="grid gap-5 lg:grid-cols-2">
+              {priorities.map((pr) => (
+                <Card key={pr.id} as="section">
+                  <h2 className="text-base font-semibold">
+                    {pr.title} <span className="text-subtle tabular-nums">({pr.plants.length})</span>
+                  </h2>
+                  <p className="mt-1 text-sm text-subtle">{pr.rule}</p>
+                  {pr.plants.length === 0 ? (
+                    <p className="mt-3 text-sm text-subtle">{tr('No species meets this rule.')}</p>
+                  ) : (
+                    <ol className="mt-3 space-y-1.5 text-sm">
+                      {pr.plants.slice(0, 12).map((p) => (
+                        <li key={p.id} className="flex items-baseline justify-between gap-3">
+                          <Link to={`/plants/${p.id}`} className="min-w-0 truncate text-botanical hover:text-forest">
+                            <i className="latin">{p.latin_name}</i>
+                            {p.uz_name && <span className="text-subtle"> · {p.uz_name}</span>}
+                          </Link>
+                          <span className="shrink-0 text-xs text-subtle tabular-nums">{pr.measure(p)}</span>
+                        </li>
+                      ))}
+                    </ol>
+                  )}
+                  {pr.plants.length > 12 && <p className="mt-2 text-xs text-subtle">{tr('And {0} more.', pr.plants.length - 12)}</p>}
+                </Card>
+              ))}
             </div>
           </TabPanel>
 
