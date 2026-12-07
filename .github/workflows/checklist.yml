@@ -17,7 +17,7 @@ jobs:
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
-      - run: python3 scripts/checklist/enrich.py "Glycyrrhiza glabra" "Datura stramonium" "Lagochilus inebrians" "Alhagi pseudalhagi" "Tamarix ramosissima"
+      - run: python3 scripts/checklist/enrich.py "Glycyrrhiza glabra" "Capparis spinosa" "Rosa canina"
       - name: Publish the data on its own branch
         if: always()
         run: |

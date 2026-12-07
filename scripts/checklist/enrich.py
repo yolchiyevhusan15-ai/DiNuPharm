@@ -21,16 +21,24 @@ UA = 'DiNuPharm-curation/0.1 (https://github.com/yolchiyevhusan15-ai/DiNuPharm)'
 EPMC = 'https://www.ebi.ac.uk/europepmc/webservices/rest/search'
 
 
-def get(url, data=None, headers=None, tries=5, timeout=90):
+TIMES = {}
+
+
+def get(url, data=None, headers=None, tries=4, timeout=45):
     last = None
+    host = urllib.parse.urlparse(url).netloc
     for attempt in range(tries):
+        t0 = time.time()
         try:
             req = urllib.request.Request(url, data=data, headers={'User-Agent': UA, 'Accept': 'application/json', **(headers or {})})
             with urllib.request.urlopen(req, timeout=timeout) as r:
-                return json.loads(r.read())
+                out = json.loads(r.read())
+            TIMES.setdefault(host, []).append(time.time() - t0)
+            return out
         except Exception as e:  # noqa: BLE001
+            TIMES.setdefault(host + ' (failed)', []).append(time.time() - t0)
             last = f'{type(e).__name__}: {e}'
-            time.sleep(2 + 4 * attempt)
+            time.sleep(2 + 3 * attempt)
     return {'error': last}
 
 
@@ -205,6 +213,8 @@ def main():
     print('lotus>0', sum(1 for e in s if (e.get('wikidata') or {}).get('lotus_compounds')), 'epmc>0', sum(1 for e in s if (e['epmc'].get('total') or 0) > 0),
           'ctgov>0', sum(1 for e in s if (e['ctgov'] or {}).get('total')), 'oa abstracts', len(abstracts),
           'errors', sum(1 for e in s if 'error' in (e['wcvp'] or {}) or e['epmc'].get('total') is None or e['ctgov'] is None))
+    for host, ts in sorted(TIMES.items()):
+        print(f'{host}: {len(ts)} calls, mean {sum(ts) / len(ts):.1f}s, max {max(ts):.1f}s')
     return 0
 
 
